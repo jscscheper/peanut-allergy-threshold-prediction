@@ -1,0 +1,60 @@
+---
+title: "An EDA on a dataset about pinda allergy"
+author: "Martijn van der Werff and Dennis Scheper"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction
+
+## Dataset and Attribute information
+Data was gathered from multiple hospitals regarding children aged 7 to 212 months whom have taken a peanut allergy test between May 2017 and May 2020. The dataset consists of 183 attributes and 65 instances. These instances can be grouped in negative and positive peanut provocation, where the amount a patient reacted to does not matter. 
+
+[Nog verder toelichten]
+
+# EDA (Exploratory Data Analysis)
+
+```{r Preparing data and libraries}
+# Load in libraries
+library(haven)
+library(naniar)
+
+# Load in data
+setwd("/commons/Themas/Thema11/VliegBoerstra")
+data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+View(data)
+```
+
+## Missing values
+
+```{r Determining missing values}
+# Basic statistics - min, max, mean etc.
+summary(data)
+
+# Determine percentage of missing values
+vis_miss(data, warn_large_data = F)
+```
+
+## Distribution
+
+```{r}
+
+```
+
+
+## Correlation
+
+```{r}
+
+```
+
+## Varation
+
+```{r}
+
+```
+
