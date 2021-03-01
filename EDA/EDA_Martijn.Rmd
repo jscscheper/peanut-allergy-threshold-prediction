@@ -1,0 +1,7 @@
+```{r}
+library(haven)
+
+setwd("/commons/Themas/Thema11/VliegBoerstra")
+dataset <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+```
+
