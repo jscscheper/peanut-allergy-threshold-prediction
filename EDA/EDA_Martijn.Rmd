@@ -1,7 +1,102 @@
-```{r}
-library(haven)
+---
+title: "EDA peanut-allergy research"
+author: "Martijn van der Werff"
+date: "3/1/2021"
+output: html_document
+---
 
+TO DO: 
+
+- Boxplots
+- Density plots
+- Bar plots
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(haven)
+library(kableExtra)
+library(ggplot2)
+```
+
+```{r}
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 dataset <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
 ```
+
+First the dimensions of the data are viewed. As displayed below there are many attributes present, 183, but not as much instances, namely 65. This makes it even more important to carefully analyze the attributes.
+
+```{r}
+dims <- as.data.frame(dim(dataset))
+colnames(dims) <- "Dimensions"
+row.names(dims) <- c("Instances", "Attributes")
+dims %>%
+  kbl() %>%
+  kable_styling()
+```
+
+Next the amount of provocations per gender in visualized below. It shows a difference in the amount of provocations between men and women.
+
+```{r}
+dataset[is.na(dataset)] <- 0
+patient_characteristics <- dataset[5:22]
+provocations <- rowSums(patient_characteristics[,c(13:18)])
+gender <- factor(patient_characteristics$Gender)
+levels(gender)[levels(gender) == 1] <- "Men"
+levels(gender)[levels(gender) == 2] <- "Woman"
+p <- ggplot(patient_characteristics, aes(x=gender, y=provocations)) +
+     geom_boxplot(aes(fill=gender)) +
+     labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
+p
+```
+
+Bar plot of the use of antibiotics
+
+```{r}
+ggplot(data=patient_characteristics, aes(x=gender, y=ABfirst3yrs, fill=gender)) +
+  geom_bar(stat="identity")
+
+ggplot(data=patient_characteristics, aes(x=gender, y=ABrecently, fill=gender)) +
+  geom_bar(stat="identity")
+```
+```{r}
+library(car)
+scatterplot(provocations ~ Age, data = patient_characteristics)
+```
+
+```{r}
+library(car)
+scatterplot(provocations ~ Age | gender, data = patient_characteristics)
+```
+
+```{r}
+# Prepare the data set
+x <- patient_characteristics$ABfirst3yrs
+y <- provocations
+z <- patient_characteristics$Age
+length(x)
+length(y)
+length(z)
+grps <- gender
+# Plot
+library(scatterplot3d)
+scatterplot3d(x, y, z, pch = 16)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
