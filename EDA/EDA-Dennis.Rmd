@@ -1,0 +1,108 @@
+---
+title: "An EDA on a dataset about pinda allergy"
+author: "Martijn van der Werff and Dennis Scheper"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warnings = FALSE, message = FALSE)
+```
+
+# Introduction
+
+## Dataset and Attribute information
+Data was gathered from multiple hospitals regarding children aged 7 to 212 months whom have taken a peanut allergy test between May 2017 and May 2020. The dataset consists of 183 attributes and 65 instances. These instances can be grouped in negative and positive peanut provocation, where the amount a patient reacted to does not matter. 
+
+[Nog verder toelichten]
+
+# EDA (Exploratory Data Analysis)
+
+```{r Preparing data and libraries}
+# Load in libraries
+library(haven)
+library(naniar)
+library(kableExtra)
+library(plyr)
+library(dplyr, warn.conflicts = FALSE)
+library(tidyverse)
+library(visdat)
+
+# Load in data
+setwd("/commons/Themas/Thema11/VliegBoerstra")
+peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+```
+
+```{r Basic stats}
+# Basic statistics - min, max, mean etc.
+summary(peanut.data)
+glimpse(peanut.data)
+```
+
+## Missing values
+
+```{r Determining missing values}
+# Reducing some label names e.g. removing '.1000kCal' 
+colnames(peanut.data) <- gsub(".1000kCal", "", colnames(peanut.data))
+
+# Introduce abbreviations e.g. 'bonbons.chocolade.candybar' to 'bcc'
+str_extract_all(colnames(peanut.data[124:ncol(peanut.data)]), 
+                "^(\\w){1}[^.]*(\\P{L})(\\w){1}(?:[^.]*(\\P{L})(\\w){1}(\\w+))?+", 
+                "\\1\\2\\3\\4\\5")
+
+# Taking a closer took at the variable type and NA values, per 61 attributes
+loop.vector <- c(1, 62, 123)
+lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
+lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
+
+# Determine percentage of missing values
+# Table highlighting every missing data
+amount.records <- length(rownames(peanut.data))
+table.missing.values <- peanut.data %>%
+  summarize_each_(funs("Total.missing" = 
+                         sum(. %in% NA, na.rm = TRUE),
+                       "Percentage.missing" =
+                         round(sum(. %in% NA, na.rm = TRUE)/amount.records * 100, 2)),
+                  colnames(peanut.data)) %>%
+  t() # Transform to a better format %>%
+  # Add: remove rows with 0's
+
+table.missing.values <- data.frame("Missing.values" = table.missing.values[1:183,],
+                                   "Missing.percentage" = table.missing.values[184:nrow(table.missing.values),])
+# Add: "latex" as format option
+kable(table.missing.values, booktabs = T,
+      caption = "Features that are missing values, and in what percentage") %>%
+  kable_styling(full_width = F, latex_options = "hold_position") %>%
+  column_spec(1, bold = T)
+
+# Missing values per group (negative or positive provocation)
+
+```
+As we observe the figures [...] till [...], the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures(?). \cite{haven-data-type} These should be converted into another data structure, which [...]
+
+Now we observe the data type NA more closely in the figures [...] till [...], most of these seem to be located in the symptoms subgroup. [kijken of dit het meeste voorkomt in de negatieve provocaties; vermoedelijk wel] Some of these features are filled up with NA values and seem like barriers to differentiate between subgroups () of data. These can be deleted and the number adds up to [...].
+
+## Distribution
+
+```{r}
+
+```
+
+
+## Correlation
+
+```{r}
+
+```
+
+## Varation
+
+```{r}
+
+```
+
+\newpage
+# References
+\begin{thebibliography}{9}
+\bibitem{haven-data-type} \url{(https://cran.r-project.org/web/packages/labelled/vignettes/intro_labelled.html)}
+\end{thebibliography}
