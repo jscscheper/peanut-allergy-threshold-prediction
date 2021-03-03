@@ -1,8 +1,10 @@
 ---
-title: "An EDA on a dataset about pinda allergy"
-author: "Martijn van der Werff and Dennis Scheper"
+title: "EDA on a dataset about pinda allergy (Dennis' version)"
+author: "Martijn van der Werff and Dennis Scheper - ... & 373689"
 date: "`r Sys.Date()`"
-output: pdf_document
+output: 
+  pdf_document:
+    fig_caption: yes
 ---
 
 ```{r setup, include=FALSE}
@@ -10,13 +12,19 @@ knitr::opts_chunk$set(echo = TRUE, warnings = FALSE, message = FALSE)
 ```
 
 # Introduction
+[Nog verder toelichten]
 
-## Dataset and Attribute information
-Data was gathered from multiple hospitals regarding children aged 7 to 212 months whom have taken a peanut allergy test between May 2017 and May 2020. The dataset consists of 183 attributes and 65 instances. These instances can be grouped in negative and positive peanut provocation, where the amount a patient reacted to does not matter. 
+## Dataset and attribute information
+Data was gathered from multiple hospitals regarding children aged 7 to 212 months who have taken a peanut allergy test between May 2017 and May 2020. The dataset consists of 183 attributes and 65 instances. These instances can be grouped in negative and positive peanut provocation, where the amount a patient reacted to does not matter. 
 
 [Nog verder toelichten]
 
+\newpage
 # EDA (Exploratory Data Analysis)
+
+This section will perform an exploratory data analysis (EDA) on the dataset described above. We can explore our dataset with an EDA and determine if any correlations exist between attributes and undermine any missing values. If any exist, we deal with them accordingly, looking to repair these values or remove them entirely. Additionally, we will look at variations between and in attributes for determining which ones are of most importance and interest to our research goals. 
+
+First, we load in our used packages, mostly used to visualize data and the data itself. Besides that, we also load in a codebook, which contains, i.e., a description for every attribute present in the initial dataset. The codebook was not retrieved from any outside source but was constructed on the interpretation of the data.
 
 ```{r Preparing data and libraries}
 # Load in libraries
@@ -27,32 +35,57 @@ library(plyr)
 library(dplyr, warn.conflicts = FALSE)
 library(tidyverse)
 library(visdat)
+library(ggplot2)
+library(grid)
+library(gridExtra)
 
-# Load in data
+# Load in codebook and data
+codebook <- read.csv("codebook.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+
+# Construct table format to display the codebook
+kable(codebook, "latex",
+      caption = "Codebook with information about attributes", 
+      booktabs = T, longtable = T) %>%
+ kable_styling(latex_options = c("repeat_header"),
+              repeat_header_continued = 
+                "\\textit{(Continued on Next Page...)}") %>%
+  column_spec(1, width = "4cm") %>%
+  column_spec(2, width = "3cm") %>%
+  column_spec(3, width = "3cm") %>%
+  column_spec(4, width = "3cm")
 ```
 
-```{r Basic stats}
+\newpage
+## Base statistics
+To get a basic picture of the variance and distribution of the data, and which data types are prominent, we call upon the glimpse function. We notice that the data contains `r ncol(peanut.data)` attributes. Additionally, a summary function gives an outline of every attribute, showing each level with a count of its variation. Observing the extent of some attributes' names, especially the last subgroup containing food intake over 1000 kcal, we decided to reduce these labels. For example, for 'brood.met.rozijnen.of.andere.vulling.1000kCal' will be reduced to 'gevuld-brood'. All full names can be found in the supplied codebook.
+
+```{r Basic stats and reducing label names}
+# Give a glimpse of how the data is distributed
+glimpse(peanut.data)
 # Basic statistics - min, max, mean etc.
 summary(peanut.data)
-glimpse(peanut.data)
+# Reducing some label names as defined in the codebook
+codebook[,1]
+colnames(peanut.data) <- codebook[,1]
 ```
 
 ## Missing values
+As we have seen in the results determined by the glimpse function, there are some attributes that contain large amount of missing values. To get a better picture, we will present these attributes better and determine the amount and percentage of missing values. We will also look at a way to fill these values up or remove an attribute entirely.
 
 ```{r Determining missing values}
-# Reducing some label names e.g. removing '.1000kCal' 
-colnames(peanut.data) <- gsub(".1000kCal", "", colnames(peanut.data))
-
-# Introduce abbreviations e.g. 'bonbons.chocolade.candybar' to 'bcc'
-str_extract_all(colnames(peanut.data[124:ncol(peanut.data)]), 
-                "^(\\w){1}[^.]*(\\P{L})(\\w){1}(?:[^.]*(\\P{L})(\\w){1}(\\w+))?+", 
-                "\\1\\2\\3\\4\\5")
-
 # Taking a closer took at the variable type and NA values, per 61 attributes
 loop.vector <- c(1, 62, 123)
 lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
+```
+
+As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type [nog aanpassen/meer].
+
+[inleiden van de volgende codeblok]
+
+```{r Table with percentage of missing data}
+# Taking a closer look at the NA values only, again per 61 attributes
 lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
 
 # Determine percentage of missing values
@@ -64,41 +97,64 @@ table.missing.values <- peanut.data %>%
                        "Percentage.missing" =
                          round(sum(. %in% NA, na.rm = TRUE)/amount.records * 100, 2)),
                   colnames(peanut.data)) %>%
-  t() # Transform to a better format %>%
-  # Add: remove rows with 0's
+  # Transform to a better-fitting format
+  t()
 
 table.missing.values <- data.frame("Missing.values" = table.missing.values[1:183,],
-                                   "Missing.percentage" = table.missing.values[184:nrow(table.missing.values),])
-# Add: "latex" as format option
+                                   "Missing.percentage" = table.missing.values[184:nrow(table.missing.values),]) %>%
+  # Remove entries with no missing data
+  filter(Missing.values != 0)
+
 kable(table.missing.values, booktabs = T,
       caption = "Features that are missing values, and in what percentage") %>%
   kable_styling(full_width = F, latex_options = "hold_position") %>%
   column_spec(1, bold = T)
-
-# Missing values per group (negative or positive provocation)
-
-```
-As we observe the figures [...] till [...], the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures(?). \cite{haven-data-type} These should be converted into another data structure, which [...]
-
-Now we observe the data type NA more closely in the figures [...] till [...], most of these seem to be located in the symptoms subgroup. [kijken of dit het meeste voorkomt in de negatieve provocaties; vermoedelijk wel] Some of these features are filled up with NA values and seem like barriers to differentiate between subgroups () of data. These can be deleted and the number adds up to [...].
-
-## Distribution
-
-```{r}
-
 ```
 
+Now we observe the data type NA more closely in figures 4 till 6 and table 1, most of which seem to be located in the symptoms subgroup. Other features, for example, VAR0006, are filled up with NA values and seem like barriers to differentiate between subgroups of data. These features are redundant and are going to be deleted. The breastfeeding attribute seems to be fairly empty as it contains 83.08% NA values, and can therefore be removed. [others need to be discussed] 
 
-## Correlation
+Something worth of note seems to occur in the symptoms subgroup; there are missing 33 instances or 50.77% of the data constantly. The missing of this data can be a difference between negative and positive provocations, as the negative instances do not have to show or are simply never observed on having symptoms. Getting rid of these instances means we have to part with all negative provocations, which is not something we want to do. Therefore, we need to discuss how to fill these up. We will investigate if this observation is true.
 
-```{r}
-
+```{r Missing values in positive and negative provocations}
+# Missing values per group (positive or negative provocation) in the symptoms subgroup
+peanut.data <- peanut.data %>%
+  mutate(provocation = case_when(ThresholdCumupeanutprotein == 15000 ~ 'negative',
+                                 TRUE ~ 'positive'))
+agg <- count(peanut.data, provocation, Buikpijn, Zwelling, Huidreacties)
+ecols <- c(negative = "red", positive = "blue2")
+p1 <- ggplot(agg) +
+  geom_col(aes(x = Buikpijn, y = n, fill = provocation)) + 
+  scale_fill_manual(values = ecols) +
+  labs(x = "Buikpijn", y = "Total counts")
+p2 <- ggplot(agg) +
+  geom_col(aes(x = Zwelling, y = n, fill = provocation)) + 
+  scale_fill_manual(values = ecols) +
+  labs(x = "Zwelling", y = "Total counts")
+p3 <- ggplot(agg) +
+  geom_col(aes(x = Huidreacties, y = n, fill = provocation)) + 
+  scale_fill_manual(values = ecols) +
+  labs(x = "Huidreacties", y = "Total counts")
 ```
 
-## Varation
+```{r Zoomed in on NA values in symptoms subgroup graph three, fig.cap="\\label{fig:figs}Compared", fig.align="center", echo=FALSE}
+grid.arrange(p1)
+```
 
-```{r}
+```{r Zoomed in on NA values in symptoms subgroup graph two, fig.cap="\\label{fig:figs}Compared", fig.align="center", echo=FALSE}
+grid.arrange(p2)
+```
 
+```{r Zoomed in on NA values in symptoms subgroup graph three, fig.cap="\\label{fig:figs}Compared", fig.align="center", echo=FALSE}
+grid.arrange(p3)
+```
+
+As we see in figures 7 till 9, we see several positive provocations, and in every figure only one negative provocation instances. The total number of instances visualized in these figures do not add up to the number of instances in the dataset. So, all NA values are not displayed here and belong in a large number to the negative provocations, as we expected. 
+
+The attributes we have established as redundant will be deleted in the following code block. All in all, we deleted [7] and retain a total of `r ncols(peanut.data)` attributes. This is a total net loss of `r (ncols(peanut.data) - 7)/ncols(peanut.data)*100`%.
+
+```{r Attribute deletion}
+# Deletion of attributes that are redundant
+peanut.data <- select(-c('ID', 'Breastfeeding', 'AtopicSx', 'VAR00006', 'VAR00001', 'VAR000063', 'VAR00015'))
 ```
 
 \newpage
