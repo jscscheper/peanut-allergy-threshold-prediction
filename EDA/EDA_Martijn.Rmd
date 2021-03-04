@@ -7,9 +7,10 @@ output: html_document
 
 TO DO: 
 
-- Boxplots
 - Density plots
 - Bar plots
+
+# Patient characteristic data
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
@@ -39,11 +40,11 @@ Next the amount of provocations per gender in visualized below. It shows a diffe
 ```{r}
 dataset[is.na(dataset)] <- 0
 patient_characteristics <- dataset[5:22]
-provocations <- rowSums(patient_characteristics[,c(13:18)])
+allergies <- rowSums(patient_characteristics[,c(13:18)])
 gender <- factor(patient_characteristics$Gender)
 levels(gender)[levels(gender) == 1] <- "Men"
 levels(gender)[levels(gender) == 2] <- "Woman"
-p <- ggplot(patient_characteristics, aes(x=gender, y=provocations)) +
+p <- ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
      geom_boxplot(aes(fill=gender)) +
      labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
 p
@@ -60,31 +61,85 @@ ggplot(data=patient_characteristics, aes(x=gender, y=ABrecently, fill=gender)) +
 ```
 ```{r}
 library(car)
-scatterplot(provocations ~ Age, data = patient_characteristics)
+scatterplot(allergies ~ Age, data = patient_characteristics)
 ```
 
 ```{r}
 library(car)
-scatterplot(provocations ~ Age | gender, data = patient_characteristics)
+scatterplot(allergies ~ Age | gender, data = patient_characteristics)
+```
+
+```{r}
+to.plot <- data.frame(patient_characteristics$Gender, allergies)
+ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=gender)) + ggtitle("Density plot ")
+```
+
+```{r}
+to.plot <- data.frame(patient_characteristics$Age, allergies)
+to.plot$patient_characteristics.Age <- to.plot$patient_characteristics.Age / 12
+wfact <- cut(to.plot$patient_characteristics.Age, 6, labels=c('0-3', '3-6', '6-9', '9-12', '12-15', '15-18')) 
+ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=wfact)) + ggtitle("Density plot ")
 ```
 
 ```{r}
 # Prepare the data set
 x <- patient_characteristics$ABfirst3yrs
-y <- provocations
-z <- patient_characteristics$Age
-length(x)
-length(y)
-length(z)
+y <- allergies
+z <- patient_characteristics$Pets
 grps <- gender
-# Plot
+colors <- c("#999999", "#E69F00", "#56B4E9")
+colors <- colors[as.numeric(wfact)]
 library(scatterplot3d)
-scatterplot3d(x, y, z, pch = 16)
+s3d <- scatterplot3d(x, y, z, pch = 16, type = "h", color = colors)
+legend(s3d$xyz.convert(7.5, 3, 4.5), legend = levels(wfact),
+      col =  c("#999999", "#E69F00", "#56B4E9"), pch = 16)
+```
+
+# Overige data
+
+```{r}
+sensibilities <- dataset[23:26]
+data_peanut_provocations <- dataset[27:32]
+info_dosis_provocations <-dataset[33:39]
+primairy_value <- dataset[37]
+symtoms <- dataset[40:72]
+mean_nutrients_three_days <- dataset[74:108]
+food_plus_suplements <- dataset[110:117]
+fish_fatty_acids <- dataset[119:122]
+mean_foods_three_days <- dataset[124:183]
+```
+
+```{r}
+ggplot(mean_foods_three_days, aes(x=mean_foods_three_days$drinken.1000kCal)) + geom_density(aes(color=wfact)) + ggtitle("Density plot ")
 ```
 
 
+```{r}
+#library(dplyr)
+#library(gridExtra)
+#summary(mean_foods_three_days)
 
+#histogram.plotter <- function(attribute_1, number, attribute_name) {
+#  attribute_1 <- unlist(attribute_1)
+#  histogram <- ggplot() + aes(attribute_1) +
+#                geom_histogram(binwidth = 1) +
+#                ggtitle(number) #+
+#                #xlab(attribute_name)
+#}
 
+#wrapper <- function(data) {
+#  p <- list()
+#  for ( i in c(1:length(data)) ){
+#    p[[i]] <- histogram.plotter(data[, i], LETTERS[i])
+#  }
+#  return(p)
+#}
+
+#library(gridExtra)
+#numeric.data <- select_if(mean_foods_three_days, is.numeric)
+#numeric.plots <- wrapper(numeric.data)
+#numeric.plots[[11]]
+```
 
 
 
