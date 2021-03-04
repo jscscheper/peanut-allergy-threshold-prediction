@@ -35,7 +35,6 @@ library(plyr)
 library(dplyr, warn.conflicts = FALSE)
 library(tidyverse)
 library(visdat)
-library(ggplot2)
 library(grid)
 library(gridExtra)
 
@@ -124,6 +123,7 @@ agg <- count(peanut.data, provocation, Buikpijn, Zwelling, Huidreacties)
 ecols <- c(negative = "red", positive = "blue2")
 p1 <- ggplot(agg) +
   geom_col(aes(x = Buikpijn, y = n, fill = provocation)) + 
+
   scale_fill_manual(values = ecols) +
   labs(x = "Buikpijn", y = "Total counts")
 p2 <- ggplot(agg) +
@@ -154,8 +154,45 @@ The attributes we have established as redundant will be deleted in the following
 
 ```{r Attribute deletion}
 # Deletion of attributes that are redundant
-peanut.data <- select(-c('ID', 'Breastfeeding', 'AtopicSx', 'VAR00006', 'VAR00001', 'VAR000063', 'VAR00015'))
+peanut.data <- peanut.data %>% 
+  select(-c('ID', 'Breastfeeding', 'AtopicSx', 'VAR00006', 'VAR00001', 'VAR000063', 'VAR00015'))
 ```
+
+## Distribution
+```{r Distribution on all numeric attributes}
+histogram.plotter <- function(attribute_1, number, attribute_name) {
+  histogram <- ggplot() +
+                geom_bar(mapping = aes(x=attribute_1)) +
+                ggtitle(number) #+
+                #xlab(attribute_name)
+}
+
+numeric.data <- select_if(peanut.data, is.numeric)
+numeric.data.log <- log2(numeric.data + 0.1)
+
+wrapper <- function(data) {
+  p <- list()
+  for ( i in c(1:length(data)) ){
+    p[[i]] <- histogram.plotter(data[, i], LETTERS[i])
+  }
+  return(p)
+}
+
+numeric.plots <- wrapper(numeric.data)
+numeric.log.plots <- wrapper(numeric.data.log)
+```
+
+
+## Correlation
+```{r Correlation on numeric attributes}
+as.factor(peanut.data['StoolSample'])
+numeric.data <- select_if(peanut.data, is.numeric)
+apply(numeric.data, 2, var)
+peanut.pca <- prcomp(numeric.data, center = TRUE)
+ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
+         groups = as.factor)
+```
+
 
 \newpage
 # References
