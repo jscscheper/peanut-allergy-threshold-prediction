@@ -22,7 +22,8 @@ Data was gathered from multiple hospitals regarding children aged 7 to 212 month
 \newpage
 # EDA (Exploratory Data Analysis)
 
-This section will perform an exploratory data analysis (EDA) on the dataset described above. We can explore our dataset with an EDA and determine if any correlations exist between attributes and undermine any missing values. If any exist, we deal with them accordingly, looking to repair these values or remove them entirely. Additionally, we will look at variations between and in attributes for determining which ones are of most importance and interest to our research goals. 
+This section will perform an exploratory data analysis (EDA) on the dataset described above. We can explore our dataset with an EDA and determine if any correlations exist between attributes and undermine any missing values. If any exist, we deal with them accordingly, looking to repair these values or remove them entirely. Additionally, we will look at variations between and in attributes for determining which ones are of most importance and 
+interest to our research goals. 
 
 First, we load in our used packages, mostly used to visualize data and the data itself. Besides that, we also load in a codebook, which contains, i.e., a description for every attribute present in the initial dataset. The codebook was not retrieved from any outside source but was constructed on the interpretation of the data.
 
@@ -37,11 +38,13 @@ library(tidyverse)
 library(visdat)
 library(grid)
 library(gridExtra)
+library(ggbiplot)
 
 # Load in codebook and data
 codebook <- read.csv("codebook.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+#micobiome.data <- read.csv("210304 opgeschoonde datatabel Digestiv studie.xlsx")
 
 # Construct table format to display the codebook
 kable(codebook, "latex",
@@ -59,14 +62,13 @@ kable(codebook, "latex",
 \newpage
 ## Base statistics
 To get a basic picture of the variance and distribution of the data, and which data types are prominent, we call upon the glimpse function. We notice that the data contains `r ncol(peanut.data)` attributes. Additionally, a summary function gives an outline of every attribute, showing each level with a count of its variation. Observing the extent of some attributes' names, especially the last subgroup containing food intake over 1000 kcal, we decided to reduce these labels. For example, for 'brood.met.rozijnen.of.andere.vulling.1000kCal' will be reduced to 'gevuld-brood'. All full names can be found in the supplied codebook.
-
+Correlation
 ```{r Basic stats and reducing label names}
 # Give a glimpse of how the data is distributed
 glimpse(peanut.data)
 # Basic statistics - min, max, mean etc.
 summary(peanut.data)
 # Reducing some label names as defined in the codebook
-codebook[,1]
 colnames(peanut.data) <- codebook[,1]
 ```
 
@@ -79,9 +81,20 @@ loop.vector <- c(1, 62, 123)
 lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
 ```
 
-As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type [nog aanpassen/meer].
+As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type. In addition, for further analysis it is essential to differentiate between actual binary and numeric data. Whenever we want to analyse numeric data, we naturally include binary data. For processes like correlation and distribution, it is not really that interesting to look at binary data and it can cause problems with calculating, for example, p-values. 
 
-[inleiden van de volgende codeblok]
+```{r}
+# Convert each "haven_labelled" variable to a factor type
+variable_with_labels <- map(peanut.data, function(x) attr(x, "class") == "haven_labelled") %>%
+  names()
+ 
+View(variable_with_labels)
+
+peanut.factored <- peanut.data %>%
+  mutate_at(variable_with_labels, as_factor)
+```
+
+As we can see above, each attribute we have is of the haven_labelled class, which is not something we want but if we convert each and every attribute to a factor class, we will not be able to differentiate between actual numeric and categorical data.
 
 ```{r Table with percentage of missing data}
 # Taking a closer look at the NA values only, again per 61 attributes
@@ -89,7 +102,7 @@ lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
 
 # Determine percentage of missing values
 # Table highlighting every missing data
-amount.records <- length(rownames(peanut.data))
+amountlength(variable_with_labels).records <- length(rownames(peanut.data))
 table.missing.values <- peanut.data %>%
   summarize_each_(funs("Total.missing" = 
                          sum(. %in% NA, na.rm = TRUE),
@@ -97,7 +110,7 @@ table.missing.values <- peanut.data %>%
                          round(sum(. %in% NA, na.rm = TRUE)/amount.records * 100, 2)),
                   colnames(peanut.data)) %>%
   # Transform to a better-fitting format
-  t()
+  t() 
 
 table.missing.values <- data.frame("Missing.values" = table.missing.values[1:183,],
                                    "Missing.percentage" = table.missing.values[184:nrow(table.missing.values),]) %>%
@@ -150,7 +163,7 @@ grid.arrange(p3)
 
 As we see in figures 7 till 9, we see several positive provocations, and in every figure only one negative provocation instances. The total number of instances visualized in these figures do not add up to the number of instances in the dataset. So, all NA values are not displayed here and belong in a large number to the negative provocations, as we expected. 
 
-The attributes we have established as redundant will be deleted in the following code block. All in all, we deleted [7] and retain a total of `r ncols(peanut.data)` attributes. This is a total net loss of `r (ncols(peanut.data) - 7)/ncols(peanut.data)*100`%.
+The attributes we have established as redundant will be deleted in the following code block. All in all, we deleted 7 and retain a total of `r ncols(peanut.data)` attributes. A part of these attributes were discussed previously, and we add to this 'AtopicSx' and 'ID'.  This is a total net loss of `r (ncols(peanut.data) - 7)/ncols(peanut.data)*100`%.
 
 ```{r Attribute deletion}
 # Deletion of attributes that are redundant
@@ -158,21 +171,24 @@ peanut.data <- peanut.data %>%
   select(-c('ID', 'Breastfeeding', 'AtopicSx', 'VAR00006', 'VAR00001', 'VAR000063', 'VAR00015'))
 ```
 
-## Distribution
+## Normalization/ Standarization
 ```{r Distribution on all numeric attributes}
 histogram.plotter <- function(attribute_1, number, attribute_name) {
+  attribute_1 <- unlist(attribute_1)
   histogram <- ggplot() +
                 geom_bar(mapping = aes(x=attribute_1)) +
-                ggtitle(number) #+
-                #xlab(attribute_name)
+                ggtitle(number) +
+                xlab(attribute_name)
 }
 
-numeric.data <- select_if(peanut.data, is.numeric)
+numeric.data <- select_if(peanut.data, is.numeric) %>%
+  .[ , which(apply(., 2, var) != 0)]
+smaller.codebook <- codebook[]
 numeric.data.log <- log2(numeric.data + 0.1)
 
 wrapper <- function(data) {
   p <- list()
-  for ( i in c(1:length(data)) ){
+  for ( i in c(1:length(data)) ) {
     p[[i]] <- histogram.plotter(data[, i], LETTERS[i])
   }
   return(p)
@@ -182,16 +198,23 @@ numeric.plots <- wrapper(numeric.data)
 numeric.log.plots <- wrapper(numeric.data.log)
 ```
 
-
 ## Correlation
 ```{r Correlation on numeric attributes}
-as.factor(peanut.data['StoolSample'])
-numeric.data <- select_if(peanut.data, is.numeric)
-apply(numeric.data, 2, var)
-peanut.pca <- prcomp(numeric.data, center = TRUE)
-ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
-         groups = as.factor)
+peanut.pca <- prcomp(numeric.data, center = TRUE, scale. = TRUE)
+plot(peanut.pca, type = 'l', main = 'Variance')
 ```
+
+```{r}
+# Plot the PCA result using the provocation label
+ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
+         groups = as.factor(peanut.data$provocation), ellipse = TRUE,
+         circle = TRUE) +
+    scale_color_discrete(name = '') +
+  theme(legend.direction = 'horizontal', legend.position = 'top')
+```
+
+## Variance
+
 
 
 \newpage
