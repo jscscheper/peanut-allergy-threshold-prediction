@@ -110,7 +110,22 @@ mean_foods_three_days <- dataset[124:183]
 ```
 
 ```{r}
-ggplot(mean_foods_three_days, aes(x=mean_foods_three_days$drinken.1000kCal)) + geom_density(aes(color=wfact)) + ggtitle("Density plot ")
+library(reshape2)
+
+density.func <- function(data.to.plot) {
+  for_dist <- melt(log2(data.to.plot))
+  p <- ggplot(aes(x=value, colour=variable), data=for_dist)
+  p + geom_density() + theme(legend.position = "none")
+}
+
+density.func(mean_nutrients_three_days)
+density.func(fish_fatty_acids)
+density.func(mean_foods_three_days)
+density.func(food_plus_suplements)
+```
+
+```{r}
+plot(data_peanut_provocations, info_dosis_provocations)
 ```
 
 
