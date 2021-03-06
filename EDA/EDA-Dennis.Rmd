@@ -11,19 +11,30 @@ output:
 knitr::opts_chunk$set(echo = TRUE, warnings = FALSE, message = FALSE)
 ```
 
-# Introduction
-[Nog verder toelichten]
+# Dataset and attribute information
+Data used in this Exploratory Data Analysis (EDA) is retrieved from Berber Vlieg-Boerstra, the client behind this project.
 
-## Dataset and attribute information
-Data was gathered from multiple hospitals regarding children aged 7 to 212 months who have taken a peanut allergy test between May 2017 and May 2020. The dataset consists of 183 attributes and 65 instances. These instances can be grouped in negative and positive peanut provocation, where the amount a patient reacted to does not matter. 
+Data was gathered from multiple hospitals regarding children aged 7 to 212 months who have taken a peanut allergy test between May 2017 and May 2020. As mentioned, data is distributed over two datasets; a dataset regarding microbiome results and one covering all other information such as patient characteristics and food intakes. The latter dataset consists of 183 attributes and 65 instances. These instances can be grouped in negative and positive peanut provocation, where the amount a patient reacted to does not matter. This classification is based on the feature 'ThresholdCumupeanutprotein' (number 38), which shows a range of response thresholds to peanut. Negative provocations display an arbitrary number of 15.000 mg but showed no reaction, whereas positive provocations exhibit much lower numbers. We refer to this feature as the class feature from now on. Other features can be grouped into multiple categories:
 
-[Nog verder toelichten]
+\begin{enumerate}
+\item General information (features 1-4)
+\item Patient characteristics (features 5-22),
+\item Peanut sensitivity (features 23-26),
+\item Responses to peanut, diet and dietitian guidance (features 27-32),
+\item Dosage in food challenge (features 33-39),
+\item Class variable (feature 37),
+\item Symptoms occurred during the challenge (features 40-72),
+\item Average kcal and nutrient intake per 3 days per 1000 kcal (features 74-108),
+\item Intake of several nutrients from foods and supplements per 1000 kcal (features 110-117),
+\item Fish fatty acid intake (features 119-122) and
+\item Use food intake, an average of 3 days per 1000 kcal (features 124-183)
+\end{enumerate}
+
+The dataset regarding the microbiome data is not as complex in the number of features covered; it only consists of five features. These features can be linked to the other dataset through the study number (the ID feature in the other dataset), covering [NUMBER] patients. The researchers who delivered this dataset refer to an instance as a fragment, which is an observation of bacteria species in the microbiome of a patient. A fragment's length is represented in nucleotides. The most essential feature is the intensity in relative fluorescence units (RFU) of a fragment, which states how much of a fragment is present. In addition, we can differentiate between sample type and the phylum of a fragment. The sample is taken either from saliva or feces and the phylum is grouped in bacteroidetes or FAFV (Firmicutes, Actinobacteria, Fusobacteria, and Verrucomicrobia).
 
 \newpage
 # EDA (Exploratory Data Analysis)
-
-This section will perform an exploratory data analysis (EDA) on the dataset described above. We can explore our dataset with an EDA and determine if any correlations exist between attributes and undermine any missing values. If any exist, we deal with them accordingly, looking to repair these values or remove them entirely. Additionally, we will look at variations between and in attributes for determining which ones are of most importance and 
-interest to our research goals. 
+This section will perform an EDA on the datasets described above. We can explore our dataset with an EDA and determine if any correlations exist between attributes and undermine any missing values. If any exist, we deal with them accordingly, looking to repair these values or remove them entirely. Additionally, we will look at variations between and in attributes for determining which ones are of most importance and interest to our research goals. 
 
 First, we load in our used packages, mostly used to visualize data and the data itself. Besides that, we also load in a codebook, which contains, i.e., a description for every attribute present in the initial dataset. The codebook was not retrieved from any outside source but was constructed on the interpretation of the data.
 
@@ -69,7 +80,7 @@ glimpse(peanut.data)
 # Basic statistics - min, max, mean etc.
 summary(peanut.data)
 # Reducing some label names as defined in the codebook
-colnames(peanut.data) <- codebook[,1]
+colnames(peanut.data) <- codebook[, 1]
 ```
 
 ## Missing values
@@ -81,14 +92,14 @@ loop.vector <- c(1, 62, 123)
 lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
 ```
 
-As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type. In addition, for further analysis it is essential to differentiate between actual binary and numeric data. Whenever we want to analyse numeric data, we naturally include binary data. For processes like correlation and distribution, it is not really that interesting to look at binary data and it can cause problems with calculating, for example, p-values. 
+As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type. In addition, for further analysis it is essential to differentiate between actual binary and numeric data. Whenever we want to analyze numeric data, we naturally include binary data. For processes like correlation and distribution, it is not really that interesting to look at binary data in a complex manner.
 
 ```{r}
 # Convert each "haven_labelled" variable to a factor type
 variable_with_labels <- map(peanut.data, function(x) attr(x, "class") == "haven_labelled") %>%
   names()
- 
-View(variable_with_labels)
+
+length(variable_with_labels)
 
 peanut.factored <- peanut.data %>%
   mutate_at(variable_with_labels, as_factor)
