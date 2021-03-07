@@ -40,9 +40,11 @@ First, we load in our used packages, mostly used to visualize data and the data 
 
 ```{r Preparing data and libraries}
 # Load in libraries
+library(caret)
 library(haven)
 library(naniar)
 library(kableExtra)
+library(labelled)
 library(plyr)
 library(dplyr, warn.conflicts = FALSE)
 library(tidyverse)
@@ -52,14 +54,16 @@ library(gridExtra)
 library(ggbiplot)
 
 # Load in codebook and data
-codebook <- read.csv("codebook.csv", sep = ";", header = T)
+codebook.big <- read.csv("data/codebook-big.csv", sep = ";", header = T)
+codebook.micro <- read.csv("data/codebook-micro.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
 #micobiome.data <- read.csv("210304 opgeschoonde datatabel Digestiv studie.xlsx")
 
-# Construct table format to display the codebook
-kable(codebook, "latex",
-      caption = "Codebook with information about attributes", 
+# Construct table format to display the codebook.big
+kable(codebook.big, format = "latex",
+      caption = "Codebook of the Big Dataset 
+      with information about attributes/features", 
       booktabs = T, longtable = T) %>%
  kable_styling(latex_options = c("repeat_header"),
               repeat_header_continued = 
@@ -68,12 +72,25 @@ kable(codebook, "latex",
   column_spec(2, width = "3cm") %>%
   column_spec(3, width = "3cm") %>%
   column_spec(4, width = "3cm")
+
+# Construct display for the codebook regarding the microbiome data
+kable(codebook.micro, format = "latex",
+      caption = "Codebook of the microbiome data 
+      with information about attributes/features",
+      booktabs = T) %>%
+  column_spec(1, width = "4cm") %>%
+  column_spec(2, width = "3cm") %>%
+  column_spec(3, width = "3cm") %>%
+  column_spec(4, width = "3cm")
 ```
 
 \newpage
+## Bigger Dataset
+First, we are going to look at the dataset containing all others results than the microbiome data. This dataset contains (general) information about the lifestyle, if a patient reacted to peanut and in what way. It is essential to first understand this data thoroughly as the makeup of the microbiome can be in line with the kinds of food a patient consumes, and therefore can have an effect to the response threshold a positive provocation endures.
+
 ## Base statistics
 To get a basic picture of the variance and distribution of the data, and which data types are prominent, we call upon the glimpse function. We notice that the data contains `r ncol(peanut.data)` attributes. Additionally, a summary function gives an outline of every attribute, showing each level with a count of its variation. Observing the extent of some attributes' names, especially the last subgroup containing food intake over 1000 kcal, we decided to reduce these labels. For example, for 'brood.met.rozijnen.of.andere.vulling.1000kCal' will be reduced to 'gevuld-brood'. All full names can be found in the supplied codebook.
-Correlation
+
 ```{r Basic stats and reducing label names}
 # Give a glimpse of how the data is distributed
 glimpse(peanut.data)
@@ -83,7 +100,10 @@ summary(peanut.data)
 colnames(peanut.data) <- codebook[, 1]
 ```
 
-## Missing values
+We observe the results from the summary and glimpse functions, and all of the features are of the double data type. This does not mean every feature is inherently numeric as, for example, the feature Gender is depicted as zeroes and ones but is not meant to be interpreted as numeric data. These zeroes and ones could be revamped to, for instance, factors or categorical data types for easier interpretation.
+
+\newpage
+### Missing values
 As we have seen in the results determined by the glimpse function, there are some attributes that contain large amount of missing values. To get a better picture, we will present these attributes better and determine the amount and percentage of missing values. We will also look at a way to fill these values up or remove an attribute entirely.
 
 ```{r Determining missing values}
@@ -94,26 +114,21 @@ lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
 
 As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type. In addition, for further analysis it is essential to differentiate between actual binary and numeric data. Whenever we want to analyze numeric data, we naturally include binary data. For processes like correlation and distribution, it is not really that interesting to look at binary data in a complex manner.
 
-```{r}
-# Convert each "haven_labelled" variable to a factor type
-variable_with_labels <- map(peanut.data, function(x) attr(x, "class") == "haven_labelled") %>%
-  names()
-
-length(variable_with_labels)
-
-peanut.factored <- peanut.data %>%
-  mutate_at(variable_with_labels, as_factor)
+```{r Converting haven_labels}
+peanut.data <- peanut.data %>%
+  # Remove haven labels
+  remove_val_labels()
 ```
 
-As we can see above, each attribute we have is of the haven_labelled class, which is not something we want but if we convert each and every attribute to a factor class, we will not be able to differentiate between actual numeric and categorical data.
+As we can see above, each attribute we have is of the haven_labelled class, which is necessarily not a big deal, but does not seem to benefit to the analysis. Therefore, we removed these labels and with it comes that every feature is now of the double type.
 
 ```{r Table with percentage of missing data}
 # Taking a closer look at the NA values only, again per 61 attributes
 lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
 
 # Determine percentage of missing values
+amount.records <- nrow(peanut.data)
 # Table highlighting every missing data
-amountlength(variable_with_labels).records <- length(rownames(peanut.data))
 table.missing.values <- peanut.data %>%
   summarize_each_(funs("Total.missing" = 
                          sum(. %in% NA, na.rm = TRUE),
@@ -128,105 +143,101 @@ table.missing.values <- data.frame("Missing.values" = table.missing.values[1:183
   # Remove entries with no missing data
   filter(Missing.values != 0)
 
-kable(table.missing.values, booktabs = T,
+kable(table.missing.values, format = "latex", booktabs = T,
       caption = "Features that are missing values, and in what percentage") %>%
   kable_styling(full_width = F, latex_options = "hold_position") %>%
   column_spec(1, bold = T)
 ```
 
-Now we observe the data type NA more closely in figures 4 till 6 and table 1, most of which seem to be located in the symptoms subgroup. Other features, for example, VAR0006, are filled up with NA values and seem like barriers to differentiate between subgroups of data. These features are redundant and are going to be deleted. The breastfeeding attribute seems to be fairly empty as it contains 83.08% NA values, and can therefore be removed. [others need to be discussed] 
+Now we observe the data type NA more closely in figures 4 till 6 and table 1, most of which seem to be located in the symptoms subgroup. Other features, for example, VAR0006, are filled up with NA values and seem like barriers to differentiate between subgroups of data. These [NUMBER] features are redundant and are going to be deleted. The breastfeeding feature seems to be fairly empty as it contains 83.08% NA values, and can therefore be removed. 
 
-Something worth of note seems to occur in the symptoms subgroup; there are missing 33 instances or 50.77% of the data constantly. The missing of this data can be a difference between negative and positive provocations, as the negative instances do not have to show or are simply never observed on having symptoms. Getting rid of these instances means we have to part with all negative provocations, which is not something we want to do. Therefore, we need to discuss how to fill these up. We will investigate if this observation is true.
+Something worth of note seems to occur in the symptoms subgroup; there are missing 33 instances or 50.77% of the data constantly. The missing of this data can be a difference between negative and positive provocations, as the negative instances do not have to show or are simply never observed on having symptoms. Getting rid of these instances means we have to part with all negative provocations, which is not something we want to do. Depending on the type of algorithm, we either have to fill these values up as not every algorithm is able to handle missing values, or  We will investigate if this observation is true.
 
 ```{r Missing values in positive and negative provocations}
-# Missing values per group (positive or negative provocation) in the symptoms subgroup
+# Making a temporary variable to distinguish provocations
 peanut.data <- peanut.data %>%
   mutate(provocation = case_when(ThresholdCumupeanutprotein == 15000 ~ 'negative',
                                  TRUE ~ 'positive'))
-agg <- count(peanut.data, provocation, Buikpijn, Zwelling, Huidreacties)
-ecols <- c(negative = "red", positive = "blue2")
-p1 <- ggplot(agg) +
-  geom_col(aes(x = Buikpijn, y = n, fill = provocation)) + 
 
-  scale_fill_manual(values = ecols) +
-  labs(x = "Buikpijn", y = "Total counts")
-p2 <- ggplot(agg) +
-  geom_col(aes(x = Zwelling, y = n, fill = provocation)) + 
-  scale_fill_manual(values = ecols) +
-  labs(x = "Zwelling", y = "Total counts")
-p3 <- ggplot(agg) +
-  geom_col(aes(x = Huidreacties, y = n, fill = provocation)) + 
-  scale_fill_manual(values = ecols) +
-  labs(x = "Huidreacties", y = "Total counts")
+symptoms.table <- peanut.data %>%
+  # Picking three randomly chosen features to check
+  count(provocation, Buikpijn, Zwelling, Huidreacties)
+
+kable(symptoms.table, format = "latex", booktabs = T,
+      caption = "Negative versus positive provocations' missing values on the Symtoms subgroup") %>%
+  kable_styling(full_width = F, latex_options = "hold_position") %>%
+  column_spec(1, bold = T)
 ```
 
-```{r Zoomed in on NA values in symptoms subgroup graph three, fig.cap="\\label{fig:figs}Compared", fig.align="center", echo=FALSE}
-grid.arrange(p1)
+As we see in table 2, we see a diverse tally of the positive provocations and two groups for the negative provocations. One of these groups has been filled in for two instances. So both are measured on symptoms, whereas most of the negative provocations have not been filled in, as expected. As mentioned earlier, these NA values can be cause limitations in the algorithms we can choose from. A solution for this could be to fill all negative provocations in as zero, just as two instances that have already a valuation. It is logical that a negative provocation would have no symptoms to exposure to peanut. Besides the fact that most NA values are mostly bound to negative provocations, we also see two in the positive provocations column.
+
+```{r Filling in missing values and restructering features}
+peanut.data <- peanut.data %>%
+  # Mutate NA values from negative provocations to 0
+  mutate(across(c(40:72), ~ifelse(provocation == 'negative', 0, .))) %>%
+  # Restructuring Gender; 1 to male and 2 to female
+  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
+
+# Taking a closer look at the effects of filling in these missing values
+lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
 ```
 
-```{r Zoomed in on NA values in symptoms subgroup graph two, fig.cap="\\label{fig:figs}Compared", fig.align="center", echo=FALSE}
-grid.arrange(p2)
-```
+Some features do not have much variance between their valuations. These kind of features do not contribute much information and are therefore not that necessary to keep. Via the library 'caret', we determine which features exhibit zero to low variance and we will remove these from the dataset. Alongside these are features that do not contain valuable information, such as the attribute Breastfeeding, which is almost entirely empty.
 
-```{r Zoomed in on NA values in symptoms subgroup graph three, fig.cap="\\label{fig:figs}Compared", fig.align="center", echo=FALSE}
-grid.arrange(p3)
-```
-
-As we see in figures 7 till 9, we see several positive provocations, and in every figure only one negative provocation instances. The total number of instances visualized in these figures do not add up to the number of instances in the dataset. So, all NA values are not displayed here and belong in a large number to the negative provocations, as we expected. 
-
-The attributes we have established as redundant will be deleted in the following code block. All in all, we deleted 7 and retain a total of `r ncols(peanut.data)` attributes. A part of these attributes were discussed previously, and we add to this 'AtopicSx' and 'ID'.  This is a total net loss of `r (ncols(peanut.data) - 7)/ncols(peanut.data)*100`%.
-
-```{r Attribute deletion}
+```{r Determining zero to low variance and deleting features}
+# Determine features that have almost no variance
+removal.names <- nearZeroVar(peanut.data, names = T)
 # Deletion of attributes that are redundant
 peanut.data <- peanut.data %>% 
-  select(-c('ID', 'Breastfeeding', 'AtopicSx', 'VAR00006', 'VAR00001', 'VAR000063', 'VAR00015'))
+  select(-c('Breastfeeding', 'StoolSample', 'SalivaSamp', 'Location', 'Delivery', removal.names))
 ```
 
-## Normalization/ Standarization
-```{r Distribution on all numeric attributes}
-histogram.plotter <- function(attribute_1, number, attribute_name) {
-  attribute_1 <- unlist(attribute_1)
-  histogram <- ggplot() +
-                geom_bar(mapping = aes(x=attribute_1)) +
-                ggtitle(number) +
-                xlab(attribute_name)
-}
+The features we have established as redundant are be deleted in the previous code block. All in all, we deleted [NUMBER] and retain a total of `r ncol(peanut.data)` features. A part of these features were discussed previously, and we add to this the features i.e. StoolSample, SalivaSamp, Location and Delivery. This is a total net loss of `r (ncol(peanut.data) - [NUMBER])/ncol(peanut.data)*100`% of the features we initially started with.
 
-numeric.data <- select_if(peanut.data, is.numeric) %>%
-  .[ , which(apply(., 2, var) != 0)]
-smaller.codebook <- codebook[]
-numeric.data.log <- log2(numeric.data + 0.1)
+\newpage
+### Correlation
+```{r Determine which numeric data is interesting}
+numeric.data <- peanut.data %>%
+  # Select only a fraction that is not e.g. binary
+  select(c(29, 30, 44:ncol(peanut.data)))
 
-wrapper <- function(data) {
-  p <- list()
-  for ( i in c(1:length(data)) ) {
-    p[[i]] <- histogram.plotter(data[, i], LETTERS[i])
-  }
-  return(p)
-}
-
-numeric.plots <- wrapper(numeric.data)
-numeric.log.plots <- wrapper(numeric.data.log)
+melted.data <- numeric.data %>%
+  # Select all columns that are numeric
+  select_if(is.numeric) %>%
+  # Using everything Combating NA values 
+  cor(use="everything") %>%
+  melt()
 ```
 
-## Correlation
-```{r Correlation on numeric attributes}
-peanut.pca <- prcomp(numeric.data, center = TRUE, scale. = TRUE)
-plot(peanut.pca, type = 'l', main = 'Variance')
+```{r Performing heatmap analysis}
+ggplot(data = melted.data, aes(x = Var1, y = Var2, fill = value)) +
+  geom_tile() + 
+  scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
+  theme(axis.text.x = element_text(angle = 90))
 ```
 
-```{r}
-# Plot the PCA result using the provocation label
+```{r Performing PCA analysis}
+# Performing a PCA analysis on specified numeric data
+peanut.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
+plot(peanut.pca, type = 'l', main = 'Correlation')
+peanut.pca
+# Plot the PCA result using the provocation label, on food intake
 ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
-         groups = as.factor(peanut.data$provocation), ellipse = TRUE,
-         circle = TRUE) +
-    scale_color_discrete(name = '') +
+         groups = peanut.data$provocation[1:24], ellipse = TRUE,
+         circle = TRUE, var.axes = F) +
+    scale_color_discrete(name = 'Provocation type') +
   theme(legend.direction = 'horizontal', legend.position = 'top')
 ```
 
-## Variance
+### Distribution
+```{r}
+
+```
 
 
+\newpage
+## Microbiome data
+Now that we have taken a look at the bigger dataset, we can move on to analyse the microbiome data. This data contains information which species of bacteria live in patients' intestinal system and mouth. The species are grouped in two families, [NAME1] [NAME2], respectfully. 
 
 \newpage
 # References
