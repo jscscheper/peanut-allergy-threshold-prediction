@@ -1,0 +1,184 @@
+﻿Name;Full name;Data type;Description and valuation
+ID;Idnummer;Double;Identification number
+StoolSample;StoolsampleBuf;Double;Stoolsample collected buffer
+SalivaSamp;SalivasampleBuf;Double;Saliva collected buffer
+Location;Location;Double;Location of provocation
+Gender;Gender;Double;Gender
+Age;Age;Double;Age in months when oral food challenge was performed
+AgeGroup;AgegroupVCP;Double;Age group conform Voedsel Consumptie Peiling
+Delivery;Delivery;Double;Way of delivery (pregancy)
+Breastfeeding;Breastfeeding;Double;Duration of breastfeeding in months
+ABfirst3yrs;ABfirst3yrs;Double;Use of antibiotics during first 3 years of life
+ABrecently;ABrecently;Double;Antibiotics used at age older than 3
+Siblings;Siblings;Double;Older or younger siblings
+Pets;Pets;Double;Pets in the home
+Daycare;Daycare;Double;Attendance of day care
+AtopicSx;AtopicSx;Double;Presence of atopic diseases in the patient
+StartatopySx;StartatopySx;Double;Age in months at start first atopy symtpoms
+SxHayfever;SxHayfever;Double;Presence of hay fever in the patient
+Sx_Asthma;Sx_Asthma;Double;Presence of asthma in the patient
+Sx_Eczema;Sx_Eczema;Double;Presence of eczema in the patient
+Sx_FoodAllergy;Sx_FoodAllergy;Double;Presence of food allergy in the patient
+Familyhistoryatopy;Familyhistoryatopy;Double;Family history atopy first degree family member
+Eliminationallergy;Eliminationallergy;Double;Number of foods that are avoided because of food allergy
+sIgE;sIgE;Double;SlgE to peanut < 6 months prior to oral food challenge
+arah2;arah2;Double;arah2 to peanut < 6 months prior to oral food challenge
+SPT;SPT;Double;Skin Prick Test to peanut < 6 months prior to oral food challenge
+CatSenspeanut;CatSenspeanut;Double;slgE and SPT categories
+Peanutallergysymtpoms;Peanutallergysymtpoms;Double;Symptoms to peanut in history
+Symptomseveritypeanut;Symptomseveritypeanut;Double;Most severe symptoms to peanut in history
+Ageofonsetallergydiagnosis;Ageofonsetallergydiagnosis;Double;Age of onset of ANY allergy diagnosis in months
+Ageofonsetfoodallerdiagnosis;Ageofonsetfoodallerdiagnosis;Double;Age of onset of ANY allergy diagnosis
+Dietitian;Dietitian;Double;Dietitian involved
+Dietitiansinceonsetsympt;Dietitiansinceonsetsympt;Double;Dietitian involvement started since onset symptoms
+OpenFCoutcome;OpenFCoutcome;Double;Outcome open food challenge
+DBPCFCoutcome;DBPCFCoutcome;Double;Outcome Double Blind Placebo Control Challenge (DBPCC)
+OutcomeFC;OutcomeFC;Double;Outcome Open or DBPCFC
+Thresholddose;Thresholddose;Double;Reactive dose in Open or DBPCFC = last dose administrated before the challenge was stopped in mg pinda protein
+ThresholdCumupeanutprotein;ThresholdCumupeanutprotein;Double;"Cumulative taken mg peanut protein on which a reaction was observed in Open or DBPCFC; provocation was stopped"
+Dosisherhaald;Dosisherhaald;Double;Dosis repeated
+DosisOpgegeten;DosisOpgegeten;Double;Dosis eaten completely
+Huidreacties;Huidreacties;Double;Most severe skin reaction to reactive dose
+Jeuk;Jeuk;Double;Itiching to reactive dose
+Erytheem;Erytheem;Double;Erythema to reactive dose
+Urticaria;Urticaria;Double;Urticaria to reactive dose
+Zwelling;Zwelling;Double;Swelling to reactive dose
+Overigehuidreact;Overigehuidreact;Double;Other skin reactions to reactive dose
+Gastrointestinalereact;Gastrointestinalereact;Double;Gastrointestinal reaction to reactive dose
+Zwellingtonggehemelte;Zwellingtonggehemelte;Double;Swelling on tongue or palate to reactive dose
+Jeukmondkeel;Jeukmondkeel;Double;Itiching to mouth or throat to reactive dose
+Buikpijn;Buikpijn;Double;Stomach ache to reactive dose
+Misselijkheid;Misselijkheid;Double;Nausea to reactive dose
+Spugen;Spugen;Double;Spitting to reactive dose
+Diarree;Diarree;Double;Diarrhea to reactive dose
+Overigemaagdarmreact;Overigemaagdarmreact;Double;Other stomach/intestine reactions to reactive dose
+Respiratoirereact;Respiratoirereact;Double;Respiratory reaction to reactive dose
+Neusobstructie;Neusobstructie;Double;Nassal obstruction to reactive dose
+Niezen;Niezen;Double;Sneezing to reactive dose
+Conjunctivitis;Conjunctivitis;Double;Pink eye to reactive dose
+Loopneus;Loopneus;Double;Runny nose to reactive dose
+Zwellingkeel;Zwellingkeel;Double;Swelling throat to reactive dose
+Stridorheesheid;Stridorheesheid;Double;Stridor hoarseness to reactive dose
+Hoesten;Hoesten;Double;Coughing to reactive dose
+Moelijkslikken;Moelijkslikken;Double;Having difficulty with swallowing due to reactive dose
+Benauwdheid;Benauwdheid;Double;Distress to reactive dose
+Astmaaanval;Astmaaanval;Double;Asthma attack to reactive dose
+Overigerespiratoirereact;Overigerespiratoirereact;Double;Other respiratory reactions to reactive dose
+Cardiovascreact;Cardiovascreact;Double;Cardiova reaction to reactive dose
+Tachycardie;Tachycardie;Double;Tachyarrhythmia to reactive dose
+Slapworden;Slapworden;Double;Slacken to reactive dose
+Hypotensie;Hypotensie;Double;Hypotension to reactive dose
+Verminderdbewustzijn;Verminderdbewustzijn;Double;Reduced consciosness to reactive dose
+Acutegedragsverandering;Acutegedragsverandering;Double;Acute behavioral change to reactive dose
+Overigecardiovasckl;Overigecardiovasckl;Double;Other cardio reactions to reactive dose
+VAR00006;VAR00006;Double;Filler
+Protein;Protein;Double;Protein intake converted to per 1000 kCal
+Carbohydrates;Carbohydrates;Double;Carbohydrates intake converted to per 1000 kCal
+Mono.Disaccharides;Mono.Disaccharides;Double;Mono-disaccharides intake converted to per 1000 kCal
+Polysaccharides;Polysaccharides;Double;Polysaccharides intake converted to per 1000 kCal
+Fat;Fat;Double;Fat intake converted to per 1000 kCal
+Saturatedfat;Saturatedfat;Double;Saturatedfat intake converted to per 1000 kCal
+MonoUnsaturatedfat;MonoUnsaturatedfat;Double;Mono unsaturated fat intake converted to per 1000 kCal
+Polyunsaturatedfat;Polyunsaturatedfat;Double;Polyunsaturatedfat intake converted to per 1000 kCal
+Linoleicacid;Linoleicacid;Double;Linoleicacid intake converted to per 1000 kCal
+Omega3;Omega3;Double;Omega 3 intake converted to per 1000 kCal
+Omega6;Omega6;Double;Omega 6 intake converted to per 1000 kCal
+omega6.omega3.ratio;omega6.omega3.ratio;Double;Omega 6 intake to omega 3 intake ratio converted to per 1000 kCal
+ALA;ALA;Double;ALA intake converted to per 1000 kCal
+EPA;EPA;Double;EPA intake converted to per 1000 kCal
+DHA;DHA;Double;DHA intake converted to per 1000 kCal
+Dietaryfiber;Dietaryfiber;Double;Dietaryfiber intake converted to per 1000 kCal
+Alcohol;Alcohol;Double;Alcohol intake converted to per 1000 kCal
+Calcium;Calcium;Double;Calcium intake converted to per 1000 kCal
+Phosphorus;Phosphorus;Double;Phosphorus intake converted to per 1000 kCal
+Iron;Iron;Double;Iron intake converted to per 1000 kCal
+Magnesium;Magnesium;Double;Magnesium intake converted to per 1000 kCal
+Zinc;Zinc;Double;Zinc intake converted to per 1000 kCal
+Selenium;Selenium;Double;Selenium intake converted to per 1000 kCal
+Koper;Koper;Double;Copper intake converted to per 1000 kCal
+Iodine;Iodine;Double;Iodine intake converted to per 1000 kCal
+RAE;RAE;Double;Retinol Activity Equivalent intake converted to per 1000 kCal
+VitB1;VitB1;Double;Vitamin B1 intake converted to per 1000 kCal
+VitB2;VitB2;Double;Vitamin B2 intake converted to per 1000 kCal
+VitB3;VitB3;Double;Vitamin B3 intake converted to per 1000 kCal
+VitB6;VitB6;Double;Vitamin B6 intake converted to per 1000 kCal
+VitB11;VitB11;Double;Vitamin B11 intake converted to per 1000 kCal
+VitB12;VitB12;Double;Vitamin B12 intake converted to per 1000 kCal
+VitC;VitC;Double;Vitamin C intake converted to per 1000 kCal
+VitD;VitD;Double;Vitamin D intake converted to per 1000 kCal
+VitE;VitE;Double;Vitamin E intake converted to per 1000 kCal
+VAR00001;VAR00001;Double;Filler
+VitD.PLUS.VitDSupp;VitD.PLUS.VitDSupp;Double;Dietary vitamin D intake + vitamin D supplements intake converted to per 1000 kCal
+RAE.PLUS.RAESupp;RAE.PLUS.RAESupp;Double;Dietary RAE intake + RAE supplements intake converted to per 1000 kCal
+Zinc.PLUS.ZincSupp;Zinc.PLUS.ZincSupp;Double;Dietary zinc intake + zinc supplements intake converted to per 1000 kCal
+Iron.PLUS.IronSupp;Iron.PLUS.IronSupp;Double;Dietary iron intake + iron supplements intake converted to per 1000 kCal
+Omega3.PLUS.Omega3Supp;Omega3.PLUS.Omega3Supp;Double;Dietary omega 3 intake + omega 3 supplements intake converted to per 1000 kCal
+Omega6.PLUS.Omega6Supp;Omega6.PLUS.Omega6Supp;Double;Dietary omega 6 intake + omega 6 supplements intake converted to per 1000 kCal
+EPA.PLUS.EPASupp;EPA.PLUS.EPASupp;Double;Dietary EPA intake + EPA supplements intake converted to per 1000 kCal
+DHA.PLUS.DHASupp;DHA.PLUS.DHASupp;Double;Dietary DHA intake + DHA supplements intake converted to per 1000 kCal
+VAR000063;VAR00063;Double;Filler
+fishlean;fishleanFFQ;Double;Average amount of lean fish in grams per day based on FFQ
+fishmediumfat;fishmediumfatFFQ;Double;Average amount of medium fat fish (= tongue) in grams per day based on FFQ
+fishfat;fishfatFFQ;Double;Average amount of fatty fish in grams per day based on FFQ
+seafood;seafood;Double;Average amount of sea food in grams per day based on FFQ
+VAR00015;VAR00015;Double;Filler
+drinken;drinken;Double;Intake drinks per 1000 kCal in grams or ml
+groenten;groenten;Double;Intake vegetables per 1000 kCal in grams or ml
+melkprod;melk.en.melkproducten;Double;Intake milk and milk products per 1000 kCal in grams or ml
+noten.snacks;noten.zaden.snacks;Double;Intake nuts, seeds, and snacks per 1000 kCal in grams or ml
+zoetigheden;suiker.snoep.zoet.beleg.en.zoete.sauzen;Double;Intake sugar, candy, sweet toppings, and sweet sauces per 1000 kCal in grams or ml
+vet.olie;vetten.olien.en.hartige.sauzen;Double;Intake fats, oils, and savory sauces per 1000 kCal in grams or ml
+vleeswaren.gevog;vlees.vleeswaren.en.gevogelte;Double;Intake meat, cold cuts, and poultry per 1000 kCal in grams or ml
+restgroep;restgroep;Double;Intake others per 1000 kCal in grams or ml
+aard.gekookt;gekookte.aardappelen.en.puree;Double;Intake boiled potatoes and mash per 1000 kCal in grams or ml
+aard.bewerkt;frites.en.gebakken.of.bewerkte.aardappelgerechten;Double;Intake French fries and baked or processed potato dishes per 1000 kCal in grams or ml
+kaas.kwark;kaas.halfvolle.en.volle.kwark;Double;Intake cheese, semi-skinned and full-fat cottage cheese per 1000 kCal in grams or ml
+kruid.ongemend;kruiden.en.specerijen.ongemend;Double;Intake herbs and spices, unmixed per 1000 kCal in grams or ml
+melkdrank;verse.melk.en.melkdranken.halfvol.en.vol;Double;Intake fresh milk and milk drinks, semi-skinned and full per 1000 kCal in grams or ml
+zuivel.choco.dr;zuiveldrank.en.chocolademelk;Double;Intake dairy drinks and chocolate milk per 1000 kCal in grams or ml
+ijs.milkshake;ijs.en.milkshake;Double;Intake ice and milkshakes per 1000 kCal in grams or ml
+gefer.zuivel;gefermenteerde.zuivel.excl.karnemelkse.pap;Double;Intake fermented dairy excluding buttermilk porridge per 1000 kCal in grams or ml
+gefer.zuivel.hv.v;halfvolle.en.volle.gefermenteerde.zuivel;Double;Intake semi-skimmed and full fermented dairy per 1000 kCal in grams or ml
+noten.zaden;noten.en.zaden;Double;Intake nuts and seeds per 1000 kCal in grams or ml
+chips.zoutjes;chips.en.zoutjes;Double;Intake chips and pretzels per 1000 kCal in grams or ml
+peulvr.hummus;peulvruchten.en.hummus;Double;Intake legumes and hummus per 1000 kCal in grams or ml
+soep.zonder.peulvrucht;soep.zonder.peulvruchten;Double;Intake soup without legumes per 1000 kCal in grams or ml
+koffie.thee;koffie.thee;Double;Intake coffee and tea per 1000 kCal in grams or ml
+sap.verhit;vruchten.en.groentensap.verhit;Double;Intake heated fruits and vegatable juice per 1000 kCal in grams or ml
+fris.lim.sportdrank;frisdrank.limonade.en.sportdrank;Double;Intake soda, lemonade, and sports drink per 1000 kCal in grams or ml
+water;water;Double;Intake water per 1000 kCal in grams or ml
+bon.choco.candy;bonbons.chocolade.candybars;Double;Intake bonbons, chocolate, and candy bars per 1000 kCal in grams or ml
+snoep;snoep;Double;Intake soups per 1000 kCal in grams or ml
+suiker;suiker;Double;Intake sugar per 1000 kCal in grams or ml
+zoet.beleg;zoet.beleg;Double;Intake sweet-toppings per 1000 kCal in grams or ml
+boter;boter;Double;Intake butter per 1000 kCal in grams or ml
+halverine;halvarine;Double;Intake low-fat margarine per 1000 kCal in grams or ml
+marg.frituurvet;margarine.bak.en.braad.vloeibaar.frituurvet;Double;Intake margarine, baking and roasting, and liquid frying fat per 1000 kCal in grams or ml
+olijfolie;olijfolie;Double;Intake olive oil per 1000 kCal in grams or ml
+om6.olie;omega.6.rijke.olie;Double;Intake omega 6-rich oil per 1000 kCal in grams or ml
+saus.dres.kruidmeng;saus.jus.dressing.kruidenmengsel;Double;Intake sauces, dressings, and spice mixes per 1000 kCal in grams or ml
+mag.vis;magere.vis;Double;Intake lean fish per 1000 kCal in grams or ml
+vet.vis;vette.vis;Double;Intake fatty fish per 1000 kCal in grams or ml
+gehakt;gehakt;Double;Intake minced meat per 1000 kCal in grams or ml
+kip.gevogelte;kip.en.gevogelte;Double;Intake chicken and poultry per 1000 kCal in grams or ml
+vlees;vlees;Double;Intake meat per 1000 kCal in grams or ml
+vleeswaren;vleeswaren;Double;Intake (prepared) meat products per 1000 kCal in grams or ml
+leverpr.orgaanvl;leverproducten.orgaanvlees;Double;Intake liver products and organ meats per 1000 kCal in grams or ml
+beschuit;beschuit.knackebrod.crackers.ed;Double;Intake rusk per 1000 kCal in grams or ml
+volk.brood;volkorenbrood;Double;Intake whole grains bread per 1000 kCal in grams or ml
+wit.brood;wit.brood;Double;Intake white bread per 1000 kCal in grams or ml
+rest.brood;bruin.meergranen.rest.brood;Double;Intake brown, multigrain, and other breads per 1000 kCal in grams or ml
+croissants;croissants;Double;Intake croissants per 1000 kCal in grams or ml
+gevuld.brood;brood.met.rozijnen.of.andere.vulling;Double;Intake bread with filling per 1000 kCal in grams or ml
+diversen;diversen;Double;Intake miscellaneous per 1000 kCal in grams or ml
+ei;eieren;Double;Intake egg per 1000 kCal in grams or ml
+vers.fruit;vers.fruit;Double;Intake fresh fruits per 1000 kCal in grams or ml
+appelmoes.fruitcon;appelmoes.en.fruitconserven;Double;Intake applesauce and fruit preserves per 1000 kCal in grams or ml
+gedr.fruit;gedroogd.fruit;Double;Intake dried fruit per 1000 kCal in grams or ml
+kleine.koek;kleine.koekjes.en.biscuits;Double;Intake small biscuits per 1000 kCal in grams or ml
+cake.gr.koek;cake.en.grote.koeken;Double;Intake large cakes per 1000 kCal in grams or ml
+ontbijtkoek.koekreep;ontbijtkoek.en.koekrepen;Double;Intake gingerbread and cookie bars per 1000 kCal in grams or ml
+ontbijtgraan.zndr.havermout;ontbijtgranen.zonder.havermout;Double;Intake cereal without outmeal per 1000 kCal in grams or ml
+volk.graan;volk.granen.en.bindmiddel;Double;Intake whole grains and tickener per 1000 kCal in grams or ml
+groente.bereid;bereide.groente;Double;Intake prepared vegetables per 1000 kCal in grams or ml
+groente.rauw;rauwe.groente.olijven;Double;Intake raw vegetables per 1000 kCal in grams or ml
