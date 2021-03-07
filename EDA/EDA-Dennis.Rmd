@@ -1,6 +1,6 @@
 ---
 title: "EDA on a dataset about pinda allergy (Dennis' version)"
-author: "Martijn van der Werff and Dennis Scheper - ... & 373689"
+author: "Martijn van der Werff and Dennis Scheper - 345772 & 373689"
 date: "`r Sys.Date()`"
 output: 
   pdf_document:
@@ -97,7 +97,7 @@ glimpse(peanut.data)
 # Basic statistics - min, max, mean etc.
 summary(peanut.data)
 # Reducing some label names as defined in the codebook
-colnames(peanut.data) <- codebook[, 1]
+colnames(peanut.data) <- codebook.big[, 1]
 ```
 
 We observe the results from the summary and glimpse functions, and all of the features are of the double data type. This does not mean every feature is inherently numeric as, for example, the feature Gender is depicted as zeroes and ones but is not meant to be interpreted as numeric data. These zeroes and ones could be revamped to, for instance, factors or categorical data types for easier interpretation.
@@ -172,14 +172,19 @@ kable(symptoms.table, format = "latex", booktabs = T,
 As we see in table 2, we see a diverse tally of the positive provocations and two groups for the negative provocations. One of these groups has been filled in for two instances. So both are measured on symptoms, whereas most of the negative provocations have not been filled in, as expected. As mentioned earlier, these NA values can be cause limitations in the algorithms we can choose from. A solution for this could be to fill all negative provocations in as zero, just as two instances that have already a valuation. It is logical that a negative provocation would have no symptoms to exposure to peanut. Besides the fact that most NA values are mostly bound to negative provocations, we also see two in the positive provocations column.
 
 ```{r Filling in missing values and restructering features}
+peanut.data
 peanut.data <- peanut.data %>%
   # Mutate NA values from negative provocations to 0
   mutate(across(c(40:72), ~ifelse(provocation == 'negative', 0, .))) %>%
   # Restructuring Gender; 1 to male and 2 to female
-  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
+  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female')) %>%
+  # Removal of one instance that is missing a lot of data
+  filter(ID != 415) %>%
+  # Fill in one missing value the AgeGroup
+  mutate_at(vars("AgeGroup"), ~ifelse(is.na(.), 1, .))
 
 # Taking a closer look at the effects of filling in these missing values
-lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
+lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+48)], cluster = T))
 ```
 
 Some features do not have much variance between their valuations. These kind of features do not contribute much information and are therefore not that necessary to keep. Via the library 'caret', we determine which features exhibit zero to low variance and we will remove these from the dataset. Alongside these are features that do not contain valuable information, such as the attribute Breastfeeding, which is almost entirely empty.
@@ -187,25 +192,32 @@ Some features do not have much variance between their valuations. These kind of 
 ```{r Determining zero to low variance and deleting features}
 # Determine features that have almost no variance
 removal.names <- nearZeroVar(peanut.data, names = T)
+removal.names
 # Deletion of attributes that are redundant
 peanut.data <- peanut.data %>% 
-  select(-c('Breastfeeding', 'StoolSample', 'SalivaSamp', 'Location', 'Delivery', removal.names))
+  select(-c('Breastfeeding', 'StoolSample', 'SalivaSamp', 'Location', 'Delivery', 'omega6.omega3.ratio'))
 ```
 
-The features we have established as redundant are be deleted in the previous code block. All in all, we deleted [NUMBER] and retain a total of `r ncol(peanut.data)` features. A part of these features were discussed previously, and we add to this the features i.e. StoolSample, SalivaSamp, Location and Delivery. This is a total net loss of `r (ncol(peanut.data) - [NUMBER])/ncol(peanut.data)*100`% of the features we initially started with.
+The features we have established as redundant are be deleted in the previous code block. All in all, we deleted [NUMBER] and retain a total of `r ncol(peanut.data)` features. A part of these features were discussed previously, and we add to this the features i.e. StoolSample, SalivaSamp, Location and Delivery. This is a total net loss of `r (ncol(peanut.data) - (length(removal.names) + 5)/ncol(peanut.data)*100`% of the features we initially started with.
 
 \newpage
 ### Correlation
 ```{r Determine which numeric data is interesting}
 numeric.data <- peanut.data %>%
   # Select only a fraction that is not e.g. binary
-  select(c(29, 30, 44:ncol(peanut.data)))
+  select_if(is.numeric) %>%
+  # and interesting too look at
+  select(c(29, 30, 44:147))
+food.intake.data <- na.omit(peanut.data[44:(ncol(peanut.data))])
 
 melted.data <- numeric.data %>%
-  # Select all columns that are numeric
-  select_if(is.numeric) %>%
-  # Using everything Combating NA values 
+  # Using the method everything to combat NA values 
   cor(use="everything") %>%
+  melt()
+
+melted.food.data <- food.intake.data %>%
+  select(-c(provocation)) %>%
+  cor() %>%
   melt()
 ```
 
@@ -214,30 +226,92 @@ ggplot(data = melted.data, aes(x = Var1, y = Var2, fill = value)) +
   geom_tile() + 
   scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
   theme(axis.text.x = element_text(angle = 90))
+
+ggplot(data = melted.food.data, aes(x = Var1, y = Var2, fill = value)) +
+  geom_tile() + 
+  scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
+  theme(axis.text.x = element_text(angle = 90))
 ```
 
 ```{r Performing PCA analysis}
-# Performing a PCA analysis on specified numeric data
 peanut.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
+food.pca <- food.intake.data %>%
+  select(-c(provocation)) %>%
+  prcomp(center = TRUE, scale. = TRUE)
 plot(peanut.pca, type = 'l', main = 'Correlation')
-peanut.pca
-# Plot the PCA result using the provocation label, on food intake
+plot(food.pca, type = 'l', main = 'Correlation (food intake only)')
+```
+
+```{r Plotting the resulting PCA}
+# Plot the PCA result using the provocation label on food intake
 ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
-         groups = peanut.data$provocation[1:24], ellipse = TRUE,
+         groups = peanut.data$provocation[1:25], ellipse = TRUE,
+         circle = TRUE, var.axes = F) +
+    scale_color_discrete(name = 'Provocation type') +
+  theme(legend.direction = 'horizontal', legend.position = 'top')
+
+ggbiplot(food.pca, obs.scale = 1, var.scale = 1,
+         groups = food.intake.data$provocation, ellipse = TRUE,
          circle = TRUE, var.axes = F) +
     scale_color_discrete(name = 'Provocation type') +
   theme(legend.direction = 'horizontal', legend.position = 'top')
 ```
 
+\newpage
 ### Distribution
-```{r}
+```{r Count the distinct values in the Symptoms subgroup}
+library(ggpubr)
+# Count distinct values in the Symptoms subgroup
+count.symptoms <- peanut.data[c(40:72)] %>%
+  gather(key, value) %>%
+  count(value)
 
+agg <- count(peanut.data, AgeGroup, Gender)
+
+ggplot(count.symptoms, aes(x="Part of valuations in Symptoms", y=n, fill=value)) +
+  geom_bar(stat="identity", width=1, color="white") +
+  coord_polar("y", start=0) 
+```
+
+Hieronder bevindt zich een voorbeeld:
+
+```{r}
+library(pals)
+# Count data we want to compare
+agg <- count(peanut.data, AgeGroup, Buikpijn, Gender)
+# Determine a color scheme for 71 values
+ecols <- c(alphabet(26), cols25(25), glasbey(22))
+
+# Order variables from high to low via '-n'
+agg_ord <- mutate(agg,
+                  AgeGroup = reorder(AgeGroup, -n, sum),
+                  Buikpijn = reorder(Buikpijn, -n, sum))
+# p1: bar plot combined, and p2: per gender
+p1 <- ggplot(agg_ord) +
+      geom_col(aes(x = AgeGroup, y = n, fill = Buikpijn)) +
+      #scale_fill_manual(values = ecols) +
+      theme(legend.position = 'none') +
+      labs(x ="Age [group]", y = "Total counts")
+      
+p1 <- p1 + facet_wrap(~Gender) +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+# Do the same as above, only now with pie charts
+p2 <- ggplot(agg_ord) +
+      geom_col(aes(x = 1, y = n, fill = medical_specialty),
+               position = "fill") +
+      coord_polar(theta = "y") +
+      scale_fill_manual(values = ecols) +
+      theme(legend.position = 'none')
+p2 <- p2 + facet_wrap(~gender) +
+    theme_bw() +
+    theme(legend.position = 'none')
+plot(p1)
 ```
 
 
 \newpage
 ## Microbiome data
-Now that we have taken a look at the bigger dataset, we can move on to analyse the microbiome data. This data contains information which species of bacteria live in patients' intestinal system and mouth. The species are grouped in two families, [NAME1] [NAME2], respectfully. 
+Now that we have taken a look at the bigger dataset, we can move on to analyse the microbiome data. This data contains information which species of bacteria live in patients' intestinal system and mouth. The species are grouped in two families, [NAME1] and FAVF, respectfully. FAVF is an abbreviation for 
 
 \newpage
 # References
