@@ -1,0 +1,9 @@
+```{r Load in data and libraries}
+library(readxl)
+setwd("/commons/Themas/Thema11/VliegBoerstra")
+microbiome.data <- read_excel("Microbioomdata Digestiv.xlsx")
+View(microbiome.data)
+
+microbiome.data %>%
+  distinct(Studienummer, .keep_all = T)
+```
