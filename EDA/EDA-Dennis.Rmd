@@ -18,7 +18,7 @@ Data was gathered from multiple hospitals regarding children aged 7 to 212 month
 
 \begin{enumerate}
 \item General information (features 1-4)
-\item Patient characteristics (features 5-22),
+\item Patient characteristics (features 5-22),[]
 \item Peanut sensitivity (features 23-26),
 \item Responses to peanut, diet and dietitian guidance (features 27-32),
 \item Dosage in food challenge (features 33-39),
@@ -49,6 +49,8 @@ library(plyr)
 library(dplyr, warn.conflicts = FALSE)
 library(tidyverse)
 library(visdat)
+library(ggpubr)
+library(scales)
 library(grid)
 library(gridExtra)
 library(ggbiplot)
@@ -101,6 +103,114 @@ colnames(peanut.data) <- codebook.big[, 1]
 ```
 
 We observe the results from the summary and glimpse functions, and all of the features are of the double data type. This does not mean every feature is inherently numeric as, for example, the feature Gender is depicted as zeroes and ones but is not meant to be interpreted as numeric data. These zeroes and ones could be revamped to, for instance, factors or categorical data types for easier interpretation.
+
+```{r}
+patient_characteristics <- peanut.data[5:22]
+allergies <- rowSums(patient_characteristics[,c(13:18)])
+gender <- factor(patient_characteristics$Gender)
+levels(gender)[levels(gender) == 1] <- "Men"
+levels(gender)[levels(gender) == 2] <- "Woman"
+p <- ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
+     geom_boxplot(aes(fill=gender)) +
+     labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
+p
+```
+
+
+```{r}
+ggplot(data=patient_characteristics, aes(x=gender, y=ABfirst3yrs, fill=gender)) +
+  geom_bar(stat="identity")
+
+ggplot(data=patient_characteristics, aes(x=gender, y=ABrecently, fill=gender)) +
+  geom_bar(stat="identity")
+```
+
+```{r}
+library(car)
+scatterplot(allergies ~ Age, data = patient_characteristics)
+```
+
+```{r}
+library(car)
+scatterplot(allergies ~ Age | gender, data = patient_characteristics)
+```
+
+```{r}
+to.plot <- data.frame(patient_characteristics$Gender, allergies)
+ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=gender)) + ggtitle("Density plot ")
+```
+
+```{r}
+to.plot <- data.frame(patient_characteristics$Age, allergies)
+to.plot$patient_characteristics.Age <- to.plot$patient_characteristics.Age / 12
+wfact <- cut(to.plot$patient_characteristics.Age, 6, labels=c('0-3', '3-6', '6-9', '9-12', '12-15', '15-18')) 
+ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=wfact)) + ggtitle("Density plot ")
+```
+
+```{r}
+# Prepare the data set
+x <- patient_characteristics$ABfirst3yrs
+y <- allergies
+z <- patient_characteristics$Pets
+grps <- gender
+colors <- c("#999999", "#E69F00", "#56B4E9")
+colors <- colors[as.numeric(wfact)]
+library(scatterplot3d)
+s3d <- scatterplot3d(x, y, z, pch = 16, type = "h", color = colors)
+legend(s3d$xyz.convert(7.5, 3, 4.5), legend = levels(wfact),
+      col =  c("#999999", "#E69F00", "#56B4E9"), pch = 16)
+```
+
+# Overige data
+
+```{r}
+sensibilities <- peanut.data[23:26]
+data_peanut_provocations <- peanut.data[27:32]
+info_dosis_provocations <-peanut.data[33:39]
+primairy_value <- peanut.data[37]
+symtoms <- peanut.data[40:72]
+mean_nutrients_three_days <- peanut.data[74:108]
+food_plus_suplements <- peanut.data[110:117]
+fish_fatty_acids <- peanut.data[119:122]
+mean_foods_three_days <- peanut.data[124:183]
+```
+
+```{r, warning=FALSE}
+library(reshape2)
+
+density.func <- function(data.to.plot) {
+  for_dist <- melt(log2(data.to.plot))
+  p <- ggplot(aes(x=value, colour=variable), data=for_dist)
+  p + geom_density() + theme(legend.position = "none")
+}
+
+density.func(mean_nutrients_three_days)
+density.func(fish_fatty_acids)
+density.func(mean_foods_three_days)
+density.func(food_plus_suplements)
+```
+
+# Dosis comparison
+
+```{r}
+dosis <- info_dosis_provocations[1:3]
+dosis <- melt(dosis)
+sort(dosis$value)
+ggplot(dosis, aes(fill=value, y=value, x=variable)) + 
+    geom_bar(position="fill", stat="identity")
+
+```
+
+```{r}
+to.plot <- peanut.data %>%
+  select(Thresholddose, ThresholdCumupeanutprotein) %>%
+  filter(ThresholdCumupeanutprotein != 15000) %>%
+  group_by(Thresholddose)
+to.plot <- aggregate(to.plot$ThresholdCumupeanutprotein, list(factor(to.plot$Thresholddose)), mean)   
+plot(to.plot$x, type = "l", to.plot$Group.1, main = "Exponential relation between threshold dosis and cumulative protein values",
+     xlab = "Cumulative protein value (mg peanut)",
+     ylab = "Threshold category")
+```
 
 \newpage
 ### Missing values
@@ -178,7 +288,7 @@ peanut.data <- peanut.data %>%
   # Mutate NA values from negative provocations to 0
   mutate(across(c(40:72), ~ifelse(provocation == 'negative', 0, .))) %>%
   # Restructuring Gender; 1 to male and 2 to female
-  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female')) %>%
+  mutate(Gender = case_when(Gender == 1 ~ 'tmale', TRUE ~ 'female')) %>%
   # Removal of one instance that is missing a lot of data
   filter(ID != 415) %>%
   # Fill in one missing value the AgeGroup
@@ -212,7 +322,7 @@ food.intake.data <- peanut.data %>%
   # Select only a fraction that is not e.g. binary
   # and interesting too look at
   select(c(67:ncol(peanut.data))) %>%
-  select_if(is.numeric)[]
+  select_if(is.numeric)
 
 library(reshape2)
 melted.data <- food.intake.data %>%
@@ -220,6 +330,7 @@ melted.data <- food.intake.data %>%
   cor() %>%
   melt()
 ```
+
 
 With these values coming from this calculation, we constructed a heatmap. This heatmap contains many features, which makes reading their label names difficult to do. To circumvent that and make the graph a little less complex, we are disabling the label names for the x-axis.
 
@@ -239,7 +350,7 @@ plot(peanut.pca, type = 'l', main = 'Correlation')
 ```{r Plotting the resulting PCA}
 # Plot the PCA result using the provocation label on food intake
 ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
-         groups = peanut.data$provocation, ellipse = TRUE,
+         groups = peanut.data$provocation[1:63], ellipse = TRUE,
          circle = TRUE, var.axes = F) +
     scale_color_discrete(name = 'Provocation type') +
   theme(legend.direction = 'horizontal', legend.position = 'top')
@@ -250,23 +361,41 @@ ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
 \newpage
 ### Distribution
 ```{r Count the distinct values in the Symptoms subgroup}
-library(ggpubr)
 # Count distinct values in the Symptoms subgroup
 View(peanut.data)
 count.symptoms <- peanut.data[c(34:66)] %>%
   gather(key, value) %>%
   count(value)
 
-library(scales)
+
 vals <- count.symptoms$n
 val_names <- sprintf("%s (%s)", c("Class 0", "Class 1", "Class 2", "Class 3", "NA"), 
                      percent(round(vals/sum(vals), 2)))
 vals <- round(vals/sum(vals), 2) * 100
 names(vals) <- val_names
 
+library(waffle)
 # Plot to a waffle graph
 waffle(vals, title = "Distribution of Symptoms values")
 ```
+
+
+```{r}
+dims <- as.data.frame(dim(peanut.data))
+colnames(dims) <- "Dimensions"
+row.names(dims) <- c("Instances", "Attributes")
+dims %>%
+  kbl() %>%
+  kable_styling()
+```
+*Table 1.*
+
+In the boxplot below are the provocations between men and woman compared. Men show a higher mean provocation value compared to woman, around one more. After more carefully analyzing the data set this can may be explained. The next visualizing carried out is the antibiotic use.
+
+*Figure 1.*
+
+The bar plots below show the cumulative antibiotic 
+
 
 
 \newpage
