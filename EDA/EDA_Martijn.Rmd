@@ -5,26 +5,23 @@ date: "3/1/2021"
 output: html_document
 ---
 
-TO DO: 
+# Distribution
 
-- Density plots
-- Bar plots
+An important step before drawing conclusions from data in research is to understand the distribution of the data set one is working with. Outliers, unevenly spread attributes and wrong scaling of data could result in falsely drawn conclusions.
 
-# Patient characteristic data
-
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, warning=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 library(haven)
 library(kableExtra)
 library(ggplot2)
 ```
 
-```{r}
+```{r, warning=FALSE}
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 dataset <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
 ```
 
-First the dimensions of the data are viewed. As displayed below there are many attributes present, 183, but not as much instances, namely 65. This makes it even more important to carefully analyze the attributes.
+Dimensions of the data set are viewed first. As displayed below there are many attributes present, 183, but not as much instances, namely 65. Therefore it is in this case useful to analyze the attributes carefully in the following steps.
 
 ```{r}
 dims <- as.data.frame(dim(dataset))
@@ -34,8 +31,9 @@ dims %>%
   kbl() %>%
   kable_styling()
 ```
+*Table 1.*
 
-Next the amount of provocations per gender in visualized below. It shows a difference in the amount of provocations between men and women.
+In the boxplot below are the provocations between men and woman compared. Men show a higher mean provocation value compared to woman, around one more. After more carefully analyzing the data set this can may be explained. The next visualizing carried out is the antibiotic use.
 
 ```{r}
 dataset[is.na(dataset)] <- 0
@@ -50,7 +48,9 @@ p <- ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
 p
 ```
 
-Bar plot of the use of antibiotics
+*Figure 1.*
+
+The bar plots below show the cumulative antibiotic 
 
 ```{r}
 ggplot(data=patient_characteristics, aes(x=gender, y=ABfirst3yrs, fill=gender)) +
@@ -109,7 +109,7 @@ fish_fatty_acids <- dataset[119:122]
 mean_foods_three_days <- dataset[124:183]
 ```
 
-```{r}
+```{r, warning=FALSE}
 library(reshape2)
 
 density.func <- function(data.to.plot) {
@@ -124,8 +124,11 @@ density.func(mean_foods_three_days)
 density.func(food_plus_suplements)
 ```
 
+# Dosis comparison
+
 ```{r}
-plot(data_peanut_provocations, info_dosis_provocations)
+#ggplot(info_dosis_provocations[1:3], aes(fill=, y=value, x=specie)) + 
+#    geom_bar(position="stack", stat="identity")
 ```
 
 
