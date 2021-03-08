@@ -54,13 +54,13 @@ library(scales)
 library(grid)
 library(gridExtra)
 library(ggbiplot)
+library(readxl)
 
 # Load in codebook and data
 codebook.big <- read.csv("data/codebook-big.csv", sep = ";", header = T)
 codebook.micro <- read.csv("data/codebook-micro.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
-#micobiome.data <- read.csv("210304 opgeschoonde datatabel Digestiv studie.xlsx")
 
 # Construct table format to display the codebook.big
 kable(codebook.big, format = "latex",
@@ -90,6 +90,23 @@ kable(codebook.micro, format = "latex",
 ## Bigger Dataset
 First, we are going to look at the dataset containing all others results than the microbiome data. This dataset contains (general) information about the lifestyle, if a patient reacted to peanut and in what way. It is essential to first understand this data thoroughly as the makeup of the microbiome can be in line with the kinds of food a patient consumes, and therefore can have an effect to the response threshold a positive provocation endures.
 
+```{r}
+dims <- as.data.frame(dim(peanut.data))
+colnames(dims) <- "Dimensions"
+row.names(dims) <- c("Instances", "Attributes")
+dims %>%
+  kbl() %>%
+  kable_styling()
+```
+
+*Table 1.*
+
+In the boxplot below are the provocations between men and woman compared. Men show a higher mean provocation value compared to woman, around one more. After more carefully analyzing the data set this can may be explained. The next visualizing carried out is the antibiotic use.
+
+*Figure 1.*
+
+The bar plots below show the cumulative antibiotic 
+
 ## Base statistics
 To get a basic picture of the variance and distribution of the data, and which data types are prominent, we call upon the glimpse function. We notice that the data contains `r ncol(peanut.data)` attributes. Additionally, a summary function gives an outline of every attribute, showing each level with a count of its variation. Observing the extent of some attributes' names, especially the last subgroup containing food intake over 1000 kcal, we decided to reduce these labels. For example, for 'brood.met.rozijnen.of.andere.vulling.1000kCal' will be reduced to 'gevuld-brood'. All full names can be found in the supplied codebook.
 
@@ -110,10 +127,9 @@ allergies <- rowSums(patient_characteristics[,c(13:18)])
 gender <- factor(patient_characteristics$Gender)
 levels(gender)[levels(gender) == 1] <- "Men"
 levels(gender)[levels(gender) == 2] <- "Woman"
-p <- ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
-     geom_boxplot(aes(fill=gender)) +
-     labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
-p
+ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
+  geom_boxplot(aes(fill=gender)) +
+  labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
 ```
 
 
@@ -123,6 +139,13 @@ ggplot(data=patient_characteristics, aes(x=gender, y=ABfirst3yrs, fill=gender)) 
 
 ggplot(data=patient_characteristics, aes(x=gender, y=ABrecently, fill=gender)) +
   geom_bar(stat="identity")
+
+# Added Gender per AgeGroup
+agg <- count(peanut.data, Gender, AgeGroup)
+
+ggplot(agg) +
+  geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
+  labs(x ="AgeGroup", y = "Total counts")
 ```
 
 ```{r}
@@ -283,17 +306,15 @@ kable(symptoms.table, format = "latex", booktabs = T,
 As we see in table 2, we see a diverse tally of the positive provocations and two groups for the negative provocations. One of these groups has been filled in for two instances. So both are measured on symptoms, whereas most of the negative provocations have not been filled in, as expected. As mentioned earlier, these NA values can be cause limitations in the algorithms we can choose from. A solution for this could be to fill all negative provocations in as zero, just as two instances that have already a valuation. It is logical that a negative provocation would have no symptoms to exposure to peanut. Besides the fact that most NA values are mostly bound to negative provocations, we also see two in the positive provocations column.
 
 ```{r Filling in missing values and restructering features}
-peanut.data
 peanut.data <- peanut.data %>%
   # Mutate NA values from negative provocations to 0
   mutate(across(c(40:72), ~ifelse(provocation == 'negative', 0, .))) %>%
   # Restructuring Gender; 1 to male and 2 to female
-  mutate(Gender = case_when(Gender == 1 ~ 'tmale', TRUE ~ 'female')) %>%
+  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female')) %>%
   # Removal of one instance that is missing a lot of data
   filter(ID != 415) %>%
   # Fill in one missing value the AgeGroup
   mutate_at(vars("AgeGroup"), ~ifelse(is.na(.), 1, .))
-
 # Taking a closer look at the effects of filling in these missing values
 lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+48)], cluster = T))
 ```
@@ -362,12 +383,11 @@ ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
 ### Distribution
 ```{r Count the distinct values in the Symptoms subgroup}
 # Count distinct values in the Symptoms subgroup
-View(peanut.data)
 count.symptoms <- peanut.data[c(34:66)] %>%
   gather(key, value) %>%
   count(value)
 
-
+# Calculate percentages per group
 vals <- count.symptoms$n
 val_names <- sprintf("%s (%s)", c("Class 0", "Class 1", "Class 2", "Class 3", "NA"), 
                      percent(round(vals/sum(vals), 2)))
@@ -379,24 +399,53 @@ library(waffle)
 waffle(vals, title = "Distribution of Symptoms values")
 ```
 
+```{r Provocation type per gender category and age group}
+agg <- count(peanut.data, Gender, AgeGroup, provocation)
+
+p1 <- ggplot(agg) +
+       geom_col(aes(x = as.factor(AgeGroup), y = n, fill = provocation)) +
+       labs(x ="Provocation type per AgeGroup", y = "Total counts")
+p1 <- p1 + facet_wrap(~Gender) +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+```{r Plot figure}
+grid.arrange(p1)
+```
 
 ```{r}
-dims <- as.data.frame(dim(peanut.data))
-colnames(dims) <- "Dimensions"
-row.names(dims) <- c("Instances", "Attributes")
-dims %>%
-  kbl() %>%
-  kable_styling()
+library(ggmosaic)
+p2 <- peanut.data %>%
+  ggplot() +
+  geom_mosaic(aes(x=product(), fill=)) +
+  labs()
 ```
-*Table 1.*
 
-In the boxplot below are the provocations between men and woman compared. Men show a higher mean provocation value compared to woman, around one more. After more carefully analyzing the data set this can may be explained. The next visualizing carried out is the antibiotic use.
+```{r Ageofonsetfoodallerdiagnosis versus ThresholdCumupeanutprotein}
+# Is there an relationship in the age of diagnosis and the response threshold?
+peanut.data %>%
+  filter(provocation != 'negative') %>%
+  ggplot(aes(x = Ageofonsetfoodallerdiagnosis, y = ThresholdCumupeanutprotein)) +
+  geom_point() +
+  geom_smooth(method=lm)
+```
 
-*Figure 1.*
+```{r}
+eliminationallergy.data <- peanut.data %>% 
+  count(group = Eliminationallergy) %>%
+  mutate(prop = n / sum(eliminationallergy.data$n) *100) %>%
+  mutate(ypos = cumsum(prop)- 0.25*prop ) %>%
+  replace(is.na(.), 6)
 
-The bar plots below show the cumulative antibiotic 
-
-
+# Basic piechart
+ggplot(eliminationallergy.data, aes(x="", y=prop, fill=as.factor(n))) +
+  geom_bar(stat="identity", width=1, color="white") +
+  coord_polar("y", start=0) +
+  theme_void() + 
+  theme(legend.position="none") +
+  geom_text(aes(y = ypos, label = group), color = "white", size = 8) +
+  scale_fill_brewer(palette="Set1")
+```
 
 \newpage
 ## Microbiome data
