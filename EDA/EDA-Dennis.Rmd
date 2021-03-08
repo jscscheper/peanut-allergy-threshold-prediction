@@ -169,6 +169,7 @@ kable(symptoms.table, format = "latex", booktabs = T,
   column_spec(1, bold = T)
 ```
 
+
 As we see in table 2, we see a diverse tally of the positive provocations and two groups for the negative provocations. One of these groups has been filled in for two instances. So both are measured on symptoms, whereas most of the negative provocations have not been filled in, as expected. As mentioned earlier, these NA values can be cause limitations in the algorithms we can choose from. A solution for this could be to fill all negative provocations in as zero, just as two instances that have already a valuation. It is logical that a negative provocation would have no symptoms to exposure to peanut. Besides the fact that most NA values are mostly bound to negative provocations, we also see two in the positive provocations column.
 
 ```{r Filling in missing values and restructering features}
@@ -193,119 +194,78 @@ Some features do not have much variance between their valuations. These kind of 
 # Determine features that have almost no variance
 removal.names <- nearZeroVar(peanut.data, names = T)
 removal.names
+
 # Deletion of attributes that are redundant
 peanut.data <- peanut.data %>% 
-  select(-c('Breastfeeding', 'StoolSample', 'SalivaSamp', 'Location', 'Delivery', 'omega6.omega3.ratio'))
+  select(-c('Breastfeeding', 'StoolSample', 'SalivaSamp', 'Location', 'Delivery', 'omega6.omega3.ratio', 'VAR00015',
+            'VAR00006', 'AtopicSx', 'VAR00001', 'VAR000063', 'fishlean', 'fishmediumfat', 'seafood', 'fishfat'))
 ```
 
-The features we have established as redundant are be deleted in the previous code block. All in all, we deleted [NUMBER] and retain a total of `r ncol(peanut.data)` features. A part of these features were discussed previously, and we add to this the features i.e. StoolSample, SalivaSamp, Location and Delivery. This is a total net loss of `r (ncol(peanut.data) - (length(removal.names) + 5)/ncol(peanut.data)*100`% of the features we initially started with.
 
-\newpage
 ### Correlation
+Correlation is an important metric in understanding the relationship between data. In this section, we are interested in determining the correlation between numeric data only. This means that binary data, for example, whether a patient visited a dietitian or not, is not very interesting to include. Therefore, we are going to look at the correlation between the food intake data only.
+
+First, we are going to select the data we want to use and calculate the correlation between the given data points. In addition, we perform a melt function, which converts the dataframe, now including correlation data, to a better format.
+
 ```{r Determine which numeric data is interesting}
-numeric.data <- peanut.data %>%
+food.intake.data <- peanut.data %>%
   # Select only a fraction that is not e.g. binary
-  select_if(is.numeric) %>%
   # and interesting too look at
-  select(c(29, 30, 44:147))
-food.intake.data <- na.omit(peanut.data[44:(ncol(peanut.data))])
+  select(c(67:ncol(peanut.data))) %>%
+  select_if(is.numeric)[]
 
-melted.data <- numeric.data %>%
+library(reshape2)
+melted.data <- food.intake.data %>%
   # Using the method everything to combat NA values 
-  cor(use="everything") %>%
-  melt()
-
-melted.food.data <- food.intake.data %>%
-  select(-c(provocation)) %>%
   cor() %>%
   melt()
 ```
+
+With these values coming from this calculation, we constructed a heatmap. This heatmap contains many features, which makes reading their label names difficult to do. To circumvent that and make the graph a little less complex, we are disabling the label names for the x-axis.
 
 ```{r Performing heatmap analysis}
 ggplot(data = melted.data, aes(x = Var1, y = Var2, fill = value)) +
   geom_tile() + 
   scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
-  theme(axis.text.x = element_text(angle = 90))
-
-ggplot(data = melted.food.data, aes(x = Var1, y = Var2, fill = value)) +
-  geom_tile() + 
-  scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
-  theme(axis.text.x = element_text(angle = 90))
+  theme(axis.text.x = element_blank()) 
 ```
+[toelichting van de heatmap]
 
 ```{r Performing PCA analysis}
-peanut.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
-food.pca <- food.intake.data %>%
-  select(-c(provocation)) %>%
-  prcomp(center = TRUE, scale. = TRUE)
+peanut.pca <- prcomp(na.omit(food.intake.data), center = TRUE, scale. = TRUE)
 plot(peanut.pca, type = 'l', main = 'Correlation')
-plot(food.pca, type = 'l', main = 'Correlation (food intake only)')
 ```
 
 ```{r Plotting the resulting PCA}
 # Plot the PCA result using the provocation label on food intake
 ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
-         groups = peanut.data$provocation[1:25], ellipse = TRUE,
-         circle = TRUE, var.axes = F) +
-    scale_color_discrete(name = 'Provocation type') +
-  theme(legend.direction = 'horizontal', legend.position = 'top')
-
-ggbiplot(food.pca, obs.scale = 1, var.scale = 1,
-         groups = food.intake.data$provocation, ellipse = TRUE,
+         groups = peanut.data$provocation, ellipse = TRUE,
          circle = TRUE, var.axes = F) +
     scale_color_discrete(name = 'Provocation type') +
   theme(legend.direction = 'horizontal', legend.position = 'top')
 ```
+
+[toelichting van de pca plot]
 
 \newpage
 ### Distribution
 ```{r Count the distinct values in the Symptoms subgroup}
 library(ggpubr)
 # Count distinct values in the Symptoms subgroup
-count.symptoms <- peanut.data[c(40:72)] %>%
+View(peanut.data)
+count.symptoms <- peanut.data[c(34:66)] %>%
   gather(key, value) %>%
   count(value)
 
-agg <- count(peanut.data, AgeGroup, Gender)
+library(scales)
+vals <- count.symptoms$n
+val_names <- sprintf("%s (%s)", c("Class 0", "Class 1", "Class 2", "Class 3", "NA"), 
+                     percent(round(vals/sum(vals), 2)))
+vals <- round(vals/sum(vals), 2) * 100
+names(vals) <- val_names
 
-ggplot(count.symptoms, aes(x="Part of valuations in Symptoms", y=n, fill=value)) +
-  geom_bar(stat="identity", width=1, color="white") +
-  coord_polar("y", start=0) 
-```
-
-Hieronder bevindt zich een voorbeeld:
-
-```{r}
-library(pals)
-# Count data we want to compare
-agg <- count(peanut.data, AgeGroup, Buikpijn, Gender)
-# Determine a color scheme for 71 values
-ecols <- c(alphabet(26), cols25(25), glasbey(22))
-
-# Order variables from high to low via '-n'
-agg_ord <- mutate(agg,
-                  AgeGroup = reorder(AgeGroup, -n, sum),
-                  Buikpijn = reorder(Buikpijn, -n, sum))
-# p1: bar plot combined, and p2: per gender
-p1 <- ggplot(agg_ord) +
-      geom_col(aes(x = AgeGroup, y = n, fill = Buikpijn)) +
-      #scale_fill_manual(values = ecols) +
-      theme(legend.position = 'none') +
-      labs(x ="Age [group]", y = "Total counts")
-      
-p1 <- p1 + facet_wrap(~Gender) +
-      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
-# Do the same as above, only now with pie charts
-p2 <- ggplot(agg_ord) +
-      geom_col(aes(x = 1, y = n, fill = medical_specialty),
-               position = "fill") +
-      coord_polar(theta = "y") +
-      scale_fill_manual(values = ecols) +
-      theme(legend.position = 'none')
-p2 <- p2 + facet_wrap(~gender) +
-    theme_bw() +
-    theme(legend.position = 'none')
-plot(p1)
+# Plot to a waffle graph
+waffle(vals, title = "Distribution of Symptoms values")
 ```
 
 
