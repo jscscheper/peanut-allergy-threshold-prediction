@@ -61,7 +61,8 @@ codebook.big <- read.csv("data/codebook-big.csv", sep = ";", header = T)
 codebook.micro <- read.csv("data/codebook-micro.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
-
+peanut.data <- peanut.data %>%
+  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
 # Construct table format to display the codebook.big
 kable(codebook.big, format = "latex",
       caption = "Codebook of the Big Dataset 
@@ -121,27 +122,24 @@ colnames(peanut.data) <- codebook.big[, 1]
 
 We observe the results from the summary and glimpse functions, and all of the features are of the double data type. This does not mean every feature is inherently numeric as, for example, the feature Gender is depicted as zeroes and ones but is not meant to be interpreted as numeric data. These zeroes and ones could be revamped to, for instance, factors or categorical data types for easier interpretation.
 
-```{r}
+```{r Comparing provocations between men and women}
 patient_characteristics <- peanut.data[5:22]
 allergies <- rowSums(patient_characteristics[,c(13:18)])
-gender <- factor(patient_characteristics$Gender)
-levels(gender)[levels(gender) == 1] <- "Men"
-levels(gender)[levels(gender) == 2] <- "Woman"
-ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
-  geom_boxplot(aes(fill=gender)) +
+ggplot(patient_characteristics, aes(x=as.factor(Gender), y=allergies)) +
+  geom_boxplot(aes(fill=Gender)) +
   labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
 ```
 
 
 ```{r}
-ggplot(data=patient_characteristics, aes(x=gender, y=ABfirst3yrs, fill=gender)) +
+ggplot(data=patient_characteristics, aes(x=Gender, y=ABfirst3yrs, fill=Gender)) +
   geom_bar(stat="identity")
 
-ggplot(data=patient_characteristics, aes(x=gender, y=ABrecently, fill=gender)) +
+ggplot(data=patient_characteristics, aes(x=Gender, y=ABrecently, fill=Gender)) +
   geom_bar(stat="identity")
 
 # Added Gender per AgeGroup
-agg <- count(peanut.data, Gender, AgeGroup)
+agg <- dplyr::count(peanut.data, AgeGroup, Gender)
 
 ggplot(agg) +
   geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
@@ -155,12 +153,11 @@ scatterplot(allergies ~ Age, data = patient_characteristics)
 
 ```{r}
 library(car)
-scatterplot(allergies ~ Age | gender, data = patient_characteristics)
+scatterplot(allergies ~ Age | Gender, data = patient_characteristics)
 ```
 
 ```{r}
-to.plot <- data.frame(patient_characteristics$Gender, allergies)
-ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=gender)) + ggtitle("Density plot ")
+ggplot(peanut.data, aes(x=allergies)) + geom_density(aes(color=Gender)) + ggtitle("Density plot ")
 ```
 
 ```{r}
@@ -175,7 +172,7 @@ ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=wfact)) + ggtitle("De
 x <- patient_characteristics$ABfirst3yrs
 y <- allergies
 z <- patient_characteristics$Pets
-grps <- gender
+grps <- peanut.data$Gender
 colors <- c("#999999", "#E69F00", "#56B4E9")
 colors <- colors[as.numeric(wfact)]
 library(scatterplot3d)
@@ -291,10 +288,9 @@ Something worth of note seems to occur in the symptoms subgroup; there are missi
 peanut.data <- peanut.data %>%
   mutate(provocation = case_when(ThresholdCumupeanutprotein == 15000 ~ 'negative',
                                  TRUE ~ 'positive'))
-
 symptoms.table <- peanut.data %>%
   # Picking three randomly chosen features to check
-  count(provocation, Buikpijn, Zwelling, Huidreacties)
+  dplyr::count(provocation, Buikpijn, Zwelling, Huidreacties)
 
 kable(symptoms.table, format = "latex", booktabs = T,
       caption = "Negative versus positive provocations' missing values on the Symtoms subgroup") %>%
@@ -309,8 +305,6 @@ As we see in table 2, we see a diverse tally of the positive provocations and tw
 peanut.data <- peanut.data %>%
   # Mutate NA values from negative provocations to 0
   mutate(across(c(40:72), ~ifelse(provocation == 'negative', 0, .))) %>%
-  # Restructuring Gender; 1 to male and 2 to female
-  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female')) %>%
   # Removal of one instance that is missing a lot of data
   filter(ID != 415) %>%
   # Fill in one missing value the AgeGroup
@@ -385,7 +379,7 @@ ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
 # Count distinct values in the Symptoms subgroup
 count.symptoms <- peanut.data[c(34:66)] %>%
   gather(key, value) %>%
-  count(value)
+  dplyr::count(value)
 
 # Calculate percentages per group
 vals <- count.symptoms$n
@@ -400,7 +394,7 @@ waffle(vals, title = "Distribution of Symptoms values")
 ```
 
 ```{r Provocation type per gender category and age group}
-agg <- count(peanut.data, Gender, AgeGroup, provocation)
+agg <- dplyr::count(peanut.data, Gender, AgeGroup, provocation)
 
 p1 <- ggplot(agg) +
        geom_col(aes(x = as.factor(AgeGroup), y = n, fill = provocation)) +
@@ -411,14 +405,6 @@ p1 <- p1 + facet_wrap(~Gender) +
 
 ```{r Plot figure}
 grid.arrange(p1)
-```
-
-```{r}
-library(ggmosaic)
-p2 <- peanut.data %>%
-  ggplot() +
-  geom_mosaic(aes(x=product(), fill=)) +
-  labs()
 ```
 
 ```{r Ageofonsetfoodallerdiagnosis versus ThresholdCumupeanutprotein}
@@ -432,8 +418,8 @@ peanut.data %>%
 
 ```{r}
 eliminationallergy.data <- peanut.data %>% 
-  count(group = Eliminationallergy) %>%
-  mutate(prop = n / sum(eliminationallergy.data$n) *100) %>%
+  dplyr::count(group = Eliminationallergy) %>%
+  mutate(prop = n / sum(n) *100) %>%
   mutate(ypos = cumsum(prop)- 0.25*prop ) %>%
   replace(is.na(.), 6)
 
