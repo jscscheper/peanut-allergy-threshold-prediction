@@ -1,9 +1,16 @@
 ```{r Load in data and libraries}
 library(readxl)
+library(dplyr)
+library(tidyverse)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 microbiome.data <- read_excel("Microbioomdata Digestiv.xlsx")
-View(microbiome.data)
+peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+#View(microbiome.data)
 
+microbiome.data <- transform(microbiome.data, Studienummer = as.numeric(Studienummer))
+ 
 microbiome.data %>%
   distinct(Studienummer, .keep_all = T)
+
+peanut.data$Idnummer[peanut.data$Idnummer > 100] <- (peanut.data$Idnummer[peanut.data$Idnummer > 100] / 100)
 ```
