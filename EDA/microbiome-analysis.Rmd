@@ -7,51 +7,99 @@ library(plyr)
 library(janitor)
 library(vtree)
 
+codebook.micro <- read.csv("codebooks/codebook-micro.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 microbiome.data <- read_excel("Microbioomdata Digestiv.xlsx")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
-#View(microbiome.data)
+# Is dit nodig?
+colnames(microbiome.data) <- codebook.micro[, 1]
 
-microbiome.data <- transform(microbiome.data, Studienummer = as.numeric(Studienummer))
- 
-microbiome.data %>%
-  distinct(Studienummer, .keep_all = T)
+unique.instances <- microbiome.data %>%
+  distinct(Studienummer, .keep_all = T) %>%
+  count()
 
+# Convert ID number from '111.0' to '1.11', which corresponds with the IDs in peanut.data
 peanut.data$Idnummer[peanut.data$Idnummer > 100] <- (peanut.data$Idnummer[peanut.data$Idnummer > 100] / 100)
-
-peanut.data %>% 
-  distinct(Idnummer, .keep_all = T)
 ```
+
 ```{r Density plots}
-ggplot(microbiome.data, aes(x=Intensity..RFU., color = Sample.type)) + 
+ggplot(microbiome.data, aes(x=Intensity, color = Sample.type)) + 
   geom_density()
 
-ggplot(microbiome.data, aes(x=Intensity..RFU., color = Phylum)) + 
+ggplot(microbiome.data, aes(x=Intensity, color = Phylum)) + 
   geom_density()
 ```
 
 ```{r}
-density.labels <- as.factor(microbiome.data$Studienummer)
-
-ggplot(microbiome.data, aes(x=Intensity..RFU., color = density.labels)) + 
+ggplot(microbiome.data, aes(x=Intensity, color = as.factor(Study.number))) + 
   geom_density()
 
-ggplot(microbiome.data, aes(x=log10(Intensity..RFU.), color = density.labels)) + 
+ggplot(microbiome.data, aes(x=log10(Intensity), color = as.factor(Study.number))) + 
   geom_density()
 ```
 
 ```{r}
 ggplot(microbiome.data, aes(x=Phylum)) +
   geom_bar()
+
+phylum.data <- microbiome.data %>% 
+  dplyr::count(group = Phylum) %>%
+  mutate(prop = n / sum(n) *100)
+
+ggplot(phylum.data, aes(x="", y=prop, fill=group)) +
+  geom_bar(stat="identity", width=1) +
+  coord_polar("y", start=0)
 ```
+
 ```{r}
-piechart <- t(tabyl(microbiome.data, Studienummer, Phylum))
-colnames(piechart) <- piechart[1,]
-piechart <- piechart[-1,]
+agg <- count(microbiome.data, Study.number, Phylum, Sample.type)
 
-piechart <- melt(piechart)
+p1 <- ggplot(agg, aes(x=as.factor(Study.number), y=n, fill=Phylum)) +
+  geom_bar(position="stack", stat="identity") +
+  labs(x ="Phylum [group]", y = "Total counts")
+p1 <- p1 + facet_wrap(~Sample.type) +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+p2 <- ggplot(agg, aes(x=as.factor(Study.number), y=n, fill=Sample.type)) +
+  geom_bar(position="stack", stat="identity")
+p2 <- p2 + facet_wrap(~Phylum) +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
 
-ggplot(piechart, aes(fill=Var1, y=value, x=as.factor(Var2))) + 
-    geom_bar(position="stack", stat="identity")
+
+# Niet vergeten weer weg te halen!
+```{r}
+# Added Gender per AgeGroup
+peanut.data <- peanut.data %>%
+  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
+
+agg <- count(peanut.data, Gender, AgeGroup)
+
+ggplot(agg) +
+  geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
+  labs(x ="AgeGroup", y = "Total counts")
+```
+
+```{r}
+base <- ggplot(microbiome.data, aes(y = Fragment.length, x = Intensity))
+
+ggscatter(microbiome.data, x = "Intensity", y = "Fragment.length",
+          add = "reg.line", conf.int = TRUE,    
+          add.params = list(fill = "red"),
+          ggtheme = theme_minimal()
+          ) +
+  stat_cor(method = "pearson",
+           label.x = 3, label.y = 30) 
+
+# Goede verdeling tussen de groepen - vooral in lengte!
+base + geom_point(aes(color = Phylum, shape = Phylum)) +
+  geom_smooth(aes(color = Phylum, fill = Phylum), method = "lm") +
+  scale_color_manual(values = c("#00AFBB", "#E7B800", "#FC4E07")) +
+  scale_fill_manual(values = c("#00AFBB", "#E7B800", "#FC4E07"))
+
+# Geen aanwijzingen
+base + geom_point(aes(color = Sample.type, shape = Sample.type)) +
+  geom_smooth(aes(color = Sample.type, fill = Sample.type), method = "lm") +
+  scale_color_manual(values = c("#00AFBB", "#E7B800", "#FC4E07")) +
+  scale_fill_manual(values = c("#00AFBB", "#E7B800", "#FC4E07"))
 ```
 
