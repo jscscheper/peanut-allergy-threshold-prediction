@@ -1,7 +1,12 @@
-```{r Load in data and libraries}
+```{r Load in data and libraries, warning=FALSE}
 library(readxl)
 library(dplyr)
-library(tidyverse)
+library(ggbiplot)
+library(reshape2)
+library(plyr)
+library(janitor)
+library(vtree)
+
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 microbiome.data <- read_excel("Microbioomdata Digestiv.xlsx")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
@@ -13,4 +18,40 @@ microbiome.data %>%
   distinct(Studienummer, .keep_all = T)
 
 peanut.data$Idnummer[peanut.data$Idnummer > 100] <- (peanut.data$Idnummer[peanut.data$Idnummer > 100] / 100)
+
+peanut.data %>% 
+  distinct(Idnummer, .keep_all = T)
 ```
+```{r Density plots}
+ggplot(microbiome.data, aes(x=Intensity..RFU., color = Sample.type)) + 
+  geom_density()
+
+ggplot(microbiome.data, aes(x=Intensity..RFU., color = Phylum)) + 
+  geom_density()
+```
+
+```{r}
+density.labels <- as.factor(microbiome.data$Studienummer)
+
+ggplot(microbiome.data, aes(x=Intensity..RFU., color = density.labels)) + 
+  geom_density()
+
+ggplot(microbiome.data, aes(x=log10(Intensity..RFU.), color = density.labels)) + 
+  geom_density()
+```
+
+```{r}
+ggplot(microbiome.data, aes(x=Phylum)) +
+  geom_bar()
+```
+```{r}
+piechart <- t(tabyl(microbiome.data, Studienummer, Phylum))
+colnames(piechart) <- piechart[1,]
+piechart <- piechart[-1,]
+
+piechart <- melt(piechart)
+
+ggplot(piechart, aes(fill=Var1, y=value, x=as.factor(Var2))) + 
+    geom_bar(position="stack", stat="identity")
+```
+
