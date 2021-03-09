@@ -1,5 +1,5 @@
 ﻿Name;Full name;Data type;Description and valuation
-Study.number;Study number;Double;ID number to patient
+ID;Study number;Double;ID number to patient
 Fragment.length;Fragment length in nucleotides;Double;Fragment length of sample in nucleotides
 Intensity;Intensity in RFU;Double;Intensity of sample, calculated in relative fluorescence units (RFU)
 Sample.type;Sample type;Factor;Type of sample, can either be feces or saliva
