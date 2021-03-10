@@ -2,13 +2,18 @@
 title: "EDA on a dataset about pinda allergy (Dennis' version)"
 author: "Martijn van der Werff and Dennis Scheper - 345772 & 373689"
 date: "`r Sys.Date()`"
+header-includes:
+  - \usepackage{placeins}
 output: 
   pdf_document:
     fig_caption: yes
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, warnings = FALSE, message = FALSE)
+knitr::opts_chunk$set(echo = FALSE, warnings = FALSE, message = FALSE)
+knitr::knit_hooks$set(plot = function(x, options)  {
+  paste0(knitr::hook_plot_tex(x, options), "\n\\FloatBarrier\n")
+})
 ```
 
 # Dataset and attribute information
@@ -115,11 +120,11 @@ The bar plots below show the cumulative antibiotic
 ## Base statistics
 To get a basic picture of the variance and distribution of the data, and which data types are prominent, we call upon the glimpse function. We notice that the data contains `r ncol(peanut.data)` attributes. Additionally, a summary function gives an outline of every attribute, showing each level with a count of its variation. Observing the extent of some attributes' names, especially the last subgroup containing food intake over 1000 kcal, we decided to reduce these labels. For example, for 'brood.met.rozijnen.of.andere.vulling.1000kCal' will be reduced to 'gevuld-brood'. All full names can be found in the supplied codebook.
 
-```{r Basic stats and reducing label names}
+```{r Basic stats and reducing label names, warning=FALSE}
 # Give a glimpse of how the data is distributed
 glimpse(peanut.data)
 # Basic statistics - min, max, mean etc.
-summary(peanut.data)
+summary(peanut.data[1:10])
 # Reducing some label names as defined in the codebook
 colnames(peanut.data) <- codebook.big[, 1]
 colnames(microbiome.data) <- codebook.micro[, 1]
@@ -134,7 +139,18 @@ As we have seen in the results determined by the glimpse function, there are som
 ```{r Determining missing values}
 # Taking a closer took at the variable type and NA values, per 61 attributes
 loop.vector <- c(1, 62, 123)
-lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
+p1 <- lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]))
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center", warning=FALSE}
+grid.arrange(p1[[1]])
+```
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[2]])
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[3]])
 ```
 
 As we observe the figures 1 till 3, the most data types fall in three categories: categorical (red), numeric (blue) and NA (grey). The categorical data type is split into 'haven_labelled', 'vctrs_vctr', and 'double', whereas both numeric and NA seem to consist of only their primary type. These data types are introduced due to the usage of the haven package as a way to fill up empty data structures. \cite{haven-data-type} These should be converted into some other data structure, which could be the factor data type. In addition, for further analysis it is essential to differentiate between actual binary and numeric data. Whenever we want to analyze numeric data, we naturally include binary data. For processes like correlation and distribution, it is not really that interesting to look at binary data in a complex manner.
@@ -149,7 +165,7 @@ As we can see above, each attribute we have is of the haven_labelled class, whic
 
 ```{r Table with percentage of missing data}
 # Taking a closer look at the NA values only, again per 61 attributes
-lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
+p1 <- lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T))
 
 # Determine percentage of missing values
 amount.records <- nrow(peanut.data)
@@ -172,6 +188,18 @@ kable(table.missing.values, format = "latex", booktabs = T,
       caption = "Features that are missing values, and in what percentage") %>%
   kable_styling(full_width = F, latex_options = "hold_position") %>%
   column_spec(1, bold = T)
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[1]])
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[2]])
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[3]])
 ```
 
 Now we observe the data type NA more closely in figures 4 till 6 and table 1, most of which seem to be located in the symptoms subgroup. Other features, for example, VAR0006, are filled up with NA values and seem like barriers to differentiate between subgroups of data. These [NUMBER] features are redundant and are going to be deleted. The breastfeeding feature seems to be fairly empty as it contains 83.08% NA values, and can therefore be removed. 
@@ -208,7 +236,19 @@ peanut.data <- peanut.data %>%
 peanut.data <- peanut.data %>%
   mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
 # Taking a closer look at the effects of filling in these missing values
-lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+48)], cluster = T))
+p1 <- lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+48)], cluster = T))
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[1]])
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[2]])
+```
+
+```{r fig.cap="\\label{fig:figs}", echo=FALSE, fig.align="center"}
+grid.arrange(p1[[3]])
 ```
 
 Some features do not have much variance between their valuations. These kind of features do not contribute much information and are therefore not that necessary to keep. Via the library 'caret', we determine which features exhibit zero to low variance and we will remove these from the dataset. Alongside these are features that do not contain valuable information, such as the attribute Breastfeeding, which is almost entirely empty.
@@ -227,31 +267,33 @@ peanut.data <- peanut.data %>%
 \newpage
 ### Distribution
 
-```{r Comparing provocations between men and women, fig.cap="\\label{fig:figs}"}
+Besides creating an overview of the missing values in the data set and (sometimes) filling up these missing values, understanding the distribution of the data is as important. Data types and the distribution of data will influence the choices made later in this project. Below several methods are carried out to visualize both the data distribution of the dataset containing clinical patient information and the food intake as well as the microbiome dataset. 
+
+```{r Comparing provocations between men and women, fig.cap="\\label{fig:figs} The males researched having circa 1.25 more allergies compared to females", warning=FALSE, echo=FALSE, fig.align="center"}
 patient_characteristics <- peanut.data[5:22]
 allergies <- rowSums(patient_characteristics[,c(7:12)])
 ggplot(peanut.data, aes(x=Gender, y=allergies)) +
   geom_boxplot(aes(fill=Gender)) +
-  labs(title="Mean provocation compared between men and women", x="Gender", y = "Mean provocations gender")
+  labs(title="Average allergies compared between men and women", x="Gender", y = "Average allergies")
 ```
 
-```{r}
-# Added Gender per AgeGroup
+Figure 10 compares the average allergies contracted between men and woman. Men show a higher average allergy total compared to woman, around 1.25 higher. Later on when analyzing the microbiome dataset an explanation for this difference could be found.
 
-agg <- dplyr::count(peanut.data, Gender, AgeGroup)
-
-ggplot(agg) +
-  geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
-  labs(x ="AgeGroup", y = "Total counts")
-```
-
-```{r}
+```{r Antibiota first three years compared to gender, fig.cap="\\label{fig:figs} Males show a much higher antibiotica use in the first three years of there lives compared to women", warning=FALSE, echo=FALSE, fig.align="center"}
 ggplot(data=peanut.data, aes(x=Gender, y=ABfirst3yrs, fill=Gender)) +
-  geom_bar(stat="identity")
+  geom_bar(stat="identity") +
+  labs(title = "Antibiotics use in the first three years", y = "Total antibiotics used", x = "Gender")
+```
+The difference in antibiotics use between male and female shown in Figure 11 is quit clear. Males tend to use almost four times as much antibiotics in the first three years of life compared to women. The explanation of this difference is quit easy to understand. The dataset contains only 65 instances of which only 20 are female. This could explain the difference in the total antibiotic use. 
 
+```{r Recent antibiotics use versus Gender, fig.cap="\\label{fig:figs} Males show approximately three times more antibiotic use recently compared to women", warning=FALSE, echo=FALSE, fig.align="center"}
 ggplot(data=peanut.data, aes(x=Gender, y=ABrecently, fill=Gender)) +
-  geom_bar(stat="identity")
+  geom_bar(stat="identity") +
+  labs(title = "Recent anibiotics use in recently", y = "Total antibiotics used", x = "Gender")
+```
+Figure 12 displays the same image as figure 11, but now for the recent antibiotics use. Again, the antibiotics use for males is about three times as high as it is for females. This again can be linked to the fact that there are only 20 females in the dataset and 45 males.  
 
+```{r, fig.cap="\\label{fig:figs}"}
 # Added Gender per AgeGroup
 agg <- dplyr::count(peanut.data, AgeGroup, Gender)
 
@@ -560,4 +602,6 @@ microbiome.data %>%
 # References
 \begin{thebibliography}{9}
 \bibitem{haven-data-type} \url{(https://cran.r-project.org/web/packages/labelled/vignettes/intro_labelled.html)}
+\bibitem{understandig data distribution} \url {(https://www.sciencedirect.com/science/article/abs/pii/1073874602800342#:~:text=Furthermore%2C%20one%20must%20understand%20the,choice%20of%20appropriate%20statistical%20tests.&text=This%20is%20an%20important%20distribution,of%20many%20common%20statistical%20tests.)}
+\bibitem{how-to-write-a-figure-caption} \url{(https://www.internationalscienceediting.com/how-to-write-a-figure-caption/)}
 \end{thebibliography}
