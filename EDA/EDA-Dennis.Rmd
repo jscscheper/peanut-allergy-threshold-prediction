@@ -57,10 +57,14 @@ library(ggbiplot)
 library(readxl)
 
 # Load in codebook and data
-codebook.big <- read.csv("data/codebook-big.csv", sep = ";", header = T)
-codebook.micro <- read.csv("data/codebook-micro.csv", sep = ";", header = T)
+codebook.big <- read.csv("codebooks/codebook-big.csv", sep = ";", header = T)
+codebook.micro <- read.csv("codebooks/codebook-micro.csv", sep = ";", header = T)
 setwd("/commons/Themas/Thema11/VliegBoerstra")
 peanut.data <- read_sav("database Digestiv 17 juli 2020 Final voor Hanze.sav")
+microbiome.data <- microbiome.data <- read_excel("Microbioomdata Digestiv.xlsx")
+
+# Convert ID number from '111.0' to '1.11', which corresponds with the IDs in peanut.data
+peanut.data$Idnummer[peanut.data$Idnummer > 100] <- (peanut.data$Idnummer[peanut.data$Idnummer > 100] / 100)
 
 # Construct table format to display the codebook.big
 kable(codebook.big, format = "latex",
@@ -91,12 +95,13 @@ kable(codebook.micro, format = "latex",
 First, we are going to look at the dataset containing all others results than the microbiome data. This dataset contains (general) information about the lifestyle, if a patient reacted to peanut and in what way. It is essential to first understand this data thoroughly as the makeup of the microbiome can be in line with the kinds of food a patient consumes, and therefore can have an effect to the response threshold a positive provocation endures.
 
 ```{r}
-dims <- as.data.frame(dim(peanut.data))
-colnames(dims) <- "Dimensions"
-row.names(dims) <- c("Instances", "Attributes")
-dims %>%
-  kbl() %>%
-  kable_styling()
+dims <- data.frame(Peanut = c(dim(peanut.data)), 
+                   Microbiome = c(dim(microbiome.data)))
+row.names(dims) <- c("Instances", "Features")
+kable(dims, format = "latex", booktabs = T,
+      caption = "Dimensions of both datasets") %>%
+  kable_styling(full_width = F, latex_options = "hold_position") %>%
+  column_spec(1, bold = T)
 ```
 
 *Table 1.*
@@ -117,31 +122,29 @@ glimpse(peanut.data)
 summary(peanut.data)
 # Reducing some label names as defined in the codebook
 colnames(peanut.data) <- codebook.big[, 1]
+colnames(microbiome.data) <- codebook.micro[, 1]
 ```
 
 We observe the results from the summary and glimpse functions, and all of the features are of the double data type. This does not mean every feature is inherently numeric as, for example, the feature Gender is depicted as zeroes and ones but is not meant to be interpreted as numeric data. These zeroes and ones could be revamped to, for instance, factors or categorical data types for easier interpretation.
 
-```{r}
+```{r Comparing provocations between men and women}
 patient_characteristics <- peanut.data[5:22]
 allergies <- rowSums(patient_characteristics[,c(13:18)])
-gender <- factor(patient_characteristics$Gender)
-levels(gender)[levels(gender) == 1] <- "Men"
-levels(gender)[levels(gender) == 2] <- "Woman"
-ggplot(patient_characteristics, aes(x=gender, y=allergies)) +
-  geom_boxplot(aes(fill=gender)) +
-  labs(title="Mean provocation compared between men and women",x="Gender", y = "Mean provocations gender")
+ggplot(patient_characteristics, aes(x=as.factor(Gender), y=allergies)) +
+  geom_boxplot(aes(fill=Gender)) +
+  labs(title="Mean provocation compared between men and women", x="Gender", y = "Mean provocations gender")
 ```
 
 
 ```{r}
-ggplot(data=patient_characteristics, aes(x=gender, y=ABfirst3yrs, fill=gender)) +
+ggplot(data=patient_characteristics, aes(x=Gender, y=ABfirst3yrs, fill=Gender)) +
   geom_bar(stat="identity")
 
-ggplot(data=patient_characteristics, aes(x=gender, y=ABrecently, fill=gender)) +
+ggplot(data=patient_characteristics, aes(x=Gender, y=ABrecently, fill=Gender)) +
   geom_bar(stat="identity")
 
 # Added Gender per AgeGroup
-agg <- count(peanut.data, Gender, AgeGroup)
+agg <- dplyr::count(peanut.data, AgeGroup, Gender)
 
 ggplot(agg) +
   geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
@@ -155,12 +158,11 @@ scatterplot(allergies ~ Age, data = patient_characteristics)
 
 ```{r}
 library(car)
-scatterplot(allergies ~ Age | gender, data = patient_characteristics)
+scatterplot(allergies ~ Age | Gender, data = patient_characteristics)
 ```
 
 ```{r}
-to.plot <- data.frame(patient_characteristics$Gender, allergies)
-ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=gender)) + ggtitle("Density plot ")
+ggplot(peanut.data, aes(x=allergies)) + geom_density(aes(color=Gender)) + ggtitle("Density plot ")
 ```
 
 ```{r}
@@ -175,7 +177,7 @@ ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=wfact)) + ggtitle("De
 x <- patient_characteristics$ABfirst3yrs
 y <- allergies
 z <- patient_characteristics$Pets
-grps <- gender
+grps <- peanut.data$Gender
 colors <- c("#999999", "#E69F00", "#56B4E9")
 colors <- colors[as.numeric(wfact)]
 library(scatterplot3d)
@@ -221,7 +223,6 @@ dosis <- melt(dosis)
 sort(dosis$value)
 ggplot(dosis, aes(fill=value, y=value, x=variable)) + 
     geom_bar(position="fill", stat="identity")
-
 ```
 
 ```{r}
@@ -291,10 +292,9 @@ Something worth of note seems to occur in the symptoms subgroup; there are missi
 peanut.data <- peanut.data %>%
   mutate(provocation = case_when(ThresholdCumupeanutprotein == 15000 ~ 'negative',
                                  TRUE ~ 'positive'))
-
 symptoms.table <- peanut.data %>%
   # Picking three randomly chosen features to check
-  count(provocation, Buikpijn, Zwelling, Huidreacties)
+  dplyr::count(provocation, Buikpijn, Zwelling, Huidreacties)
 
 kable(symptoms.table, format = "latex", booktabs = T,
       caption = "Negative versus positive provocations' missing values on the Symtoms subgroup") %>%
@@ -309,8 +309,6 @@ As we see in table 2, we see a diverse tally of the positive provocations and tw
 peanut.data <- peanut.data %>%
   # Mutate NA values from negative provocations to 0
   mutate(across(c(40:72), ~ifelse(provocation == 'negative', 0, .))) %>%
-  # Restructuring Gender; 1 to male and 2 to female
-  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female')) %>%
   # Removal of one instance that is missing a lot of data
   filter(ID != 415) %>%
   # Fill in one missing value the AgeGroup
@@ -363,12 +361,12 @@ ggplot(data = melted.data, aes(x = Var1, y = Var2, fill = value)) +
 ```
 [toelichting van de heatmap]
 
-```{r Performing PCA analysis}
+```{r Performing PCA analysis 2}
 peanut.pca <- prcomp(na.omit(food.intake.data), center = TRUE, scale. = TRUE)
 plot(peanut.pca, type = 'l', main = 'Correlation')
 ```
 
-```{r Plotting the resulting PCA}
+```{r Plotting the resulting PCA 2}
 # Plot the PCA result using the provocation label on food intake
 ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
          groups = peanut.data$provocation[1:63], ellipse = TRUE,
@@ -385,7 +383,7 @@ ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
 # Count distinct values in the Symptoms subgroup
 count.symptoms <- peanut.data[c(34:66)] %>%
   gather(key, value) %>%
-  count(value)
+  dplyr::count(value)
 
 # Calculate percentages per group
 vals <- count.symptoms$n
@@ -400,7 +398,7 @@ waffle(vals, title = "Distribution of Symptoms values")
 ```
 
 ```{r Provocation type per gender category and age group}
-agg <- count(peanut.data, Gender, AgeGroup, provocation)
+agg <- dplyr::count(peanut.data, Gender, AgeGroup, provocation)
 
 p1 <- ggplot(agg) +
        geom_col(aes(x = as.factor(AgeGroup), y = n, fill = provocation)) +
@@ -411,14 +409,6 @@ p1 <- p1 + facet_wrap(~Gender) +
 
 ```{r Plot figure}
 grid.arrange(p1)
-```
-
-```{r}
-library(ggmosaic)
-p2 <- peanut.data %>%
-  ggplot() +
-  geom_mosaic(aes(x=product(), fill=)) +
-  labs()
 ```
 
 ```{r Ageofonsetfoodallerdiagnosis versus ThresholdCumupeanutprotein}
@@ -432,8 +422,8 @@ peanut.data %>%
 
 ```{r}
 eliminationallergy.data <- peanut.data %>% 
-  count(group = Eliminationallergy) %>%
-  mutate(prop = n / sum(eliminationallergy.data$n) *100) %>%
+  dplyr::count(group = Eliminationallergy) %>%
+  mutate(prop = n / sum(n) *100) %>%
   mutate(ypos = cumsum(prop)- 0.25*prop ) %>%
   replace(is.na(.), 6)
 
@@ -450,6 +440,144 @@ ggplot(eliminationallergy.data, aes(x="", y=prop, fill=as.factor(n))) +
 \newpage
 ## Microbiome data
 Now that we have taken a look at the bigger dataset, we can move on to analyse the microbiome data. This data contains information which species of bacteria live in patients' intestinal system and mouth. The species are grouped in two families, [NAME1] and FAVF, respectfully. FAVF is an abbreviation for 
+
+```{r Correlation between RFU, length and all food intakes}
+microbiome.data <- microbiome.data %>%
+  rename(ID = Study.number)
+
+merged.dataset <- merge(peanut.data, microbiome.data, by = "ID", all = FALSE)
+merged.reduced <- merged.dataset %>%
+  # Select only the food intakes, provocation type and the whole microbiome dataset
+  select(c(67:173))
+
+numeric.data <- merged.reduced %>%
+  select_if(is.numeric)
+
+correlation <- numeric.data %>%
+  na.omit() %>%
+  cor() %>%
+  melt()
+```
+
+```{r}
+ggplot(data = correlation, aes(x = Var1, y = Var2, fill = value)) +
+  geom_tile() + 
+  scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
+  theme(axis.text.x = element_blank(), axis.text.y = element_blank()) 
+```
+
+```{r}
+merged.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
+plot(peanut.pca, type = 'l', main = 'Correlation')
+```
+
+```{r Plotting the resulting PCA}
+# Plot the PCA result using the provocation label on food intake
+group <- na.omit(merged.reduced)
+
+ggbiplot(merged.pca, obs.scale = 1, var.scale = 1,
+         groups = group$provocation, ellipse = TRUE,
+         circle = TRUE, var.axes = F) +
+    scale_color_discrete(name = 'Provocation type') +
+  theme(legend.direction = 'horizontal', legend.position = 'top')
+```
+
+```{r Density plots}
+ggplot(microbiome.data, aes(x=Intensity, color = Sample.type)) + 
+  geom_density()
+
+ggplot(microbiome.data, aes(x=Intensity, color = Phylum)) + 
+  geom_density()
+```
+
+```{r}
+ggplot(microbiome.data, aes(x=Intensity, color = as.factor(ID))) + 
+  geom_density()
+
+ggplot(microbiome.data, aes(x=log10(Intensity), color = as.factor(ID))) + 
+  geom_density()
+```
+
+```{r}
+ggplot(microbiome.data, aes(x=Phylum)) +
+  geom_bar()
+
+phylum.data <- microbiome.data %>% 
+  dplyr::count(group = Phylum) %>%
+  mutate(prop = n / sum(n) *100)
+
+ggplot(phylum.data, aes(x="", y=prop, fill=group)) +
+  geom_bar(stat="identity", width=1) +
+  coord_polar("y", start=0)
+```
+
+```{r}
+agg <- count(microbiome.data, ID, Phylum, Sample.type)
+
+p1 <- ggplot(agg, aes(x=as.factor(ID), y=n, fill=Phylum)) +
+  geom_bar(position="stack", stat="identity") +
+  labs(x ="Phylum [group]", y = "Total counts")
+p1 <- p1 + facet_wrap(~Sample.type) +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+p2 <- ggplot(agg, aes(x=as.factor(ID), y=n, fill=Sample.type)) +
+  geom_bar(position="stack", stat="identity")
+p2 <- p2 + facet_wrap(~Phylum) +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+```{r}
+grid.arrange(p1)
+```
+
+```{r}
+grid.arrange(p2)
+```
+
+```{r}
+base <- ggplot(microbiome.data, aes(y = Fragment.length, x = Intensity))
+
+ggscatter(microbiome.data, x = "Intensity", y = "Fragment.length",
+          add = "reg.line", conf.int = TRUE,    
+          add.params = list(fill = "red"),
+          ggtheme = theme_minimal()
+          ) +
+  stat_cor(method = "pearson",
+           label.x = 3, label.y = 30) 
+
+# Goede verdeling tussen de groepen - vooral in lengte!
+base + geom_point(aes(color = Phylum, shape = Phylum)) +
+  geom_smooth(aes(color = Phylum, fill = Phylum), method = "lm") +
+  scale_color_manual(values = c("#00AFBB", "#E7B800", "#FC4E07")) +
+  scale_fill_manual(values = c("#00AFBB", "#E7B800", "#FC4E07"))
+
+# Geen aanwijzingen
+base + geom_point(aes(color = Sample.type, shape = Sample.type)) +
+  geom_smooth(aes(color = Sample.type, fill = Sample.type), method = "lm") +
+  scale_color_manual(values = c("#00AFBB", "#E7B800", "#FC4E07")) +
+  scale_fill_manual(values = c("#00AFBB", "#E7B800", "#FC4E07"))
+```
+
+```{r}
+# Niet zozeer heel interessant; de meeste liggen aan het begin!
+microbiome.data %>%
+  ggplot() +
+   geom_hex(mapping=aes(x = Intensity, y = Fragment.length))
+```
+
+# Niet vergeten te verplaatsen!
+```{r}
+# Added Gender per AgeGroup
+peanut.data <- peanut.data %>%
+  mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
+
+agg <- count(peanut.data, Gender, AgeGroup)
+
+ggplot(agg) +
+  geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
+  labs(x ="AgeGroup", y = "Total counts")
+```
+
+
 
 \newpage
 # References
