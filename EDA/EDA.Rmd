@@ -284,7 +284,7 @@ ggplot(data=peanut.data, aes(x=Gender, y=ABfirst3yrs, fill=Gender)) +
   geom_bar(stat="identity") +
   labs(title = "Antibiotics use in the first three years", y = "Total antibiotics used", x = "Gender")
 ```
-The difference in antibiotics use between male and female shown in Figure 11 is quit clear. Males tend to use almost four times as much antibiotics in the first three years of life compared to women. The explanation of this difference is quit easy to understand. The dataset contains only 65 instances of which only 20 are female. This could explain the difference in the total antibiotic use. 
+The difference in antibiotics use between male and female shown in figure 11 is quit clear. Males tend to use almost four times as much antibiotics in the first three years of life compared to women. The explanation of this difference is quit easy to understand. The dataset contains only 65 instances of which only 20 are female. This could explain the difference in the total antibiotic use. 
 
 ```{r Recent antibiotics use versus Gender, fig.cap="\\label{fig:figs} Males show approximately three times more antibiotic use recently compared to women", warning=FALSE, echo=FALSE, fig.align="center"}
 ggplot(data=peanut.data, aes(x=Gender, y=ABrecently, fill=Gender)) +
@@ -293,48 +293,49 @@ ggplot(data=peanut.data, aes(x=Gender, y=ABrecently, fill=Gender)) +
 ```
 Figure 12 displays the same image as figure 11, but now for the recent antibiotics use. Again, the antibiotics use for males is about three times as high as it is for females. This again can be linked to the fact that there are only 20 females in the dataset and 45 males.  
 
-```{r, fig.cap="\\label{fig:figs}"}
-# Added Gender per AgeGroup
-agg <- dplyr::count(peanut.data, AgeGroup, Gender)
-
-ggplot(agg) +
-  geom_col(aes(x = AgeGroup, y = n, fill = as.factor(Gender))) +
-  labs(x ="AgeGroup", y = "Total counts")
-```
-
-```{r}
+```{r Age versus allergies, fig.cap="\\label{fig:figs} Regression line showning the increase of allergies when patients get older", warning=FALSE, echo=FALSE, fig.align="center"}
 library(car)
-scatterplot(allergies ~ Age, data = peanut.data)
+scatterplot(allergies ~ round(Age/12), data = peanut.data,
+            smoother = FALSE, frame = FALSE, 
+            xlab = "Age in years",
+            ylab = "Total amount of allergies") +
+  title(main = "The age in years compared to the amount of allergies")
+#scatterplot(ABfirst3yrs ~ round(Age/12), data = peanut.data,
+#            smoother = FALSE, frame = FALSE, 
+#            xlab = "Age in years",
+#            ylab = "Total amount of allergies") +
+# title(main = "The age in years compared to the amount of allergies")                                       
 ```
+A regression line is added between the age of the patients and the amount of allergies. According to Figure 13 for approximately every 5 years a patient develops a new allergy. One explanation could be the antibiotic use shown in Figure 11 and Figure 12 before. Research has show that in the past four decades there has been an explosive increase in allergies and asthma which correlates with the widespread use of antibiotics \cite{antibiotics-may-increase-allergies-asthma}.
 
-```{r}
+```{r Allergies versus Age versus Gender, fig.cap="\\label{fig:figs} Regression line showing the difference between male and females when comparing the agen to the amount of allergies.", warning=FALSE, echo=FALSE, fig.align="center"}
 library(car)
-scatterplot(allergies ~ Age | Gender, data = peanut.data)
+scatterplot(allergies ~ round(Age/12) | Gender, data = peanut.data, ylab = "Total amount of allergies") +
+  title(main = "Amount of allergies compared to age and gender")
 ```
 
-```{r}
-ggplot(peanut.data, aes(x=allergies)) + geom_density(aes(color=Gender)) + ggtitle("Density plot ")
-```
-
-```{r}
+```{r Distribution allergies versus age groups, fig.cap="\\label{fig:figs} Denisty plot showing different data distribution for certain age groups", warning=FALSE, echo=FALSE, fig.align="center"}
 to.plot <- data.frame(peanut.data$Age, allergies)
 to.plot$peanut.data.Age <- to.plot$peanut.data.Age / 12
 wfact <- cut(to.plot$peanut.data.Age, 6, labels=c('0-3', '3-6', '6-9', '9-12', '12-15', '15-18')) 
-ggplot(to.plot, aes(x=allergies)) + geom_density(aes(color=wfact)) + ggtitle("Density plot ")
+ggplot(to.plot, aes(x=allergies)) + 
+  geom_density(aes(color=wfact)) + 
+  ggtitle("Distribution of allergies between specific age groups") +
+  labs(color="Age groups per year")
 ```
 
-```{r}
+```{r 3D plot of three attribues, fig.cap="\\label{fig:figs} Comparing the antibiotics use in the first three years with the age in years and the amount of pets", warning=FALSE, echo=FALSE, fig.align="center"}
 # Prepare the data set
 x <- peanut.data$ABfirst3yrs
 y <- allergies
 z <- peanut.data$Pets
 grps <- peanut.data$Gender
-colors <- c("#999999", "#E69F00", "#56B4E9")
+colors <- c("#b4ced8", "#f37a11", "#68b6bb", "#4374b4", "#b0f52d")
 colors <- colors[as.numeric(wfact)]
 library(scatterplot3d)
-s3d <- scatterplot3d(x, y, z, pch = 16, type = "h", color = colors)
+s3d <- scatterplot3d(x, y, z, pch = 16, type = "h", color = colors, main = "Comparing the age in years, amount of pets and antibiotics use in the first three years", cex.main = 1, xlab = "Antibiotics first three years", ylab = "Allergies", zlab = "Amount of pets")
 legend(s3d$xyz.convert(7.5, 3, 4.5), legend = levels(wfact),
-      col =  c("#999999", "#E69F00", "#56B4E9"), pch = 16)
+      col =  c("#b4ced8", "#f37a11", "#68b6bb", "#4374b4", "#b0f52d"), pch = 16)
 ```
 
 ```{r, warning=FALSE}
@@ -345,18 +346,34 @@ density.func <- function(data.to.plot) {
   p <- ggplot(aes(x=value, colour=variable), data=for_dist)
   p + geom_density() + theme(legend.position = "none")
 }
-
-density.func(peanut.data[60:94])
-density.func(peanut.data[110:168])
-density.func(peanut.data[96:103])
 ```
 
-```{r}
+```{r Nutrients distribution, fig.cap="\\label{fig:figs} Distributionn nutrients intake per 1000 kCal for three days", warning=FALSE, echo=FALSE, fig.align="center"}
+density.func(peanut.data[67:100]) +
+  ggtitle("Distribution of the nutrients intake per 1000 kCal of three days on log2 scale") +
+  xlab("Nutrient intake (log2)")
+```
+
+```{r Nutrient plus supplement, fig.cap="\\label{fig:figs} Distribution nutrient intake plus supplements", warning=FALSE, echo=FALSE, fig.align="center"}
+density.func(peanut.data[101:108]) +
+  ggtitle("Distribution of the nutrients and supplements") +
+  xlab("Nutrient intake + supplements (log2)")
+```
+
+```{r, fig.cap="\\label{fig:figs} Distributionn food intake per 1000 kCal for three days", warning=FALSE, echo=FALSE, fig.align="center"}
+density.func(peanut.data[109:168]) +
+  ggtitle("Distribution of the food intake per 1000 kCal of three days on log2 scale") +
+  xlab("Food intake (log2)")
+```
+
+
+```{r Dosis comparison, fig.cap="\\label{fig:figs} Amount of dosises given for each experiment", warning=FALSE, echo=FALSE, fig.align="center"}
 dosis <- peanut.data[27:29]
 dosis <- melt(dosis)
-sort(dosis$value)
 ggplot(dosis, aes(fill=value, y=value, x=variable)) + 
-    geom_bar(position="fill", stat="identity")
+    geom_bar(position="fill", stat="identity") +
+    ggtitle("Distribution of the amount of dosises for each experiment") +
+    xlab("Experiment type")
 ```
 
 ```{r}
@@ -365,9 +382,7 @@ to.plot <- peanut.data %>%
   filter(ThresholdCumupeanutprotein != 15000) %>%
   group_by(Thresholddose)
 to.plot <- aggregate(to.plot$ThresholdCumupeanutprotein, list(factor(to.plot$Thresholddose)), mean)   
-plot(to.plot$x, type = "l", to.plot$Group.1, main = "Exponential relation between threshold dosis and cumulative protein values",
-     xlab = "Cumulative protein value (mg peanut)",
-     ylab = "Threshold category")
+plot(to.plot$x, type = "l", to.plot$Group.1, main = "Exponential relation between threshold dosis and cumulative protein values", xlab = "Cumulative protein value (mg peanut)",ylab = "Threshold category", cex.main=1)
 ```
 
 ```{r Count the distinct values in the Symptoms subgroup}
@@ -516,20 +531,20 @@ ggbiplot(merged.pca, obs.scale = 1, var.scale = 1,
   theme(legend.direction = 'horizontal', legend.position = 'top')
 ```
 
-```{r Density plots}
+```{r Density plot sample type, fig.cap="\\label{fig:figs} Distribution intensity against the sample type", warning=FALSE, echo=FALSE, fig.align="center"}
 ggplot(microbiome.data, aes(x=Intensity, color = Sample.type)) + 
   geom_density()
+```
 
+```{r Density plot intensity versus phylum, fig.cap="\\label{fig:figs} Distribution intensity against phylum", warning=FALSE, echo=FALSE, fig.align="center"}
 ggplot(microbiome.data, aes(x=Intensity, color = Phylum)) + 
   geom_density()
 ```
 
-```{r}
-ggplot(microbiome.data, aes(x=Intensity, color = as.factor(ID))) + 
-  geom_density()
-
-ggplot(microbiome.data, aes(x=log10(Intensity), color = as.factor(ID))) + 
-  geom_density()
+```{r Distribution patients, fig.cap="\\label{fig:figs} Distribution patients intentsity on a log2 scale", warning=FALSE, echo=FALSE, fig.align="center"}
+ggplot(microbiome.data, aes(x=log2(Intensity), color = as.factor(ID))) + 
+  geom_density() +
+  xlab("Intensity in relative fluorescence units (log2)")
 ```
 
 ```{r}
@@ -604,4 +619,5 @@ microbiome.data %>%
 \bibitem{haven-data-type} \url{(https://cran.r-project.org/web/packages/labelled/vignettes/intro_labelled.html)}
 \bibitem{understandig data distribution} \url {(https://www.sciencedirect.com/science/article/abs/pii/1073874602800342#:~:text=Furthermore%2C%20one%20must%20understand%20the,choice%20of%20appropriate%20statistical%20tests.&text=This%20is%20an%20important%20distribution,of%20many%20common%20statistical%20tests.)}
 \bibitem{how-to-write-a-figure-caption} \url{(https://www.internationalscienceediting.com/how-to-write-a-figure-caption/)}
+\bibitem{antibiotics-may-increase-allergies-asthma} \url{(https://www.webmd.com/allergies/news/20040526/antibiotics-may-increase-allergies-asthma#:~:text=Antibiotics%20increase%20the%20growth%20of,the%20gut%20could%20increase%20allergies.)}
 \end{thebibliography}
