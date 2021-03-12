@@ -341,6 +341,14 @@ scatterplot(allergies ~ round(Age/12),
 
 A regression line is added between the age of the patients and the amount of allergies. According to Figure 13 for approximately every 5 years a patient develops a new allergy. One explanation could be the antibiotic use shown in Figure 11 and Figure 12 before. Research has show that in the past four decades there has been an explosive increase in allergies and asthma which correlates with the widespread use of antibiotics \cite{antibiotics-may-increase-allergies-asthma}.
 
+```{r Age versus allergies, fig.cap="\\label{fig:figs} Regression line showning the increase of allergies when patients get older", fig.align="center"}
+scatterplot(allergies ~ rowSums(peanut.data[5:6]),
+            data = peanut.data,
+            xlab = "Antibiotics use",
+            ylab = "Total amount of allergies",
+            main = "Total amount of allergies compared to antibiotic use")
+```
+
 ```{r Allergies versus Age versus Gender, fig.cap="\\label{fig:figs} Regression line showing the difference between male and females when comparing the agen to the amount of allergies.", fig.align="center"}
 scatterplot(allergies ~ round(Age/12) | Gender, data = peanut.data, 
             ylab = "Total amount of allergies",
