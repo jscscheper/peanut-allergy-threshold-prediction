@@ -295,16 +295,11 @@ Figure 12 displays the same image as figure 11, but now for the recent antibioti
 
 ```{r Age versus allergies, fig.cap="\\label{fig:figs} Regression line showning the increase of allergies when patients get older", warning=FALSE, echo=FALSE, fig.align="center"}
 library(car)
-scatterplot(allergies ~ round(Age/12), data = peanut.data,
-            smoother = FALSE, frame = FALSE, 
-            xlab = "Age in years",
+scatterplot(allergies ~ rowSums(peanut.data[5:6]), data = peanut.data,
+            smooth = FALSE, frame = FALSE, 
+            xlab = "Antibiotics use",
             ylab = "Total amount of allergies") +
-  title(main = "The age in years compared to the amount of allergies")
-#scatterplot(ABfirst3yrs ~ round(Age/12), data = peanut.data,
-#            smoother = FALSE, frame = FALSE, 
-#            xlab = "Age in years",
-#            ylab = "Total amount of allergies") +
-# title(main = "The age in years compared to the amount of allergies")                                       
+  title(main = "Total amount of allergies compared to antibiotic use")
 ```
 A regression line is added between the age of the patients and the amount of allergies. According to Figure 13 for approximately every 5 years a patient develops a new allergy. One explanation could be the antibiotic use shown in Figure 11 and Figure 12 before. Research has show that in the past four decades there has been an explosive increase in allergies and asthma which correlates with the widespread use of antibiotics \cite{antibiotics-may-increase-allergies-asthma}.
 
