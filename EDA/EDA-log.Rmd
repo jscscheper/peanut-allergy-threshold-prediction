@@ -23,7 +23,7 @@ Data was gathered from multiple hospitals regarding children aged 7 to 212 month
 
 \begin{enumerate}
 \item General information (features 1-4)
-\item Patient characteristics (features 5-22),[]
+\item Patient characteristics (features 5-22),
 \item Peanut sensitivity (features 23-26),
 \item Responses to peanut, diet and dietitian guidance (features 27-32),
 \item Dosage in food challenge (features 33-39),
@@ -35,7 +35,7 @@ Data was gathered from multiple hospitals regarding children aged 7 to 212 month
 \item Use food intake, an average of 3 days per 1000 kcal (features 124-183)
 \end{enumerate}
 
-The dataset regarding the microbiome data is not as complex in the number of features covered; it only consists of five features. These features can be linked to the other dataset through the study number (the ID feature in the other dataset), covering [NUMBER] patients. The researchers who delivered this dataset refer to an instance as a fragment, which is an observation of bacteria species in the microbiome of a patient. A fragment's length is represented in nucleotides. The most essential feature is the intensity in relative fluorescence units (RFU) of a fragment, which states how much of a fragment is present. In addition, we can differentiate between sample type and the phylum of a fragment. The sample is taken either from saliva or feces and the phylum is grouped in bacteroidetes or FAFV (Firmicutes, Actinobacteria, Fusobacteria, and Verrucomicrobia).
+The dataset regarding the microbiome data is not as complex in the number of features covered; it only consists of five features. These features can be linked to the other dataset through the study number (the ID feature in the other dataset), covering 35 patients. The researchers who delivered this dataset refer to an instance as a fragment, which is an observation of bacteria species in the microbiome of a patient. A fragment's length is represented in nucleotides. The most essential feature is the intensity in relative fluorescence units (RFU) of a fragment, which states how much of a fragment is present. In addition, we can differentiate between sample type and the phylum of a fragment. The sample is taken either from saliva or feces and the phylum is grouped in bacteroidetes or FAFV (Firmicutes, Actinobacteria, Fusobacteria, and Verrucomicrobia).
 
 \newpage
 # EDA (Exploratory Data Analysis)
@@ -100,8 +100,10 @@ kable(codebook.micro, format = "latex",
 ```
 
 \newpage
-## Bigger Dataset
-First, we are going to look at the dataset containing all others results than the microbiome data. This dataset contains (general) information about the lifestyle, if a patient reacted to peanut and in what way. It is essential to first understand this data thoroughly as the makeup of the microbiome can be in line with the kinds of food a patient consumes, and therefore can have an effect to the response threshold a positive provocation endures.
+# Bigger Dataset
+First, we are going to look at the dataset containing all others results than the microbiome data. This dataset contains (general) information about the lifestyle, if a patient reacted to peanut and in what way, and covers the food intake of a patient per 1.000 kCal over a three day period. It is essential to first understand this data thoroughly as the makeup of the microbiome can be in line with the kinds of food a patient consumes, and therefore can have an effect to the response threshold a positive provocation endures.
+
+First, we'll take a look at the size of both datasets. As we observe table [NUMBER], the peanut allergy dataset contains many features, namely 183, whereas the microbiome dataset holds just five. The number of instances is also drastically different; 65 unique patients cover the number of instances for the peanut dataset and 7625 instances in the microbiome dataset. The latter amount is retained for 35 patients, negative and positive provocations.
 
 ```{r Table with dimensions of both datasets}
 dims <- data.frame(Peanut = c(dim(peanut.data)), 
@@ -130,10 +132,12 @@ colnames(microbiome.data) <- codebook.micro[, 1]
 We observe the results from the summary and glimpse functions, and all of the features are of the double data type. This does not mean every feature is inherently numeric as, for example, the feature Gender is depicted as zeroes and ones but is not meant to be interpreted as numeric data. These zeroes and ones could be revamped to, for instance, factors or categorical data types for easier interpretation.
 
 \newpage
-### Missing values
-As we have seen in the results determined by the glimpse function, there are some attributes that contain large amount of missing values. To get a better picture, we will present these attributes better and determine the amount and percentage of missing values. We will also look at a way to fill these values up or remove an attribute entirely.
+## Missing values
+As we have seen in the results determined by the glimpse function, some attributes contain a large amount of missing values. To get a better picture, we will present the structure these attributes better and determine the amount and percentage of missing values. We will also look at a way to fill these values up or remove an attribute entirely.
 
-```{r Determining missing values}
+As the peanut dataset contains a large number of features, we performed a lapply function to a plot per 61 features, which is exactly one-third of the total amount of features in this particular dataset. The labels are still readable in this way, otherwise, the amount of labels is simply too overwhelming. The sort of graph we are producing in this manner lets us see the data types and missing values per feature. The glimpse and summary functions already gave an idea but having a visual representation is clearer to interpretation.
+
+```{r Determining missing values and data type}
 # Taking a closer took at the variable type and NA values, per 61 attributes
 loop.vector <- c(1, 62, 123)
 data.type.plots <- lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]) +
@@ -141,6 +145,7 @@ data.type.plots <- lapply(loop.vector, function(x) vis_dat(peanut.data[x:(x+60)]
                     x = "Feature"))
 ```
 
+\newpage
 ```{r Plot data types graph one, fig.cap="\\label{fig:figs}Highlighting different data types, with blue being numeric and red haven_labelled, and missing values in grey for the first set of 61 values.", echo=FALSE}
 knitr::include_graphics('figures/vis_dat-one.pdf')
 ```
@@ -161,9 +166,11 @@ peanut.data <- peanut.data %>%
   remove_val_labels()
 ```
 
-As we can see above, each attribute we have is of the haven_labelled class, which is necessarily not a big deal, but does not seem to benefit to the analysis. Therefore, we removed these labels and with it comes that every feature is now of the double type.
+As we can see above, each attribute we have is of the haven_labelled class, which is necessarily not a big deal, but does not seem to benefit to the analysis. Therefore, we removed these labels and with it comes that every feature is now of the double type. 
 
-```{r Table with percentage of missing data}
+The previous graphs already gave a good representation of where missing values are located, but the inclusion of which data type a feature comprises can be a bit distracting. Therefore, we produced three new graphs that focus only on where missing values are located and in the same approach as described earlier. In addition, features show the percentage of valuation belongs to missing values.
+
+```{r Only plotting missing values}
 # Taking a closer look at the NA values only, again per 61 attributes
 plots.missing.values <- lapply(loop.vector, function(x) vis_miss(peanut.data[x:(x+60)], cluster = T) +
              labs(title = sprintf("Missing values per feature, feature %s-%s", x, x+60),
@@ -181,6 +188,10 @@ knitr::include_graphics('figures/vis_miss-before-two.pdf')
 ```{r Plot missing values before adjustment graph three, fig.cap="\\label{fig:figs}Highlighting missing values in grey, and the total percentage missing for the third and last set of 61 features.", echo=FALSE}
 knitr::include_graphics('figures/vis_miss-before-three.pdf')
 ```
+
+Now we observe the data type NA, or simply called missing values, more closely in figures 4 till 6, most of which seem to be located in the symptoms subgroup. Other features, for example, VAR0006, are filled up with NA values and seem like barriers to differentiate between subgroups of data. These [NUMBER] features are redundant and are going to be deleted. The breastfeeding feature seems to be fairly empty as it contains 83.08% NA values, and can therefore be removed.
+
+Now that we have a good insight into where missing values are located, we can focus on filling these values up or remove instances and/or features that contain a great number of them. In addition, we produce a table of every feature that contains missing values. This table highlights the number and percentage of missing values. In this way, we have a selection of features that needs our focus regarding missing values.
 
 ```{r Table with total missing values}
 # Determine percentage of missing values
@@ -200,15 +211,15 @@ table.missing.values <- data.frame("Missing.values" = table.missing.values[1:183
   # Remove entries with no missing data
   filter(Missing.values != 0)
 
-kable(table.missing.values, format = "latex", booktabs = T,
+kable(table.missing.values, booktabs = T,
       caption = "Features that are missing values, and in what percentage") %>%
   kable_styling(full_width = F, latex_options = "hold_position") %>%
   column_spec(1, bold = T)
 ```
 
-Now we observe the data type NA more closely in figures 4 till 6 and table 1, most of which seem to be located in the symptoms subgroup. Other features, for example, VAR0006, are filled up with NA values and seem like barriers to differentiate between subgroups of data. These [NUMBER] features are redundant and are going to be deleted. The breastfeeding feature seems to be fairly empty as it contains 83.08% NA values, and can therefore be removed. 
+Something worth of note seems to occur in the symptoms subgroup; there are missing 33 instances or 50.77% of the data constantly. The missing of this data can be a difference between negative and positive provocations, as the negative instances do not have to show or are simply never observed on having symptoms. Getting rid of these instances means we have to part with all negative provocations, which is not something we want to do. Depending on the type of algorithm, we either have to fill these values up as not every algorithm is able to handle missing values, or take this into account when choosing an algorithm.
 
-Something worth of note seems to occur in the symptoms subgroup; there are missing 33 instances or 50.77% of the data constantly. The missing of this data can be a difference between negative and positive provocations, as the negative instances do not have to show or are simply never observed on having symptoms. Getting rid of these instances means we have to part with all negative provocations, which is not something we want to do. Depending on the type of algorithm, we either have to fill these values up as not every algorithm is able to handle missing values, or  We will investigate if this observation is true.
+We investigated whether negative provocations hold every missing value in the symptoms subgroup by creating a temporary feature that distinguishes between positive and negative provocations. Negative provocations have an arbitrary amount of 15.000 filled in on the ThresholdCumupeanutprotein feature, whereas positive have a whole array of different valuations. On this notion, a table with three randomly chosen features within this subgroup was picked.
 
 ```{r Missing values in positive and negative provocations}
 # Making a temporary variable to distinguish provocations
@@ -219,7 +230,7 @@ symptoms.table <- peanut.data %>%
   # Picking three randomly chosen features to check
   dplyr::count(provocation, Buikpijn, Zwelling, Huidreacties)
 
-kable(symptoms.table, format = "latex", booktabs = T,
+kable(symptoms.table, booktabs = T,
       caption = "Negative versus positive provocations' missing values on the Symtoms subgroup") %>%
   kable_styling(full_width = F, latex_options = "hold_position") %>%
   column_spec(1, bold = T)
@@ -227,10 +238,11 @@ kable(symptoms.table, format = "latex", booktabs = T,
 
 As we see in table 2, we see a diverse tally of the positive provocations and two groups for the negative provocations. One of these groups has been filled in for two instances. So both are measured on symptoms, whereas most of the negative provocations have not been filled in, as expected. As mentioned earlier, these NA values can be cause limitations in the algorithms we can choose from. A solution for this could be to fill all negative provocations in as zero, just as two instances that have already a valuation. It is logical that a negative provocation would have no symptoms to exposure to peanut. Besides the fact that most NA values are mostly bound to negative provocations, we also see two in the positive provocations column.
 
+Some features do not have much variance between their valuations. These kind of features do not contribute much information and are therefore not that necessary to keep. Via the library 'caret', we determine which features exhibit zero to low variance and we will remove these from the dataset. Alongside these are features that do not contain valuable information, such as the attribute Breastfeeding, which is almost entirely empty.
+
 ```{r Determining zero to low variance and deleting features}
 # Determine features that have almost no variance
-removal.names <- nearZeroVar(peanut.data, names = T)
-removal.names
+nearZeroVar(peanut.data, names = T)
 
 # Deletion of attributes that are redundant
 peanut.data <- peanut.data %>% 
@@ -238,7 +250,9 @@ peanut.data <- peanut.data %>%
             'VAR00006', 'AtopicSx', 'VAR00001', 'VAR000063', 'fishlean', 'fishmediumfat', 'seafood', 'fishfat'))
 ```
 
-Some features do not have much variance between their valuations. These kind of features do not contribute much information and are therefore not that necessary to keep. Via the library 'caret', we determine which features exhibit zero to low variance and we will remove these from the dataset. Alongside these are features that do not contain valuable information, such as the attribute Breastfeeding, which is almost entirely empty.
+We observe the results from the nearZeroVar function; most of the features shown here come from the symptoms subgroup. We established that there are a large number of missing values here. Therefore, these features are not removed before filling them up and reevaluating them once more. In addition, we find features such as AtopicSx, which contains only one value across all instances. This is an example of a feature that can be removed. On the same notion, all VARs and Sx_FoodAllergy are deleted. Other features, such as StoolSample, Salivasamp, and Location are removed due to the lack of practical information. Some food intake attributes are also deleted due to their large number of missing values.
+
+In the next code block, we fill up the symptom subgroup as discussed previously, remove one instance that exhibits many missing values, filling up more missing values, and mutating the binary representation of Gender to male and female. We also take a look at the effects of filling in or removing instances and features that exhibited high numbers of missing values.
 
 ```{r Filling in missing values and restructering features}
 peanut.data <- peanut.data %>%
@@ -247,9 +261,8 @@ peanut.data <- peanut.data %>%
   # Removal of one instance that is missing a lot of data
   filter(ID != 415) %>%
   # Fill in one missing value the AgeGroup
-  mutate_at(vars("AgeGroup"), ~ifelse(is.na(.), 1, .))
+  mutate_at(vars("AgeGroup"), ~ifelse(is.na(.), 1, .)) %>%
 # Changes gender titles to men and women
-peanut.data <- peanut.data %>%
   mutate(Gender = case_when(Gender == 1 ~ 'male', TRUE ~ 'female'))
 
 loop.vector <- c(1, 58, 113)
@@ -272,9 +285,13 @@ knitr::include_graphics('figures/vis_miss-after-two.pdf')
 knitr::include_graphics('figures/vis_miss-after-three.pdf')
 ```
 
+As we observe figures [NUMBER] to [NUMBER], the effects of handling missing values paid off: we reduced the number of features significantly. The percentage in the first graph dropped from 28,2% to 9,9%; the second set of features now exhibits less than 0,7% of missing values, down from 16,2%; and, the last graph highlights less than 0,1%. In addition, the number of features in this dataset declined from 183 to 169, an `r (169-183)/183*100`% drop. We only removed one instance, making the number of instances sit at 64.
+
 \newpage
-### Distribution
-Besides creating an overview of the missing values in the data set and (sometimes) filling up these missing values, understanding the distribution of the data is as important. Data types and the distribution of data will influence the choices made later in this project. Below several methods are carried out to visualize both the data distribution of the dataset containing clinical patient information and the food intake as well as the microbiome dataset. 
+## Distribution
+Besides creating an overview of the missing values in the data set and (sometimes) filling up these missing values, understanding the distribution of the data is essential. Data types and the distribution of data will influence the choices made later in this project. Below several methods are carried out to visualize both the data distribution of the dataset containing clinical patient information and the food intake, as well as the microbiome dataset. 
+
+[inleiding]
 
 ```{r Comparing provocations between men and women}
 patient_characteristics <- peanut.data[5:22]
@@ -288,7 +305,6 @@ boxplot.gender <- ggplot(peanut.data, aes(x=Gender, y=allergies)) +
 ```{r Plot boxplot.gender, fig.cap="\\label{fig:figs}The males researched having circa 1.25 more allergies compared to females", echo=FALSE, fig.align="center"}
 grid.arrange(boxplot.gender)
 ```
-
 
 ```{r Age group distributed with gender}
 # Added Gender per AgeGroup
@@ -447,6 +463,8 @@ plot(to.plot$x, type = "l", to.plot$Group.1,
      ylab = "Threshold category", cex.main=1)
 ```
 
+Since we filled up most of the missing values in the symptoms subgroup, we can determine how many of each valuation is present. These values are distributed on a Practall severity score, ranging from zero, which means no symptoms shown during provocation, up to three - the worst class of symptoms observed during provocation. Since negative provocations do not show any symptoms during provocation, we filled in zero for all these instances. Therefore, we expect most of the distribution to belong to zero.
+
 ```{r Count the distinct values in the Symptoms subgroup}
 # Count distinct values in the Symptoms subgroup
 count.symptoms <- peanut.data[c(34:66)] %>%
@@ -469,6 +487,10 @@ waffle.plot <- waffle(vals,
 grid.arrange(waffle.plot)
 ```
 
+We now observe figure [NUMBER]. This figure is represented in a waffle visualization, where every block equals one percent. As we expected, class 0 takes the largest share with 90% of provocations exhibiting no symptoms. Class 1 is second with 4%, class 2 with 2% of provocations, and last, class 3 with 1%. In addition, missing values still account for 3% of all instances. These are all positive provocations, as we filled up all negatives.
+
+Besides containing the age in months, the dataset also holds a feature named AgeGroup. AgeGroup contains valuations ranging from 0 to 5. Since children commonly get diagnosed with allergies at a young age, it is essential to look if our distribution corresponds with that assessment. \cite{age-allergies}
+
 ```{r Provocation type per gender category and age group}
 agg <- dplyr::count(peanut.data, Gender, AgeGroup, provocation)
 
@@ -482,9 +504,12 @@ prov.age <- prov.age + facet_wrap(~Gender) +
 ```{r Plot prov.age, fig.cap="\\label{fig:figs}Provocation type plotted with age group per gender.", fig.align='center', echo=FALSE}
 grid.arrange(prov.age)
 ```
+We now look at figure [NUMBER], which presents that most children are diagnosed or tested on peanut allergy are in the 0 to 2 group. This is valid for both males and females. There seems to be no difference between negative and positive provocations in the distribution of this feature.
+
+The age of diagnosis regarding any food allergy and the corresponding response threshold may be interesting to examine. Could there be a relationship in the severity of the response threshold and the age at which any food allergy is diagnosed? A higher threshold for a response may take longer to discover as a patient may not take enough to case a reaction. For this possible relationship, we take out all negative provocations and set out the features Ageofonsetfoodallerdiagnosis and ThresholdCumupeanutprotein.
 
 ```{r Ageofonsetfoodallerdiagnosis versus ThresholdCumupeanutprotein}
-# Is there an relationship in the age of diagnosis and the response threshold?
+# Is there a relationship in the age of diagnosis and the response threshold?
 age.thresholdcumu <- peanut.data %>%
   filter(provocation != 'negative') %>%
   ggplot(aes(x = Ageofonsetfoodallerdiagnosis, y = ThresholdCumupeanutprotein)) +
@@ -497,6 +522,10 @@ age.thresholdcumu <- peanut.data %>%
 ```{r Plot age.thresholdcumu, fig.cap="\\label{fig:figs}Age of diagnosis against the cumulative peanut protein response threshold with a regression line to determine a possible relationship.", fig.align='center', echo=FALSE}
 grid.arrange(age.thresholdcumu)
 ```
+
+We now observe figure [NUMBER]. The age of diagnosis does not seem to correlate with the response threshold as most instances revolve around the blue line, which represents the mean. Although we could not prove a relationship between these features, there are some interesting observations worthy of mentioning. Three points exhibit a high response threshold, above 4000 mg peanut protein. These instances could potentially be outliers regarding the whole dataset.
+
+The number of foods that are avoided due to allergy can also be a representation of the severity of an allergy. The feature Eliminationallergy presents this cause. We take a closer look at the distribution of this feature in a piechart.
 
 ```{r Distribution of the feature eliminationallergy}
 eliminationallergy.data <- peanut.data %>% 
@@ -520,10 +549,12 @@ eliminallergy <- ggplot(eliminationallergy.data, aes(x="x", y=prop, fill=group))
 grid.arrange(eliminallergy)
 ```
 
-### Correlation
+As we observe figure [NUMBER], we can assume that all patients, even negative provocations, avoid at least one food because of allergy. Most patients avoid two kinds of food, totaling more than 46%. Some patients even avoid up to six sorts of food, almost topping 11 percent. No patients avoid more than six types of food.
+
+## Correlation
 Correlation is an important metric in understanding the relationship between data. In this section, we are interested in determining the correlation between numeric data only. This means that binary data, for example, whether a patient visited a dietitian or not, is not very interesting to include. Therefore, we are going to look at the correlation between the food intake data only.
 
-First, we are going to select the data we want to use and calculate the correlation between the given data points. In addition, we perform a melt function, which converts the dataframe, now including correlation data, to a better format.
+First, we are going to select the data we want to use and calculate the correlation between the given data points. We use two different variables (food.intake.data and numeric.data) because the first variable contains the label we want to use in the upcoming PCA, namely the provocation type. In addition, we perform a melt function, which converts the data frame, now including correlation data, to a better format.
 
 ```{r Determine which numeric data is interesting for the peanut dataset}
 food.intake.data <- peanut.data %>%
@@ -540,7 +571,7 @@ correlation.food <- numeric.data %>%
   melt()
 ```
 
-With these values coming from this calculation, we constructed a heatmap. This heatmap contains many features, which makes reading their label names difficult to do. To circumvent that and make the graph a little less complex, we are disabling the label names for the x-axis.
+With these values coming from this calculation, we constructed a heatmap. This heatmap contains many features, which makes reading their label names difficult to do. To circumvent that and make the graph a little less complex, we are disabling the label names for both the axis.
 
 ```{r Performing heatmap analysis}
 heatmap.food.intake <- ggplot(data = correlation.food, aes(x = Var1, y = Var2, fill = value)) +
@@ -554,6 +585,9 @@ heatmap.food.intake <- ggplot(data = correlation.food, aes(x = Var1, y = Var2, f
 ```{r Plot heatmap.food.intake, fig.cap="\\label{fig:figs}Heatmap with correlation between features within the food intake subgroup.", fig.align='center', echo=FALSE}
 grid.arrange(heatmap.food.intake)
 ```
+We now observe the resulting heatmap containing the correlation between every feature of the food intake subgroup in figure [NUMBER]. Yellow represents no correlation, orange is a mediator, and red means full correlation. The red diagonal line represents the outset of the same feature against each other, as all features are present on both axes. Yellow seems to be present everywhere in the heatmap, with a few light orange spots. There are a few red points, mostly surrounding the diagonal line. All in all, there is not much correlation between features in the food intake subgroup.
+
+Next, we performed a PCA on the food intake subgroup and grouped them together on the temporary provocation feature to see how both types cluster. First, we performed a prcomp function on every instance that did not contain missing values, which totals to one.
 
 ```{r Performing PCA analysis on food intake}
 peanut.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
@@ -562,6 +596,8 @@ peanut.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
 ```{r Plot peanut.pca, fig.cap="\\label{fig:figs}Variance over food intake subgroup, calculated with a prcomp() function.", fig.align='center', echo=FALSE}
 plot(peanut.pca, type = 'l', main = 'Variance over food intake subgroup')
 ```
+
+In figure [NUMBER], we can observe the course of the variance over the food intake subgroup, calculated with the prcomp function. The variance steadily declines over the course of the figure. Next, we plotted the resulting PCA.
 
 ```{r Plotting the resulting PCA for food intake}
 # Plot the PCA result using the provocation label on food intake
@@ -577,64 +613,13 @@ pca.food <- ggbiplot(peanut.pca, obs.scale = 1, var.scale = 1,
 ```{r Plot pca.food, fig.cap = "\\label{fig:figs}PCA plot regarding the food intake subgroup with a distiction between negative (red) and positive (blue) provocation types. The clusters overlap and both group contain some outliers.", fig.align='center', echo=FALSE}
 grid.arrange(pca.food)
 ```
-
-[toelichting van de pca plot]
+The resulting PCA is shown in figure [NUMBER]. Here we can see both types of provocations; negatives in red and positive provocations in blue. Both clusters overlap with each other and there is not a clear difference between both classes. This can cause a problem with machine learning, as all instances overlap, which makes predicting even to which cluster an instance belongs a difficult task. In addition, we spot some extreme outliers in both groups. These can be removed but add up to be a huge percentage of the total instances.
 
 \newpage
 ## Microbiome data
-Now that we have taken a look at the bigger dataset, we can move on to analyse the microbiome data. This data contains information which species of bacteria live in patients' intestinal system and mouth. The species are grouped in two families, [NAME1] and FAVF, respectfully. FAVF is an abbreviation for 
+Now that we have taken a look at the bigger dataset, we can move on to analyze the microbiome data. This data contains information on which species of bacteria live in patients' intestinal system and mouth, measured in relative fluorescence units (RFU). The species are grouped in three phylum types, Bacteroides, proteobacteria and FAVF, respectfully. FAVF is an abbreviation for Firmicutes, Actinobacteria, Fusobacteria and Verrucomicrobia. There are many instances per patient, but not every patient's microbiome data is included in this dataset; namely, because some processes in the lab corrupted a part of the results. The total number of patients that received data is 35, regardless of which provocation type. We took a look at the microbiome data in the same regard as we treated the peanut dataset.
 
-```{r Correlation between RFU, length and all food intakes}
-merged.dataset <- merge(peanut.data, microbiome.data, by = "ID", all = FALSE)
-merged.reduced <- merged.dataset %>%
-  # Select only the food intakes, provocation type and the whole microbiome dataset
-  select(c(67:173))
-
-numeric.data <- merged.reduced %>%
-  select_if(is.numeric)
-
-correlation.merged <- numeric.data %>%
-  na.omit() %>%
-  cor() %>%
-  melt()
-```
-
-```{r Construct heatmap for food intake and all numeric features from the microbiome dataset}
-corr.micro <- ggplot(data = correlation.merged, aes(x = Var1, y = Var2, fill = value)) +
-  geom_tile() + 
-  scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
-  labs(title = "Heatmap over food intake subgroup with microbiome data",
-       x = "Food intake with microbiome data [feature]", y = "Food intake with microbiome data [feature]") +
-  theme(axis.text.x = element_blank(), axis.text.y = element_blank()) 
-```
-
-```{r Plot corr.micro, fig.cap = "\\label{fig:figs}Heatmap with correlation between features within the food intake subgroup and microbiome data.", fig.align='center', echo=FALSE}
-grid.arrange(corr.micro)
-```
-
-```{r Peform PCA calculation on the merged dataset}
-merged.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
-```
-
-```{r Plot merged.pca, fig.cap = "\\label{fig:figs}Variance over food intake subgroup together with the microbiome data, calculated with a prcomp() function.", fig.align='center', echo=FALSE}
-plot(merged.pca, type = 'l', main = 'Variance over food intake subgroup with the microbiome data')
-```
-
-```{r Plotting the resulting PCA}
-# Plot the PCA result using the provocation label
-group <- na.omit(merged.reduced)
-micro.pca <- ggbiplot(merged.pca, obs.scale = 1, var.scale = 1,
-         groups = group$provocation, ellipse = TRUE,
-         circle = TRUE, var.axes = F) +
-  scale_color_discrete(name = 'Provocation type') +
-  labs(title = "PCA over food intake and microbiome data") +
-  theme(legend.direction = 'horizontal', legend.position = 'top')
-```
-
-```{r Plot micro.pca, fig.cap = "\\label{fig:figs}PCA plot regarding the food intake subgroup and the microbiome data with a distiction between negative (red) and positive (blue) provocation types. The clusters overlap and both group contain some outliers.", fig.align='center', echo=FALSE}
-grid.arrange(micro.pca)
-```
-
+## Distribution
 ```{r Density plot sample type, fig.cap="\\label{fig:figs} Distribution intensity against the sample type.", echo=FALSE, fig.align="center"}
 ggplot(microbiome.data, aes(x=Intensity, color = Sample.type)) + 
   geom_density() + 
@@ -653,6 +638,8 @@ ggplot(microbiome.data, aes(x=log2(Intensity), color = as.factor(ID))) +
   labs(x = "Intensity in relative fluorescence units (log2)",
        title = "Density of intensity per unique patient")
 ```
+
+As mentioned earlier, there are three main types of phylum included in the dataset; Bacteriodetes, FAFV and proteobacteria. The distribution of these phyla is essential to examine as the makeup of the microbiome may have an impact on the response threshold or the type of provocation a patient has.
 
 ```{r Distribution of all phylum types}
 phylum.data <- microbiome.data %>% 
@@ -673,6 +660,10 @@ phylum.plot <- ggplot(phylum.data, aes(x="", y=prop, fill=group)) +
 ```{r Plot phylum.plot, fig.cap = "\\label{fig:figs}Piechart with every bacteria phylum and their share in the microbiome data.", fig.align='center', echo=FALSE}
 grid.arrange(phylum.plot)
 ```
+
+We now observe the resulting pie chart presented in figure [NUMBER]. The types of phylum are distributed quite evenly; only the proteobacteria have a significantly smaller share than the rest. Bacteriodetes have the biggest portion with almost 40%, followed by FAFV with 37,27% and closing in is proteobacteria with 22,87%.
+
+Now that we have see the distribution of phyla on the dataset as a whole, numbers may still vary per patient. Therfore, we take a look at the distribution of phylum per patient with a distinction per sample type and vice versa.
 
 ```{r Distribution sample and phylum type}
 agg <- dplyr::count(microbiome.data, ID, Phylum, Sample.type)
@@ -698,6 +689,10 @@ grid.arrange(p1)
 ```{r Plot p2, fig.cap = "\\label{fig:figs} Amount of sample type per patient with a distinction on phylum type. Sample typr included are feces (red) and saliva (blue).", fig.align='center', echo=FALSE}
 grid.arrange(p2)
 ```
+
+We now observe figures [NUMBER] and [NUMBER]. We made a distinction between the types of phylum and sample type between both figures. Figure [NUMBER] highlights the distinction of sample type, and [FIGURE] per phylum type. The distribution of phylum per patient seems to be even; there are some differences in total numbers but the percentage share is mostly equal. There are some gaps between the distinction in sample type; there are ten patients with no records of feces and two in the saliva category. As for the distinction between phylum types, there are fewer records for proteobacteria and largely even amounts for Bacteroidetes and FAFV. The amount of samples also varies between patients, and some do not have both sample types, but every patient contains every type of phylum.
+
+Next, we are going to determine whether there is a relationship between the intensity and fragment length of bacteria. Since we are dealing with different types of bacteria, we distinguish between the different phylum seen in the dataset.
 
 ```{r Fragment length against intensity}
 base <- ggplot(microbiome.data, aes(y = Fragment.length, x = Intensity))
@@ -731,13 +726,82 @@ p3 <- base + geom_point(aes(color = Sample.type, shape = Sample.type)) +
 grid.arrange(p1)
 ```
 
+We now observe figure [NUMBER], where we look at intensity plotted against the fragment length. We can state that most bacteria have an intensity less than 10.000 RFU, no matter the fragment length. Some bacteria exhibit an intensity of over 30.000 RFU and others have a length of almost 1.250 nucleotides. In other words, the data is diverse but concentrated. The line with a reddish glow is the (smoothed) mean and exhibits a p-value of 2.2e-16, which means it's significant.
+
 ```{r Plot p2, fig.cap = "\\label{fig:figs}Intensity of bacteria, or how much of the fragment was present, plotted against the fragment length with a regression line per phylum type. Phylum types included are bacteriodetes (blue), FAFV (yellow) and proteobacteria (orange). There is a clear distinction in fragment length per phylum type; proteobacteria have the longest length and FAFV the shortest, on average.", fig.align='center', echo=FALSE}
 grid.arrange(p2)
 ```
 
+Figure [NUMBER] contains the same data as figure [NUMBER], but has the distinction between phylum types. With this distinction, we can observe that the proteobacteria exhibit the longest fragment length, whereas the FAFV and Bacteriodetes have much more overlap and shorter fragment lengths.
+
 ```{r Plot p3, fig.cap = "\\label{fig:figs}Intensity of bacteria, or how much of the fragment was present, plotted against the fragment length with a regression line per sample type. Sample types included are feces (blue) and saliva (yellow). There is no clear distinction in fragment length per sample type or intensity.", fig.align='center', echo=FALSE}
 grid.arrange(p3)
 ```
+We performed the same ritual for the sample type, which is depicted in figure [NUMBER]. This time there is not a clear distinction between feces and saliva as we saw for the phyla.
+
+## Correlation
+Since we already established that the food intake subgroup did not correlate much, we are now merging both datasets and examine if we can find any correlation between the food intake subgroup and fragment length and intensity of bacteria.
+
+```{r Correlation between RFU, length and all food intakes}
+merged.dataset <- merge(peanut.data, microbiome.data, by = "ID", all = FALSE)
+merged.reduced <- merged.dataset %>%
+  # Select only the food intakes, provocation type and the whole microbiome dataset
+  select(c(67:173))
+
+numeric.data <- merged.reduced %>%
+  select_if(is.numeric)
+
+correlation.merged <- numeric.data %>%
+  na.omit() %>%
+  cor() %>%
+  melt()
+```
+
+With these values coming from this calculation, we constructed a heatmap. This heatmap contains many features, which makes reading their label names difficult to do. To circumvent that and make the graph less complex, we are disabling the label names for both the axis.
+
+```{r Construct heatmap for food intake and all numeric features from the microbiome dataset}
+corr.micro <- ggplot(data = correlation.merged, aes(x = Var1, y = Var2, fill = value)) +
+  geom_tile() + 
+  scale_fill_gradient2(low = "orange", high = "red", mid = "yellow") +
+  labs(title = "Heatmap over food intake subgroup with microbiome data",
+       x = "Food intake with microbiome data [feature]", y = "Food intake with microbiome data [feature]") +
+  theme(axis.text.x = element_blank(), axis.text.y = element_blank()) 
+```
+
+```{r Plot corr.micro, fig.cap = "\\label{fig:figs}Heatmap with correlation between features within the food intake subgroup and microbiome data.", fig.align='center', echo=FALSE}
+grid.arrange(corr.micro)
+```
+
+We now observe the resulting heatmap containing the correlation between every feature of the food intake subgroup and the intensity and fragment length features of the microbiome data in figure [NUMBER]. Yellow represents no correlation, orange is a mediator, and red means full correlation. The red diagonal line represents the outset of the same feature against each other, as all features are present on both axes. Yellow seems to be present everywhere in the heatmap, with a few light orange spots. There are a few red points, mostly surrounding the diagonal line. All in all, as seen with the food intake subgroup alone, there is not much correlation between the features involved.
+
+Next, we performed a PCA on the food intake subgroup, intensity, and fragment length, and grouped them on the temporary provocation feature to see how both types cluster. First, we performed a prcomp function on every instance that did not contain missing values, which totals to one.
+
+```{r Peform PCA calculation on the merged dataset}
+merged.pca <- prcomp(na.omit(numeric.data), center = TRUE, scale. = TRUE)
+```
+
+```{r Plot merged.pca, fig.cap = "\\label{fig:figs}Variance over food intake subgroup together with the microbiome data, calculated with a prcomp() function.", fig.align='center', echo=FALSE}
+plot(merged.pca, type = 'l', main = 'Variance over food intake subgroup with the microbiome data')
+```
+
+In figure [NUMBER], we can observe the course of the variance between the food intake subgroup, intensity and fragment length, calculated with the prcomp function. The variance steadily declines over the course of the figure. Next, we plotted the resulting PCA.
+
+```{r Plotting the resulting PCA}
+# Plot the PCA result using the provocation label
+group <- na.omit(merged.reduced)
+micro.pca <- ggbiplot(merged.pca, obs.scale = 1, var.scale = 1,
+         groups = group$provocation, ellipse = TRUE,
+         circle = TRUE, var.axes = F) +
+  scale_color_discrete(name = 'Provocation type') +
+  labs(title = "PCA over food intake and microbiome data") +
+  theme(legend.direction = 'horizontal', legend.position = 'top')
+```
+
+```{r Plot micro.pca, fig.cap = "\\label{fig:figs}PCA plot regarding the food intake subgroup and the microbiome data with a distiction between negative (red) and positive (blue) provocation types. The clusters overlap and both group contain some outliers.", fig.align='center', echo=FALSE}
+grid.arrange(micro.pca)
+```
+
+The resulting PCA is shown in figure [NUMBER]. Here we can see both types of provocations; negatives in red and positive provocations in blue. Both clusters overlap with each other and there is not a clear difference between both classes. This can cause a problem with machine learning, as all instances overlap, which makes predicting even to which cluster an instance belongs a difficult task. Just as before, we see a couple of outliers, but not as many as seen regarding the previous PCA. This could be because of the reduction in the amount of instances. The outliers that are shown, are mostly from the positive provocation type.
 
 \newpage
 # References
@@ -746,4 +810,5 @@ grid.arrange(p3)
 \bibitem{understandig data distribution} \url {(https://www.sciencedirect.com/science/article/abs/pii/1073874602800342#:~:text=Furthermore%2C%20one%20must%20understand%20the,choice%20of%20appropriate%20statistical%20tests.&text=This%20is%20an%20important%20distribution,of%20many%20common%20statistical%20tests.)}
 \bibitem{how-to-write-a-figure-caption} \url{(https://www.internationalscienceediting.com/how-to-write-a-figure-caption/)}
 \bibitem{antibiotics-may-increase-allergies-asthma} \url{(https://www.webmd.com/allergies/news/20040526/antibiotics-may-increase-allergies-asthma#:~:text=Antibiotics%20increase%20the%20growth%20of,the%20gut%20could%20increase%20allergies.)}
+\bibitem{age-allergies} \url{https://acaai.org/allergies/allergy-treatment/allergy-testing/allergy-testing-children-and-infants}
 \end{thebibliography}
