@@ -247,7 +247,7 @@ nearZeroVar(peanut.data, names = T)
 # Deletion of attributes that are redundant
 peanut.data <- peanut.data %>% 
   select(-c('Breastfeeding', 'StoolSample', 'SalivaSamp', 'Location', 'Delivery', 'omega6.omega3.ratio', 'VAR00015',
-            'VAR00006', 'AtopicSx', 'VAR00001', 'VAR000063', 'fishlean', 'fishmediumfat', 'seafood', 'fishfat'))
+            'VAR00006', 'AtopicSx', 'VAR00001', 'VAR000063', 'fishmediumfat', 'seafood', 'fishfat'))
 ```
 
 We observe the results from the nearZeroVar function; most of the features shown here come from the symptoms subgroup. We established that there are a large number of missing values here. Therefore, these features are not removed before filling them up and reevaluating them once more. In addition, we find features such as AtopicSx, which contains only one value across all instances. This is an example of a feature that can be removed. On the same notion, all VARs and Sx_FoodAllergy are deleted. Other features, such as StoolSample, Salivasamp, and Location are removed due to the lack of practical information. Some food intake attributes are also deleted due to their large number of missing values.
@@ -802,6 +802,20 @@ grid.arrange(micro.pca)
 ```
 
 The resulting PCA is shown in figure [NUMBER]. Here we can see both types of provocations; negatives in red and positive provocations in blue. Both clusters overlap with each other and there is not a clear difference between both classes. This can cause a problem with machine learning, as all instances overlap, which makes predicting even to which cluster an instance belongs a difficult task. Just as before, we see a couple of outliers, but not as many as seen regarding the previous PCA. This could be because of the reduction in the amount of instances. The outliers that are shown, are mostly from the positive provocation type.
+
+```{r}
+ggscatter(peanut.data, x = "fishlean", y = "ThresholdCumupeanutprotein", 
+          add = "reg.line", conf.int = TRUE, 
+          cor.coef = TRUE, cor.method = "spearman")
+ggscatter(peanut.data, x = "vet.vis", y = "ThresholdCumupeanutprotein", 
+          add = "reg.line", conf.int = TRUE, 
+          cor.coef = TRUE, cor.method = "spearman")
+compare.fishlean <- peanut.data[c(109, 31)]
+compare.vet.vis <- peanut.data[c(146, 31)]
+compare.fishlean$divide <- compare.fishlean$ThresholdCumupeanutprotein / compare.fishlean$fishlean 
+compare.vet.vis$divide <- compare.vet.vis$ThresholdCumupeanutprotein / compare.vet.vis$vet.vis 
+```
+
 
 \newpage
 # References
