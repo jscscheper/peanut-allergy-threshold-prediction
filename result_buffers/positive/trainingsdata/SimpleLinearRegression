@@ -1,8 +1,8 @@
 === Run information ===
 
-Scheme:       weka.classifiers.functions.LinearRegression -S 0 -R 1.0E-8 -num-decimal-places 4
+Scheme:       weka.classifiers.functions.SimpleLinearRegression 
 Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
-Instances:    65
+Instances:    32
 Attributes:   60
               drinken
               groenten
@@ -64,28 +64,29 @@ Attributes:   60
               groente.bereid
               groente.rauw
               ThresholdCumupeanutprotein
-Test mode:    10-fold cross-validation
+Test mode:    evaluate on training data
 
 === Classifier model (full training set) ===
 
+Linear regression on beschuit
 
-Linear Regression Model
+160.03 * beschuit + 606.7
 
-ThresholdCumupeanutprotein =
+Predicting 0 if attribute value is missing.
 
-    275.3728 * zoetigheden +
-   -152.3138 * ei +
-   8127.1724
 
-Time taken to build model: 0.02 seconds
+Time taken to build model: 0 seconds
 
-=== Cross-validation ===
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
 === Summary ===
 
-Correlation coefficient                  0.0939
-Mean absolute error                   8653.3286
-Root mean squared error              10552.3584
-Relative absolute error                121.5569 %
-Root relative squared error            146.8249 %
-Total Number of Instances               65     
+Correlation coefficient                  0.5837
+Mean absolute error                    792.637 
+Root mean squared error                996.1673
+Relative absolute error                 86.9231 %
+Root relative squared error             81.2    %
+Total Number of Instances               32     
 

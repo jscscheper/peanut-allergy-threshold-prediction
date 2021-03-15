@@ -1,0 +1,134 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
+Instances:    32
+Attributes:   60
+              drinken
+              groenten
+              melkprod
+              noten.snacks
+              zoetigheden
+              vet.olie
+              vleeswaren.gevog
+              restgroep
+              aard.gekookt
+              kaas.kwark
+              kruid.ongemend
+              melkdrank
+              zuivel.choco.dr
+              ijs.milkshake
+              gefer.zuivel
+              gefer.zuivel.hv.v
+              noten.zaden
+              chips.zoutjes
+              peulvr.hummus
+              soep.zonder.peulvrucht
+              koffie.thee
+              sap.verhit
+              fris.lim.sportdrank
+              water
+              bon.choco.candy
+              snoep
+              suiker
+              zoet.beleg
+              boter
+              halverine
+              marg.frituurvet
+              olijfolie
+              om6.olie
+              saus.dres.kruidmeng
+              mag.vis
+              vet.vis
+              gehakt
+              kip.gevogelte
+              vlees
+              vleeswaren
+              leverpr.orgaanvl
+              beschuit
+              volk.brood
+              wit.brood
+              rest.brood
+              croissants
+              gevuld.brood
+              diversen
+              ei
+              vers.fruit
+              appelmoes.fruitcon
+              gedr.fruit
+              kleine.koek
+              cake.gr.koek
+              ontbijtkoek.koekreep
+              ontbijtgraan.zndr.havermout
+              volk.graan
+              groente.bereid
+              groente.rauw
+              ThresholdCumupeanutprotein
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+
+RandomTree
+==========
+
+leverpr.orgaanvl < 18.22
+|   beschuit < 6.86
+|   |   om6.olie < 0.19
+|   |   |   noten.snacks < 6.38
+|   |   |   |   gefer.zuivel.hv.v < 31.38
+|   |   |   |   |   soep.zonder.peulvrucht < 64.26
+|   |   |   |   |   |   kaas.kwark < 28.71
+|   |   |   |   |   |   |   zoet.beleg < 13.26
+|   |   |   |   |   |   |   |   kaas.kwark < 2.25
+|   |   |   |   |   |   |   |   |   groenten < 0.07 : 4 (1/0)
+|   |   |   |   |   |   |   |   |   groenten >= 0.07 : 664 (1/0)
+|   |   |   |   |   |   |   |   kaas.kwark >= 2.25
+|   |   |   |   |   |   |   |   |   fris.lim.sportdrank < 168.05
+|   |   |   |   |   |   |   |   |   |   gefer.zuivel.hv.v < 15.3 : 144 (3/0)
+|   |   |   |   |   |   |   |   |   |   gefer.zuivel.hv.v >= 15.3 : 44 (1/0)
+|   |   |   |   |   |   |   |   |   fris.lim.sportdrank >= 168.05 : 19 (2/25)
+|   |   |   |   |   |   |   zoet.beleg >= 13.26
+|   |   |   |   |   |   |   |   ontbijtkoek.koekreep < 3.24 : 144 (1/0)
+|   |   |   |   |   |   |   |   ontbijtkoek.koekreep >= 3.24 : 460.67 (3/139.56)
+|   |   |   |   |   |   kaas.kwark >= 28.71
+|   |   |   |   |   |   |   snoep < 0.85 : 744 (1/0)
+|   |   |   |   |   |   |   snoep >= 0.85 : 1444 (1/0)
+|   |   |   |   |   soep.zonder.peulvrucht >= 64.26 : 1444 (2/0)
+|   |   |   |   gefer.zuivel.hv.v >= 31.38
+|   |   |   |   |   melkprod < 13.66
+|   |   |   |   |   |   gefer.zuivel < 7.84 : 1444 (2/0)
+|   |   |   |   |   |   gefer.zuivel >= 7.84 : 1744 (1/0)
+|   |   |   |   |   melkprod >= 13.66 : 444 (1/0)
+|   |   |   noten.snacks >= 6.38 : 1444 (3/0)
+|   |   om6.olie >= 0.19
+|   |   |   om6.olie < 0.84 : 9 (2/25)
+|   |   |   om6.olie >= 0.84
+|   |   |   |   sap.verhit < 73.29
+|   |   |   |   |   noten.snacks < 10.89 : 4 (1/0)
+|   |   |   |   |   noten.snacks >= 10.89 : 194 (1/0)
+|   |   |   |   sap.verhit >= 73.29 : 442 (1/0)
+|   beschuit >= 6.86
+|   |   groente.bereid < 45.53 : 444 (1/0)
+|   |   groente.bereid >= 45.53
+|   |   |   vleeswaren.gevog < 12.2 : 4169 (1/0)
+|   |   |   vleeswaren.gevog >= 12.2 : 4434 (1/0)
+leverpr.orgaanvl >= 18.22 : 4444 (1/0)
+
+Size of the tree : 43
+
+Time taken to build model: 0 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  1     
+Mean absolute error                      1.6667
+Root mean squared error                  4.026 
+Relative absolute error                  0.1828 %
+Root relative squared error              0.3282 %
+Total Number of Instances               32     
+

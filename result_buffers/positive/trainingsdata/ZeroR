@@ -1,8 +1,8 @@
 === Run information ===
 
-Scheme:       weka.classifiers.functions.SimpleLinearRegression 
+Scheme:       weka.classifiers.rules.ZeroR 
 Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
-Instances:    65
+Instances:    32
 Attributes:   60
               drinken
               groenten
@@ -64,26 +64,24 @@ Attributes:   60
               groente.bereid
               groente.rauw
               ThresholdCumupeanutprotein
-Test mode:    10-fold cross-validation
+Test mode:    evaluate on training data
 
 === Classifier model (full training set) ===
 
-Linear regression on kruid.ongemend
+ZeroR predicts class value: 979.40625
 
-4983.19 * kruid.ongemend + 7075.89
+Time taken to build model: 0 seconds
 
-Predicting 0 if attribute value is missing.
+=== Evaluation on training set ===
 
+Time taken to test model on training data: 0 seconds
 
-Time taken to build model: 0.01 seconds
-
-=== Cross-validation ===
 === Summary ===
 
-Correlation coefficient                  0.2333
-Mean absolute error                   6632.5392
-Root mean squared error               6925.6062
-Relative absolute error                 93.1701 %
-Root relative squared error             96.3625 %
-Total Number of Instances               65     
+Correlation coefficient                  0     
+Mean absolute error                    911.8828
+Root mean squared error               1226.8069
+Relative absolute error                100      %
+Root relative squared error            100      %
+Total Number of Instances               32     
 
