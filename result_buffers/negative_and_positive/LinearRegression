@@ -1,0 +1,91 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.functions.LinearRegression -S 0 -R 1.0E-8 -num-decimal-places 4
+Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
+Instances:    65
+Attributes:   60
+              drinken
+              groenten
+              melkprod
+              noten.snacks
+              zoetigheden
+              vet.olie
+              vleeswaren.gevog
+              restgroep
+              aard.gekookt
+              kaas.kwark
+              kruid.ongemend
+              melkdrank
+              zuivel.choco.dr
+              ijs.milkshake
+              gefer.zuivel
+              gefer.zuivel.hv.v
+              noten.zaden
+              chips.zoutjes
+              peulvr.hummus
+              soep.zonder.peulvrucht
+              koffie.thee
+              sap.verhit
+              fris.lim.sportdrank
+              water
+              bon.choco.candy
+              snoep
+              suiker
+              zoet.beleg
+              boter
+              halverine
+              marg.frituurvet
+              olijfolie
+              om6.olie
+              saus.dres.kruidmeng
+              mag.vis
+              vet.vis
+              gehakt
+              kip.gevogelte
+              vlees
+              vleeswaren
+              leverpr.orgaanvl
+              beschuit
+              volk.brood
+              wit.brood
+              rest.brood
+              croissants
+              gevuld.brood
+              diversen
+              ei
+              vers.fruit
+              appelmoes.fruitcon
+              gedr.fruit
+              kleine.koek
+              cake.gr.koek
+              ontbijtkoek.koekreep
+              ontbijtgraan.zndr.havermout
+              volk.graan
+              groente.bereid
+              groente.rauw
+              ThresholdCumupeanutprotein
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+
+Linear Regression Model
+
+ThresholdCumupeanutprotein =
+
+    275.3728 * zoetigheden +
+   -152.3138 * ei +
+   8127.1724
+
+Time taken to build model: 0.02 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.0939
+Mean absolute error                   8653.3286
+Root mean squared error              10552.3584
+Relative absolute error                121.5569 %
+Root relative squared error            146.8249 %
+Total Number of Instances               65     
+

@@ -1,0 +1,88 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.RandomForest -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
+Instances:    65
+Attributes:   60
+              drinken
+              groenten
+              melkprod
+              noten.snacks
+              zoetigheden
+              vet.olie
+              vleeswaren.gevog
+              restgroep
+              aard.gekookt
+              kaas.kwark
+              kruid.ongemend
+              melkdrank
+              zuivel.choco.dr
+              ijs.milkshake
+              gefer.zuivel
+              gefer.zuivel.hv.v
+              noten.zaden
+              chips.zoutjes
+              peulvr.hummus
+              soep.zonder.peulvrucht
+              koffie.thee
+              sap.verhit
+              fris.lim.sportdrank
+              water
+              bon.choco.candy
+              snoep
+              suiker
+              zoet.beleg
+              boter
+              halverine
+              marg.frituurvet
+              olijfolie
+              om6.olie
+              saus.dres.kruidmeng
+              mag.vis
+              vet.vis
+              gehakt
+              kip.gevogelte
+              vlees
+              vleeswaren
+              leverpr.orgaanvl
+              beschuit
+              volk.brood
+              wit.brood
+              rest.brood
+              croissants
+              gevuld.brood
+              diversen
+              ei
+              vers.fruit
+              appelmoes.fruitcon
+              gedr.fruit
+              kleine.koek
+              cake.gr.koek
+              ontbijtkoek.koekreep
+              ontbijtgraan.zndr.havermout
+              volk.graan
+              groente.bereid
+              groente.rauw
+              ThresholdCumupeanutprotein
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1 -do-not-check-capabilities
+
+Time taken to build model: 0.06 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                 -0.0825
+Mean absolute error                   7137.7356
+Root mean squared error               7337.4935
+Relative absolute error                100.2668 %
+Root relative squared error            102.0934 %
+Total Number of Instances               65     
+
