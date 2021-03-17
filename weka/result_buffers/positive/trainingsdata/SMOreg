@@ -1,0 +1,153 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.functions.SMOreg -C 1.0 -N 0 -I "weka.classifiers.functions.supportVector.RegSMOImproved -T 0.001 -V -P 1.0E-12 -L 0.001 -W 1" -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
+Instances:    32
+Attributes:   60
+              drinken
+              groenten
+              melkprod
+              noten.snacks
+              zoetigheden
+              vet.olie
+              vleeswaren.gevog
+              restgroep
+              aard.gekookt
+              kaas.kwark
+              kruid.ongemend
+              melkdrank
+              zuivel.choco.dr
+              ijs.milkshake
+              gefer.zuivel
+              gefer.zuivel.hv.v
+              noten.zaden
+              chips.zoutjes
+              peulvr.hummus
+              soep.zonder.peulvrucht
+              koffie.thee
+              sap.verhit
+              fris.lim.sportdrank
+              water
+              bon.choco.candy
+              snoep
+              suiker
+              zoet.beleg
+              boter
+              halverine
+              marg.frituurvet
+              olijfolie
+              om6.olie
+              saus.dres.kruidmeng
+              mag.vis
+              vet.vis
+              gehakt
+              kip.gevogelte
+              vlees
+              vleeswaren
+              leverpr.orgaanvl
+              beschuit
+              volk.brood
+              wit.brood
+              rest.brood
+              croissants
+              gevuld.brood
+              diversen
+              ei
+              vers.fruit
+              appelmoes.fruitcon
+              gedr.fruit
+              kleine.koek
+              cake.gr.koek
+              ontbijtkoek.koekreep
+              ontbijtgraan.zndr.havermout
+              volk.graan
+              groente.bereid
+              groente.rauw
+              ThresholdCumupeanutprotein
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+SMOreg
+
+weights (not support vectors):
+ -       0.0933 * (normalized) drinken
+ +       0.1574 * (normalized) groenten
+ +       0.0452 * (normalized) melkprod
+ +       0.2239 * (normalized) noten.snacks
+ +       0.0363 * (normalized) zoetigheden
+ +       0.1163 * (normalized) vet.olie
+ +       0.0472 * (normalized) vleeswaren.gevog
+ -       0.0211 * (normalized) restgroep
+ -       0.0278 * (normalized) aard.gekookt
+ +       0.0389 * (normalized) kaas.kwark
+ +       0.2411 * (normalized) kruid.ongemend
+ +       0.1962 * (normalized) melkdrank
+ -       0.1498 * (normalized) zuivel.choco.dr
+ +       0.0379 * (normalized) ijs.milkshake
+ +       0.0978 * (normalized) gefer.zuivel
+ -       0.148  * (normalized) gefer.zuivel.hv.v
+ +       0.1308 * (normalized) noten.zaden
+ +       0.0248 * (normalized) chips.zoutjes
+ -       0.2826 * (normalized) peulvr.hummus
+ +       0.083  * (normalized) soep.zonder.peulvrucht
+ -       0.0115 * (normalized) koffie.thee
+ -       0.2779 * (normalized) sap.verhit
+ -       0.0917 * (normalized) fris.lim.sportdrank
+ -       0.152  * (normalized) water
+ -       0.0668 * (normalized) bon.choco.candy
+ +       0.0402 * (normalized) snoep
+ +       0.0691 * (normalized) suiker
+ -       0.0276 * (normalized) zoet.beleg
+ -       0.2345 * (normalized) boter
+ -       0.2236 * (normalized) halverine
+ +       0.1012 * (normalized) marg.frituurvet
+ +       0.0864 * (normalized) olijfolie
+ +       0.0321 * (normalized) om6.olie
+ +       0.1143 * (normalized) saus.dres.kruidmeng
+ -       0.1701 * (normalized) mag.vis
+ +       0.1226 * (normalized) vet.vis
+ +       0.3833 * (normalized) gehakt
+ -       0.1819 * (normalized) kip.gevogelte
+ -       0.0859 * (normalized) vlees
+ -       0.136  * (normalized) vleeswaren
+ +       0.2291 * (normalized) leverpr.orgaanvl
+ +       0.4407 * (normalized) beschuit
+ -       0.0975 * (normalized) volk.brood
+ -       0.0958 * (normalized) wit.brood
+ +       0.05   * (normalized) rest.brood
+ -       0.0426 * (normalized) croissants
+ +       0.108  * (normalized) gevuld.brood
+ -       0.1992 * (normalized) diversen
+ -       0.092  * (normalized) ei
+ +       0.3097 * (normalized) vers.fruit
+ +       0.0529 * (normalized) appelmoes.fruitcon
+ +       0.0233 * (normalized) gedr.fruit
+ -       0.1329 * (normalized) kleine.koek
+ +       0.1703 * (normalized) cake.gr.koek
+ +       0.1241 * (normalized) ontbijtkoek.koekreep
+ -       0.111  * (normalized) ontbijtgraan.zndr.havermout
+ +       0.0219 * (normalized) volk.graan
+ -       0.3182 * (normalized) groente.bereid
+ -       0.1071 * (normalized) groente.rauw
+ +       0.1984
+
+
+
+Number of kernel evaluations: 528 (98.597% cached)
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.9933
+Mean absolute error                     32.6144
+Root mean squared error                155.7091
+Relative absolute error                  3.5766 %
+Root relative squared error             12.6922 %
+Total Number of Instances               32     
+

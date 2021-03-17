@@ -1,0 +1,92 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.functions.SimpleLinearRegression 
+Relation:     food_intake-weka.filters.unsupervised.attribute.Remove-R62-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.Remove-R10
+Instances:    32
+Attributes:   60
+              drinken
+              groenten
+              melkprod
+              noten.snacks
+              zoetigheden
+              vet.olie
+              vleeswaren.gevog
+              restgroep
+              aard.gekookt
+              kaas.kwark
+              kruid.ongemend
+              melkdrank
+              zuivel.choco.dr
+              ijs.milkshake
+              gefer.zuivel
+              gefer.zuivel.hv.v
+              noten.zaden
+              chips.zoutjes
+              peulvr.hummus
+              soep.zonder.peulvrucht
+              koffie.thee
+              sap.verhit
+              fris.lim.sportdrank
+              water
+              bon.choco.candy
+              snoep
+              suiker
+              zoet.beleg
+              boter
+              halverine
+              marg.frituurvet
+              olijfolie
+              om6.olie
+              saus.dres.kruidmeng
+              mag.vis
+              vet.vis
+              gehakt
+              kip.gevogelte
+              vlees
+              vleeswaren
+              leverpr.orgaanvl
+              beschuit
+              volk.brood
+              wit.brood
+              rest.brood
+              croissants
+              gevuld.brood
+              diversen
+              ei
+              vers.fruit
+              appelmoes.fruitcon
+              gedr.fruit
+              kleine.koek
+              cake.gr.koek
+              ontbijtkoek.koekreep
+              ontbijtgraan.zndr.havermout
+              volk.graan
+              groente.bereid
+              groente.rauw
+              ThresholdCumupeanutprotein
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+Linear regression on beschuit
+
+160.03 * beschuit + 606.7
+
+Predicting 0 if attribute value is missing.
+
+
+Time taken to build model: 0 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.5837
+Mean absolute error                    792.637 
+Root mean squared error                996.1673
+Relative absolute error                 86.9231 %
+Root relative squared error             81.2    %
+Total Number of Instances               32     
+
