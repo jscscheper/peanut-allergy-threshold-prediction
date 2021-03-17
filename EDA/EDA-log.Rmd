@@ -604,24 +604,30 @@ The resulting PCA is shown in figure [NUMBER]. Here we can see both types of pro
 Now that we have taken a look at the bigger dataset, we can move on to analyze the microbiome data. This data contains information on which species of bacteria live in patients' intestinal system and mouth, measured in relative fluorescence units (RFU). The species are grouped in three phylum types, Bacteroides, proteobacteria and FAVF, respectfully. FAVF is an abbreviation for Firmicutes, Actinobacteria, Fusobacteria and Verrucomicrobia. There are many instances per patient, but not every patient's microbiome data is included in this dataset; namely, because some processes in the lab corrupted a part of the results. The total number of patients that received data is 35, regardless of which provocation type. We took a look at the microbiome data in the same regard as we treated the peanut dataset.
 
 ## Distribution
+After understanding the distribution of the dataset with the patient characteristics and food intake data, the distribution of the microbiome dataset is analyzed. 
 ```{r Density plot sample type, fig.cap="\\label{fig:figs} Distribution intensity against the sample type.", echo=FALSE, fig.align="center"}
 ggplot(microbiome.data, aes(x=Intensity, color = Sample.type)) + 
   geom_density() + 
-  labs(title = "Density of intensity against per sample type", color = "Sample type")
+  labs(title = "Density of intensity against per sample type", color = "Sample type") +
+  xlab("Intensity (RFU)")
 ```
+To start this analysis, first the intensity distribution is compared between each sample type; feces and saliva. The intensity is measured in RFU (Relative Fluorescent Units). A laser is used in this method of measuring; the higher the intensity, more quantity of a specific DNA fragment is detected by the laser. Because of the fluorescent labels on the DNA fragments, the laser is able to detect them. As we can see both sample types having high density values for zero. This indicates that those fragments are barely present in the sample. In total 759 samples are present in the dataset having an intensity of zero. Another interesting finding is the little peak at the end of figure 26 indicating fragments having a high intensity.
 
 ```{r Density plot intensity versus phylum, fig.cap="\\label{fig:figs} Distribution intensity against phylum", echo=FALSE, fig.align="center"}
 ggplot(microbiome.data, aes(x=Intensity, color = Phylum)) + 
   geom_density() +
-  labs(title = "Density of intensity against per phylum type", color = "Phylum type")
+  labs(title = "Density of intensity against per phylum type", color = "Phylum type") +
+  xlab("Intensity (RFU)")
 ```
+For further information about the intensity, the density between the phylum types (bacteria domains) Bacteriodetes, FAFV and Proteobacteria can be viewed in figure 27. As in figure 26, there are a lot of intensities of zero compared to other values. Proteobacteria have a less higher maximum at zero compared to the other two phyla. After researching this difference we found that the are about two times less Proteobacteria samples compared to the other two domains. This could expain the difference in the maximums between the phyla.
 
-```{r Distribution intensity per patients, fig.cap="\\label{fig:figs}Distribution intentsity per patient on a log2 scale", echo=FALSE, fig.align="center"}
+```{r Distribution intensity per patients, fig.cap="\\label{fig:figs}Distribution intentsity per patient on a log2 scale", echo=FALSE, fig.align="center", warning=FALSE}
 ggplot(microbiome.data, aes(x=log2(Intensity), color = as.factor(ID))) + 
   geom_density() +
   labs(x = "Intensity in relative fluorescence units (log2)",
        title = "Density of intensity per unique patient")
 ```
+The last density graph made is figure 28. For each patient the intensity is plotted in log2 scale. All values tend to be distributed quit evenly and almost like a normal distribution.
 
 As mentioned earlier, there are three main types of phylum included in the dataset; Bacteriodetes, FAFV and proteobacteria. The distribution of these phyla is essential to examine as the makeup of the microbiome may have an impact on the response threshold or the type of provocation a patient has.
 
@@ -787,24 +793,12 @@ grid.arrange(micro.pca)
 
 The resulting PCA is shown in figure [NUMBER]. Here we can see both types of provocations; negatives in red and positive provocations in blue. Both clusters overlap with each other and there is not a clear difference between both classes. This can cause a problem with machine learning, as all instances overlap, which makes predicting even to which cluster an instance belongs a difficult task. Just as before, we see a couple of outliers, but not as many as seen regarding the previous PCA. This could be because of the reduction in the amount of instances. The outliers that are shown, are mostly from the positive provocation type.
 
-```{r}
+```{r Comparing fishlean feature with the ThresholdComupeanutprotein value , fig.cap = "\\label{fig:figs}Showing a perfect correlation between the fishlean variable and the ThresholdCumpeanutprotein value. Found by our peer Yaprak. After making this graph for our selves we indeed found the same perfect correlation between these values.", warning=FALSE}
 ggscatter(peanut.data, x = "fishlean", y = "ThresholdCumupeanutprotein", 
           add = "reg.line", conf.int = TRUE, 
           cor.coef = TRUE, cor.method = "spearman")
-ggscatter(peanut.data, x = "vet.vis", y = "ThresholdCumupeanutprotein", 
-          add = "reg.line", conf.int = TRUE, 
-          cor.coef = TRUE, cor.method = "spearman")
 compare.fishlean <- peanut.data[c(109, 31)]
-compare.vet.vis <- peanut.data[c(146, 31)]
-compare.fishlean$divide <- compare.fishlean$ThresholdCumupeanutprotein / compare.fishlean$fishlean 
-compare.vet.vis$divide <- compare.vet.vis$ThresholdCumupeanutprotein / compare.vet.vis$vet.vis 
 ```
-```{r}
-ggscatter(peanut.data, x = "beschuit", y = "ThresholdCumupeanutprotein", 
-          add = "reg.line", conf.int = TRUE, 
-          cor.coef = TRUE, cor.method = "spearman")
-```
-
 
 \newpage
 # References
