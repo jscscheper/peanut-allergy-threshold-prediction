@@ -1,0 +1,40 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.functions.GaussianProcesses -L 1.0 -N 0 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007" -S 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R1-29-weka.filters.unsupervised.attribute.Remove-R2-36-weka.filters.unsupervised.attribute.Remove-R104-weka.filters.unsupervised.attribute.NumericTransform-R1-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   103
+              [list of attributes omitted]
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+Gaussian Processes
+
+Kernel used:
+  Linear Kernel: K(x,y) = <x,y>
+
+All values shown based on: Normalize training data
+
+Average Target Value : 0.7652500970451831
+Inverted Covariance Matrix:
+    Lowest Value = -0.01921299453329588
+    Highest Value = 0.11118628987221826
+Inverted Covariance Matrix * Target-value Vector:
+    Lowest Value = -0.08912546687682917
+    Highest Value = 0.04015724571502101
+ 
+
+
+Time taken to build model: 0.03 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                 -0.0548
+Mean absolute error                      2.0628
+Root mean squared error                  2.6053
+Relative absolute error                 99.5161 %
+Root relative squared error            104.8134 %
+Total Number of Instances               65     
+

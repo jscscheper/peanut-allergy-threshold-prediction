@@ -1,0 +1,35 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.DecisionStump 
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R1-29-weka.filters.unsupervised.attribute.Remove-R2-36-weka.filters.unsupervised.attribute.Remove-R104-weka.filters.unsupervised.attribute.NumericTransform-R1-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   103
+              [list of attributes omitted]
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+Decision Stump
+
+Classifications
+
+Mono.Disaccharides <= 43.056323500000005 : 2.5808006739385942
+Mono.Disaccharides > 43.056323500000005 : 7.930854085619435
+Mono.Disaccharides is missing : 7.683928543541858
+
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.4618
+Mean absolute error                      1.8256
+Root mean squared error                  2.156 
+Relative absolute error                 90.1259 %
+Root relative squared error             88.6977 %
+Total Number of Instances               65     
+

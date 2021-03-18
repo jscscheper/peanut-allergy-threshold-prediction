@@ -1,0 +1,28 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.ZeroR 
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R1-29-weka.filters.unsupervised.attribute.Remove-R2-36-weka.filters.unsupervised.attribute.Remove-R104-weka.filters.unsupervised.attribute.NumericTransform-R1-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   103
+              [list of attributes omitted]
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+ZeroR predicts class value: 7.6839285435418585
+
+Time taken to build model: 0 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0     
+Mean absolute error                      2.0256
+Root mean squared error                  2.4307
+Relative absolute error                100      %
+Root relative squared error            100      %
+Total Number of Instances               65     
+

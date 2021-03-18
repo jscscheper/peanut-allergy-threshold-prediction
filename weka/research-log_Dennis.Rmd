@@ -1,0 +1,65 @@
+---
+title: "Sprint 2 (Weka) research log"
+author: "Martijn van der Werff and Dennis Scheper - 345772 & 373689"
+date: "`r Sys.Date()`"
+header-includes:
+  - \usepackage{placeins}
+output: 
+  pdf_document:
+    fig_caption: yes
+---
+
+# Explanation of research log
+In this research log, we - Dennis and Martijn - will present and discuss results gathered from machine learning algorithms. The main purpose of this file is to give more insight into why and how we made choices regarding which algorithms we have chosen, why certain attributes/features were removed, and more. We try to be as detailed as possible so our research can be reproduced as well! This is however not a paper where some factors cannot be discussed and/or shown.
+
+# Final, cleaned dataset and next steps
+This log has been established since the start of Sprint 2. The goal of Sprint 1 was to construct an Exploratory Data Analysis (EDA) to give insight into the data structure, distribution, and correlation. We also filled up missing values and removed many attributes that were redundant and did not contribute to our research goals. We now have a cleaner dataset as a result of this process. Some attributes still contain NA values but most have been filled up. The number of attributes is still relatively high (168) compared to the number of instances (65). This imbalance can cause problems regarding the performance and potential of overfitting to our model. Therefore, we are going to look at the base performance of algorithms per subgroup. This means that we will take a look at the food intake and patient characteristics separately. Besides, we take a more in-depth review of every attribute in the peanut dataset. Having too many attributes can also harm the outcome and performance of our model.
+
+Our initial research goal was to research a relationship between patient characteristics, the makeup of a patient's microbiome, and their food intake on the response threshold. Since the microbiome data is a separate dataset with only results from 35 patients - with just 15 being positive provocations - the research for this is going to be scheduled to a later date. The arbitrary number set for negative provocations is much higher than for positive provocations. 15.000 to be exact, whereas most positive provocations range between 4 and 4000 mg peanut protein. The inclusion of almost half of our data points being 15.000 mg peanut protein can have serious effects on the outcome of our model. Therefore, we are also looking what the effects of the inclusion and exclusion of negative provocations are on the performance of algorithms.
+
+Since the response threshold is a numeric attribute, the most logical model type would be a regression. However, if the results of regression do not suit our research goals, we still have other options; such as classification between negative and positive provocations or predicting the class of the response threshold, which is included in the ThresholdDosis attribute and ranges from 1 to 8. Although the negative provocations in this attribute have not been filled in. The ThresholdDosis can be predicted through classification or regression, but the latter one has the benefit of the doubt.
+
+# Regression - ThresholdCumupeanutprotein
+For starters regression models are made for the complete dataset (patients with positive and negative provocations) and for a dataset without the patients with a negative provocation. Both the complete dataset and the dataset without negative provocations are divided into three subsets: One dataset with all attributes, a dataset with the food intake data and last a dataset containing the patient characteristics. The regression models below are fit to predict the ThresholdCumpeanutprotein value.
+
+## Regression on positive and negative provocations on food intake - base performance
+In this section, we start with exploring base performance of regression algorithms on the food intake subgroup. To get a picture of the set of algorithms that are a good fit, we tried as many algorithms as possible. These algorithms include: DecisionStump, GaussianProcesses, IBk, LinearRegression, M5, M5P, MultiLayerPerceptron, RandomForest, RandomTree, REPTree, SMOreg and, to determine a baseline performance as a benchmark for other regression models, ZeroR. We preformed all algorithms with base settings and on both the training set and cross-validation. For summarizing the results gathered from all algorithms involved, we observed the correlation coefficient, the mean absolute error, the root mean squared error, the realtive absolute error and the root relative squared error. As we only have 65 instances, the run time is not really an issue; most algorithms have a run time below 10 seconds, whereas some may be in reach of 120 seconds per fold.
+
+```{r Load in the results from the base line regression on food intake}
+library(kableExtra)
+food.intake.base.training <- read.table("summaries/food-intake-complete-cross.ods", sep = ";")
+food.intake.base.cross <- read.table("summaries/food-intake-complete-cross.ods", sep = ";")
+
+kable(food.intake.base.training)
+kable(food.intake.base.training)
+```
+
+We now observe tables [NUM] and [NUM] where the results of the training and cross-validation of the food intake data is depicted. We tried all aforementioned algorithms on their base settings. The results are not looking good; most of the training results either have a very high correlation coefficient or a negative one. The relative squared error, which is sometimes referred to as the most essential metric, is, in every result buffer, more than or close to one hunderth procent.
+
+## Regression on positive and negative provocations on patient characteristics- base performance
+[Introduction]
+
+```{r Load in the results from the base line regression on patient characteristics}
+patient.characteristics.training <- read.table()
+patient.characteristics.cross <- read.table()
+
+kable()
+kable()
+```
+
+[Explanation]
+
+## Regression on positive and negative provocations on the whole dataset - base performance
+[Introduction]
+
+```{r Load in the results from the base line regression on the whole dataset}
+dataset.training <- read.table()
+dataset.cross <- read.table()
+
+kable()
+kable()
+```
+
+[Explanation]
+
+

@@ -1,0 +1,32 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.RandomForest -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R1-29-weka.filters.unsupervised.attribute.Remove-R2-36-weka.filters.unsupervised.attribute.Remove-R104-weka.filters.unsupervised.attribute.NumericTransform-R1-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   103
+              [list of attributes omitted]
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1 -do-not-check-capabilities
+
+Time taken to build model: 0.07 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.9945
+Mean absolute error                      0.7332
+Root mean squared error                  0.8926
+Relative absolute error                 36.1969 %
+Root relative squared error             36.7208 %
+Total Number of Instances               65     
+
