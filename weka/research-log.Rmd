@@ -21,4 +21,4 @@ Since the response threshold is a numeric attribute, the most logical model type
 
 # Regression - base performance
 
-
+For starters regression models are made for the complete dataset (patients with positive and negative provocations) and for a dataset without the patients with a negative provocation. Both the complete dataset and the dataset without negative provocations are divided into three subsets: One dataset with all attributes, a dataset with the food intake data and last a dataset containing the patient characteristics. The regression models below are fit to predict the ThresholdCumpeanutprotein value.
