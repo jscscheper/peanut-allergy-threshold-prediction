@@ -1,0 +1,92 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.ZeroR 
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.Remove-R66-last-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   65
+              Gender
+              Age
+              AgeGroup
+              ABfirst3yrs
+              ABrecently
+              Siblings
+              Pets
+              Daycare
+              StartatopySx
+              SxHayfever
+              Sx_Asthma
+              Sx_Eczema
+              Sx_FoodAllergy
+              Familyhistoryatopy
+              Eliminationallergy
+              sIgE
+              arah2
+              SPT
+              CatSenspeanut
+              Peanutallergysymtpoms
+              Symptomseveritypeanut
+              Ageofonsetallergydiagnosis
+              Ageofonsetfoodallerdiagnosis
+              Dietitian
+              Dietitiansinceonsetsympt
+              OpenFCoutcome
+              DBPCFCoutcome
+              OutcomeFC
+              Thresholddose
+              ThresholdCumupeanutprotein
+              Dosisherhaald
+              DosisOpgegeten
+              Huidreacties
+              Jeuk
+              Erytheem
+              Urticaria
+              Zwelling
+              Overigehuidreact
+              Gastrointestinalereact
+              Zwellingtonggehemelte
+              Jeukmondkeel
+              Buikpijn
+              Misselijkheid
+              Spugen
+              Diarree
+              Overigemaagdarmreact
+              Respiratoirereact
+              Neusobstructie
+              Niezen
+              Conjunctivitis
+              Loopneus
+              Zwellingkeel
+              Stridorheesheid
+              Hoesten
+              Moelijkslikken
+              Benauwdheid
+              Astmaaanval
+              Overigerespiratoirereact
+              Cardiovascreact
+              Tachycardie
+              Slapworden
+              Hypotensie
+              Verminderdbewustzijn
+              Acutegedragsverandering
+              Overigecardiovasckl
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+ZeroR predicts class value: 7.6839285435418585
+
+Time taken to build model: 0 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0     
+Mean absolute error                      2.0256
+Root mean squared error                  2.4307
+Relative absolute error                100      %
+Root relative squared error            100      %
+Total Number of Instances               65     
+

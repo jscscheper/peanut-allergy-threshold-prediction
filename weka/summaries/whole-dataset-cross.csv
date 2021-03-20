@@ -1,0 +1,14 @@
+﻿Algorithm;Correlation coefficient;Mean absolute error;Root mean squared error;Relative absolute error ;Root relative squared error 
+ZeroR;0;2,07;2,49;100%;100%
+DecisionTable;0,97;0,15;0,55;7,23%;22,23%
+M5Rules;0,72;1,18;1,75;56,93%;70,29%
+DecisionStump;0,79;0,86;1,51;41,28%;60,61%
+M5P;0,79;1,12;1,59;54,04%;63,93%
+RandomForest;0,75;1,58;2,02;76,21%;81,46%
+RandomTree;0,05;2,19;3;105,59%;120,62%
+REPTree;0;2,07;2,49;100,00%;100%
+GaussianProcesses;0,83;0,98;1,41;47,51%;56,87%
+LinearRegression;0,46;1,86;2,33;89,54%;93,88%
+MultilayerPerceptron;0,14;2,06;2,69;99,36%;108,28%
+SMOreg;0,82;0,98;1,41;47,49%;56,67%
+IBk;0,53;1,17;2,27;56,30%;91,23%

@@ -1,0 +1,30 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.REPTree -M 2 -V 0.001 -N 3 -S 1 -L -1 -I 0.0
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   167
+              [list of attributes omitted]
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+ : 7.68 (43/4.8) [22/8.41]
+
+Size of the tree : 1
+
+Time taken to build model: 0 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                 -0.4452
+Mean absolute error                      2.0728
+Root mean squared error                  2.4856
+Relative absolute error                100      %
+Root relative squared error            100      %
+Total Number of Instances               65     
+

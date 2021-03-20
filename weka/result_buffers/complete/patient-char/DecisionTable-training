@@ -1,0 +1,104 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.DecisionTable -X 1 -S "weka.attributeSelection.BestFirst -D 1 -N 5"
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.Remove-R66-last-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   65
+              Gender
+              Age
+              AgeGroup
+              ABfirst3yrs
+              ABrecently
+              Siblings
+              Pets
+              Daycare
+              StartatopySx
+              SxHayfever
+              Sx_Asthma
+              Sx_Eczema
+              Sx_FoodAllergy
+              Familyhistoryatopy
+              Eliminationallergy
+              sIgE
+              arah2
+              SPT
+              CatSenspeanut
+              Peanutallergysymtpoms
+              Symptomseveritypeanut
+              Ageofonsetallergydiagnosis
+              Ageofonsetfoodallerdiagnosis
+              Dietitian
+              Dietitiansinceonsetsympt
+              OpenFCoutcome
+              DBPCFCoutcome
+              OutcomeFC
+              Thresholddose
+              ThresholdCumupeanutprotein
+              Dosisherhaald
+              DosisOpgegeten
+              Huidreacties
+              Jeuk
+              Erytheem
+              Urticaria
+              Zwelling
+              Overigehuidreact
+              Gastrointestinalereact
+              Zwellingtonggehemelte
+              Jeukmondkeel
+              Buikpijn
+              Misselijkheid
+              Spugen
+              Diarree
+              Overigemaagdarmreact
+              Respiratoirereact
+              Neusobstructie
+              Niezen
+              Conjunctivitis
+              Loopneus
+              Zwellingkeel
+              Stridorheesheid
+              Hoesten
+              Moelijkslikken
+              Benauwdheid
+              Astmaaanval
+              Overigerespiratoirereact
+              Cardiovascreact
+              Tachycardie
+              Slapworden
+              Hypotensie
+              Verminderdbewustzijn
+              Acutegedragsverandering
+              Overigecardiovasckl
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+Decision Table:
+
+Number of training instances: 65
+Number of Rules : 8
+Non matches covered by Majority class.
+	Best first.
+	Start set: no attributes
+	Search direction: forward
+	Stale search after 5 node expansions
+	Total number of subsets evaluated: 325
+	Merit of best subset found:    0.499
+Evaluation (for feature selection): CV (leave one out) 
+Feature set: 29,30
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.9992
+Mean absolute error                      0.0452
+Root mean squared error                  0.0963
+Relative absolute error                  2.2332 %
+Root relative squared error              3.9609 %
+Total Number of Instances               65     
+

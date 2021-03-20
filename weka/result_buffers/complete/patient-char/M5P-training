@@ -1,0 +1,150 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.M5P -M 4.0
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.Remove-R66-last-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   65
+              Gender
+              Age
+              AgeGroup
+              ABfirst3yrs
+              ABrecently
+              Siblings
+              Pets
+              Daycare
+              StartatopySx
+              SxHayfever
+              Sx_Asthma
+              Sx_Eczema
+              Sx_FoodAllergy
+              Familyhistoryatopy
+              Eliminationallergy
+              sIgE
+              arah2
+              SPT
+              CatSenspeanut
+              Peanutallergysymtpoms
+              Symptomseveritypeanut
+              Ageofonsetallergydiagnosis
+              Ageofonsetfoodallerdiagnosis
+              Dietitian
+              Dietitiansinceonsetsympt
+              OpenFCoutcome
+              DBPCFCoutcome
+              OutcomeFC
+              Thresholddose
+              ThresholdCumupeanutprotein
+              Dosisherhaald
+              DosisOpgegeten
+              Huidreacties
+              Jeuk
+              Erytheem
+              Urticaria
+              Zwelling
+              Overigehuidreact
+              Gastrointestinalereact
+              Zwellingtonggehemelte
+              Jeukmondkeel
+              Buikpijn
+              Misselijkheid
+              Spugen
+              Diarree
+              Overigemaagdarmreact
+              Respiratoirereact
+              Neusobstructie
+              Niezen
+              Conjunctivitis
+              Loopneus
+              Zwellingkeel
+              Stridorheesheid
+              Hoesten
+              Moelijkslikken
+              Benauwdheid
+              Astmaaanval
+              Overigerespiratoirereact
+              Cardiovascreact
+              Tachycardie
+              Slapworden
+              Hypotensie
+              Verminderdbewustzijn
+              Acutegedragsverandering
+              Overigecardiovasckl
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+M5 pruned model tree:
+(using smoothed linear models)
+
+Thresholddose=NA <= 0.5 : 
+|   Thresholddose=6,7,8,NA <= 0.5 : LM1 (12/18.058%)
+|   Thresholddose=6,7,8,NA >  0.5 : 
+|   |   Thresholddose=7,8,NA <= 0.5 : LM2 (8/1.502%)
+|   |   Thresholddose=7,8,NA >  0.5 : LM3 (12/2.2%)
+Thresholddose=NA >  0.5 : LM4 (33/0%)
+
+LM num: 1
+ThresholdCumupeanutprotein = 
+	0.4985 * StartatopySx=2,5,12,6,NA,9,4,3,7,18,63,24,10 
+	+ 1.1452 * sIgE=1.09,3.51,68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 1.7399 * sIgE=68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 0.2929 * Dietitiansinceonsetsympt=38,2,3,74,6,15,83,17,62,21,46,25,19,13,5,48,60 
+	+ 0.9759 * Thresholddose=6,7,8,NA 
+	+ 0.9638 * Thresholddose=7,8,NA 
+	+ 0.5753 * Thresholddose=NA 
+	+ 0.2151 * Dosisherhaald=6,NA 
+	+ 1.3863
+
+LM num: 2
+ThresholdCumupeanutprotein = 
+	0.1926 * StartatopySx=2,5,12,6,NA,9,4,3,7,18,63,24,10 
+	+ 0.6736 * sIgE=1.09,3.51,68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 1.1456 * sIgE=68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 0.4082 * Dietitiansinceonsetsympt=38,2,3,74,6,15,83,17,62,21,46,25,19,13,5,48,60 
+	+ 0.8614 * Thresholddose=6,7,8,NA 
+	+ 1.1904 * Thresholddose=7,8,NA 
+	+ 0.5753 * Thresholddose=NA 
+	+ 0.3175 * Dosisherhaald=6,NA 
+	+ 3.1932
+
+LM num: 3
+ThresholdCumupeanutprotein = 
+	0.1926 * StartatopySx=2,5,12,6,NA,9,4,3,7,18,63,24,10 
+	+ 0.6736 * sIgE=1.09,3.51,68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 1.1456 * sIgE=68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 0.5705 * Dietitiansinceonsetsympt=38,2,3,74,6,15,83,17,62,21,46,25,19,13,5,48,60 
+	+ 0.8614 * Thresholddose=6,7,8,NA 
+	+ 1.1391 * Thresholddose=7,8,NA 
+	+ 0.5753 * Thresholddose=NA 
+	+ 0.2467 * Dosisherhaald=6,NA 
+	+ 3.4025
+
+LM num: 4
+ThresholdCumupeanutprotein = 
+	0.0708 * StartatopySx=2,5,12,6,NA,9,4,3,7,18,63,24,10 
+	+ 0.3539 * sIgE=1.09,3.51,68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 0.5951 * sIgE=68,100,1.61,6.7,82.4,1.06,1.82,15.2,11.6,8.89,1.42,4.4,0.66,0.74,12.8,13.6,0.99,6.6,0.37,1.8,0.54,NA,2.6,2.96,0.5,1.14,0.64,1.05,1.67,23.1,0.65,1.2,2.12,18.5,0.98,3.57,0.71,0.35 
+	+ 0.0667 * Dietitiansinceonsetsympt=38,2,3,74,6,15,83,17,62,21,46,25,19,13,5,48,60 
+	+ 0.4653 * Thresholddose=6,7,8,NA 
+	+ 0.4288 * Thresholddose=7,8,NA 
+	+ 0.5633 * Thresholddose=NA 
+	+ 0.0752 * Dosisherhaald=6,NA 
+	+ 7.0441
+
+Number of Rules : 4
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.9951
+Mean absolute error                      0.1312
+Root mean squared error                  0.2396
+Relative absolute error                  6.4753 %
+Root relative squared error              9.8587 %
+Total Number of Instances               65     
+

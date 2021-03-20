@@ -1,0 +1,32 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.DecisionStump 
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog
+Instances:    65
+Attributes:   167
+              [list of attributes omitted]
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+Decision Stump
+
+Classifications
+
+OutcomeFC <= 1.5 : 9.615805480084354
+OutcomeFC > 1.5 : 5.691680452732404
+OutcomeFC is missing : 7.683928543541859
+
+
+Time taken to build model: 0 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.785 
+Mean absolute error                      0.8556
+Root mean squared error                  1.5066
+Relative absolute error                 41.2788 %
+Root relative squared error             60.6116 %
+Total Number of Instances               65     
+

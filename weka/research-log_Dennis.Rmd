@@ -1,5 +1,5 @@
 ---
-title: "Sprint 2 (Weka) research log"
+title: "Sprint 2 research log"
 author: "Martijn van der Werff and Dennis Scheper - 345772 & 373689"
 date: "`r Sys.Date()`"
 header-includes:
@@ -8,6 +8,13 @@ output:
   pdf_document:
     fig_caption: yes
 ---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warnings = FALSE, message = FALSE)
+knitr::knit_hooks$set(plot = function(x, options)  {
+  paste0(knitr::hook_plot_tex(x, options), "\n\\FloatBarrier\n")
+})
+```
 
 # Explanation of research log
 In this research log, we - Dennis and Martijn - will present and discuss results gathered from machine learning algorithms. The main purpose of this file is to give more insight into why and how we made choices regarding which algorithms we have chosen, why certain attributes/features were removed, and more. We try to be as detailed as possible so our research can be reproduced as well! This is however not a paper where some factors cannot be discussed and/or shown.
@@ -19,47 +26,53 @@ Our initial research goal was to research a relationship between patient charact
 
 Since the response threshold is a numeric attribute, the most logical model type would be a regression. However, if the results of regression do not suit our research goals, we still have other options; such as classification between negative and positive provocations or predicting the class of the response threshold, which is included in the ThresholdDosis attribute and ranges from 1 to 8. Although the negative provocations in this attribute have not been filled in. The ThresholdDosis can be predicted through classification or regression, but the latter one has the benefit of the doubt.
 
-# Regression - ThresholdCumupeanutprotein
-For starters regression models are made for the complete dataset (patients with positive and negative provocations) and for a dataset without the patients with a negative provocation. Both the complete dataset and the dataset without negative provocations are divided into three subsets: One dataset with all attributes, a dataset with the food intake data and last a dataset containing the patient characteristics. The regression models below are fit to predict the ThresholdCumpeanutprotein value.
+# ThresholdCumupeanutprotein
+For starters models are made for the complete dataset (patients with positive and negative provocations) and for a dataset without the patients with a negative provocation. Both the complete dataset and the dataset without negative provocations are divided into three subsets: One dataset with all attributes, a dataset with the food intake data and last a dataset containing the patient characteristics. The models below are fit to predict the ThresholdCumpeanutprotein value.
 
-## Regression on positive and negative provocations on food intake - base performance
-In this section, we start with exploring base performance of regression algorithms on the food intake subgroup. To get a picture of the set of algorithms that are a good fit, we tried as many algorithms as possible. These algorithms include: DecisionStump, GaussianProcesses, IBk, LinearRegression, M5, M5P, MultiLayerPerceptron, RandomForest, RandomTree, REPTree, SMOreg and, to determine a baseline performance as a benchmark for other regression models, ZeroR. We preformed all algorithms with base settings and on both the training set and cross-validation. For summarizing the results gathered from all algorithms involved, we observed the correlation coefficient, the mean absolute error, the root mean squared error, the realtive absolute error and the root relative squared error. As we only have 65 instances, the run time is not really an issue; most algorithms have a run time below 10 seconds, whereas some may be in reach of 120 seconds per fold.
+## Base performance on positive and negative provocations - food intake
+In this section, we start with exploring base performance of algorithms on the food intake subgroup. To get a picture of the set of algorithms that are a good fit, we tried as many algorithms as possible. These algorithms include: DecisionStump, GaussianProcesses, IBk, LinearRegression, M5, M5P, MultiLayerPerceptron, RandomForest, RandomTree, REPTree, SMOreg and, to determine a baseline performance as a benchmark for other models, ZeroR. We preformed all algorithms with base settings and on both the training set and cross-validation. For summarizing the results gathered from all algorithms involved, we observed the correlation coefficient, the mean absolute error, the root mean squared error, the realtive absolute error and the root relative squared error. As we only have 65 instances, the run time is not really an issue; most algorithms have a run time below 10 seconds, whereas some may be in reach of 120 seconds per fold.
 
-```{r Load in the results from the base line regression on food intake}
+```{r Load in the results from the base line on food intake}
 library(kableExtra)
-food.intake.base.training <- read.table("summaries/food-intake-complete-cross.ods", sep = ";")
-food.intake.base.cross <- read.table("summaries/food-intake-complete-cross.ods", sep = ";")
+food.intake.base.training <- read.csv("summaries/food-intake-complete-cross.csv", sep = ";")
+food.intake.base.cross <- read.csv("summaries/food-intake-complete-cross.csv", sep = ";")
 
 kable(food.intake.base.training)
 kable(food.intake.base.training)
 ```
 
-We now observe tables [NUM] and [NUM] where the results of the training and cross-validation of the food intake data is depicted. We tried all aforementioned algorithms on their base settings. The results are not looking good; most of the training results either have a very high correlation coefficient or a negative one. The relative squared error, which is sometimes referred to as the most essential metric, is, in every result buffer, more than or close to one hunderth procent.
+We now observe tables 1 and 2 where the results of the training and cross-validation of the food intake data is depicted. We tried all aforementioned algorithms on their base settings. The results are not looking good; most of the training results either have a very high correlation coefficient or a negative one. The relative squared error, which is sometimes referred to as the most essential metric, is, in every result buffer, more than or close to one hunderth procent.
 
-## Regression on positive and negative provocations on patient characteristics- base performance
-[Introduction]
+## Base performance on positive and negative provocations - patient characteristics
+In this section, we will perform the processes again but this time only on the patient characteristics subgroup. We will use the same algorithms and evaluation metrics as mentioned in the previous sections. The patient characteristics subgroup still contains some numbers of missing values. We will deal with these valuations later on in the attribute selection. The patient characteristics is numbers up to 65 attributes - including the class - and ranges from gender to the whole symptoms subgroup.
 
-```{r Load in the results from the base line regression on patient characteristics}
-patient.characteristics.training <- read.table()
-patient.characteristics.cross <- read.table()
+```{r Load in the results from the base line on patient characteristics}
+patient.characteristics.training <- read.csv("summaries/patient-characteristics-training.csv", sep = ";")
+patient.characteristics.cross <- read.csv("summaries/patient-characteristics-cross.csv", sep = ";")
 
-kable()
-kable()
+kable(patient.characteristics.training)
+kable(patient.characteristics.cross)
 ```
 
 [Explanation]
 
-## Regression on positive and negative provocations on the whole dataset - base performance
-[Introduction]
+## Base performance on positive and negative provocations - whole dataset
+In this section, we once again perform the processes but this time on the whole dataset, with patient characteristics and food intake. The results will probably not be so good. However, it is essential to get a picture of the base performance of every algorithm to evaluate which ones are interesting to use in later stages. The best-performing algorithms will be optimized and maybe even used in an ensemble learning scheme. But that is something for later on in this research. We will, once more, use every algorithm and metric that was used in previous steps.
 
-```{r Load in the results from the base line regression on the whole dataset}
-dataset.training <- read.table()
-dataset.cross <- read.table()
+```{r Load in the results from the base line on the whole dataset}
+dataset.training <- read.csv("summaries/patient-characteristics-training.csv", sep = ";")
+dataset.cross <- read.csv("summaries/patient-characteristics-training.csv", sep = ";")
 
-kable()
-kable()
+kable(dataset.training)
+kable(dataset.cross)
 ```
 
 [Explanation]
+
+# ThresholdDosis
+
+# Negative versus positive provocations
+
+# Attribute Selection
 
 
