@@ -1,0 +1,450 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.functions.SMOreg -C 1.0 -N 0 -I "weka.classifiers.functions.supportVector.RegSMOImproved -T 0.001 -V -P 1.0E-12 -L 0.001 -W 1" -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R66-167-weka.filters.unsupervised.attribute.Remove-R66-weka.filters.unsupervised.attribute.Reorder-R1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,30-weka.filters.unsupervised.attribute.NumericTransform-R65-Cjava.lang.Math-Mlog
+Instances:    32
+Attributes:   65
+              Gender
+              Age
+              AgeGroup
+              ABfirst3yrs
+              ABrecently
+              Siblings
+              Pets
+              Daycare
+              StartatopySx
+              SxHayfever
+              Sx_Asthma
+              Sx_Eczema
+              Sx_FoodAllergy
+              Familyhistoryatopy
+              Eliminationallergy
+              sIgE
+              arah2
+              SPT
+              CatSenspeanut
+              Peanutallergysymtpoms
+              Symptomseveritypeanut
+              Ageofonsetallergydiagnosis
+              Ageofonsetfoodallerdiagnosis
+              Dietitian
+              Dietitiansinceonsetsympt
+              OpenFCoutcome
+              DBPCFCoutcome
+              OutcomeFC
+              Thresholddose
+              Dosisherhaald
+              DosisOpgegeten
+              Huidreacties
+              Jeuk
+              Erytheem
+              Urticaria
+              Zwelling
+              Overigehuidreact
+              Gastrointestinalereact
+              Zwellingtonggehemelte
+              Jeukmondkeel
+              Buikpijn
+              Misselijkheid
+              Spugen
+              Diarree
+              Overigemaagdarmreact
+              Respiratoirereact
+              Neusobstructie
+              Niezen
+              Conjunctivitis
+              Loopneus
+              Zwellingkeel
+              Stridorheesheid
+              Hoesten
+              Moelijkslikken
+              Benauwdheid
+              Astmaaanval
+              Overigerespiratoirereact
+              Cardiovascreact
+              Tachycardie
+              Slapworden
+              Hypotensie
+              Verminderdbewustzijn
+              Acutegedragsverandering
+              Overigecardiovasckl
+              ThresholdCumupeanutprotein
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+SMOreg
+
+weights (not support vectors):
+ +       0.0204 * (normalized) Gender=female
+ +       0.0009 * (normalized) Age
+ -       0.0013 * (normalized) AgeGroup
+ +       0.0365 * (normalized) ABfirst3yrs=0
+ -       0.0344 * (normalized) ABfirst3yrs=6
+ +       0.0027 * (normalized) ABfirst3yrs=1
+ -       0.0014 * (normalized) ABfirst3yrs=2
+ -       0.0073 * (normalized) ABfirst3yrs=3
+ +       0      * (normalized) ABfirst3yrs=5
+ +       0.0038 * (normalized) ABfirst3yrs=NA
+ +       0.0138 * (normalized) ABrecently=0
+ -       0.0327 * (normalized) ABrecently=1
+ +       0      * (normalized) ABrecently=3
+ +       0.0034 * (normalized) ABrecently=2
+ +       0.0155 * (normalized) ABrecently=NA
+ +       0.0074 * (normalized) Siblings
+ -       0.0303 * (normalized) Pets
+ +       0.0382 * (normalized) Daycare
+ +       0.0334 * (normalized) StartatopySx=2
+ +       0.0509 * (normalized) StartatopySx=3
+ -       0.0567 * (normalized) StartatopySx=1
+ -       0.0253 * (normalized) StartatopySx=33
+ +       0.0089 * (normalized) StartatopySx=9
+ +       0.0026 * (normalized) StartatopySx=4
+ -       0.029  * (normalized) StartatopySx=11
+ +       0.0156 * (normalized) StartatopySx=7
+ +       0      * (normalized) StartatopySx=18
+ +       0.0037 * (normalized) StartatopySx=5
+ -       0.0093 * (normalized) StartatopySx=12
+ +       0      * (normalized) StartatopySx=24
+ -       0.0029 * (normalized) StartatopySx=6
+ +       0.0081 * (normalized) StartatopySx=NA
+ +       0      * (normalized) StartatopySx=63
+ +       0      * (normalized) StartatopySx=10
+ +       0.0038 * (normalized) SxHayfever=0
+ -       0.0026 * (normalized) SxHayfever=1
+ +       0      * (normalized) SxHayfever=2
+ -       0.0012 * (normalized) SxHayfever=NA
+ +       0.0808 * (normalized) Sx_Asthma
+ -       0.0296 * (normalized) Sx_Eczema
+ +       0      * (normalized) Sx_FoodAllergy
+ +       0.011  * (normalized) Familyhistoryatopy
+ -       0.0388 * (normalized) Eliminationallergy=1
+ +       0.0801 * (normalized) Eliminationallergy=2
+ -       0.0462 * (normalized) Eliminationallergy=3
+ +       0.0182 * (normalized) Eliminationallergy=4
+ +       0.007  * (normalized) Eliminationallergy=5
+ -       0.0203 * (normalized) Eliminationallergy=NA
+ -       0.0093 * (normalized) sIgE=1.06
+ +       0.0287 * (normalized) sIgE=1.8
+ -       0.034  * (normalized) sIgE=0.51
+ -       0.0253 * (normalized) sIgE=0.69
+ +       0.0418 * (normalized) sIgE=0.37
+ +       0.0074 * (normalized) sIgE=8.89
+ +       0      * (normalized) sIgE=0.5
+ +       0      * (normalized) sIgE=1.14
+ +       0.007  * (normalized) sIgE=11.6
+ +       0      * (normalized) sIgE=2.96
+ +       0.0038 * (normalized) sIgE=1.82
+ -       0.029  * (normalized) sIgE=3.08
+ +       0.0114 * (normalized) sIgE=0.99
+ +       0      * (normalized) sIgE=18.5
+ -       0.017  * (normalized) sIgE=3.51
+ -       0.004  * (normalized) sIgE=82.4
+ -       0.023  * (normalized) sIgE=1.09
+ +       0      * (normalized) sIgE=0.65
+ +       0.0141 * (normalized) sIgE=13.6
+ +       0.0252 * (normalized) sIgE=NA
+ -       0.0005 * (normalized) sIgE=100
+ +       0      * (normalized) sIgE=0.35
+ +       0      * (normalized) sIgE=2.6
+ +       0.0075 * (normalized) sIgE=4.4
+ +       0      * (normalized) sIgE=1.2
+ -       0.011  * (normalized) sIgE=6.6
+ +       0.0089 * (normalized) sIgE=0.54
+ +       0.002  * (normalized) sIgE=0.66
+ +       0      * (normalized) sIgE=0.71
+ +       0      * (normalized) sIgE=0.98
+ +       0      * (normalized) sIgE=3.57
+ -       0.0074 * (normalized) sIgE=1.42
+ +       0      * (normalized) sIgE=1.67
+ +       0      * (normalized) sIgE=2.12
+ +       0      * (normalized) sIgE=1.05
+ -       0.0093 * (normalized) sIgE=68
+ +       0      * (normalized) sIgE=0.64
+ +       0.0155 * (normalized) sIgE=0.74
+ -       0.0008 * (normalized) sIgE=1.61
+ +       0.0034 * (normalized) sIgE=15.2
+ -       0.0048 * (normalized) sIgE=6.7
+ +       0      * (normalized) sIgE=23.1
+ -       0.0012 * (normalized) sIgE=12.8
+ -       0.0503 * (normalized) arah2=NA
+ +       0.0287 * (normalized) arah2=1.5
+ -       0.034  * (normalized) arah2=0.75
+ +       0.0481 * (normalized) arah2=999
+ +       0      * (normalized) arah2=0.85
+ +       0.0141 * (normalized) arah2=5.61
+ -       0.0005 * (normalized) arah2=90
+ +       0      * (normalized) arah2=0.59
+ +       0      * (normalized) arah2=1
+ +       0.0075 * (normalized) arah2=2.8
+ +       0      * (normalized) arah2=2.4
+ +       0.002  * (normalized) arah2=34
+ +       0      * (normalized) arah2=0.71
+ +       0      * (normalized) arah2=0
+ +       0      * (normalized) arah2=0.96
+ -       0.011  * (normalized) arah2=4.24
+ -       0.0074 * (normalized) arah2=1.24
+ +       0      * (normalized) arah2=0.37
+ -       0.0093 * (normalized) arah2=31
+ +       0.0189 * (normalized) arah2=1.34
+ -       0.0008 * (normalized) arah2=0.84
+ -       0.0048 * (normalized) arah2=3.24
+ +       0      * (normalized) arah2=9.5
+ -       0.0012 * (normalized) arah2=5.74
+ -       0.0218 * (normalized) SPT=NA
+ +       0      * (normalized) SPT=0.553
+ +       0.0156 * (normalized) SPT=0.774
+ +       0      * (normalized) SPT=1.651
+ +       0      * (normalized) SPT=0.90196
+ +       0.0081 * (normalized) SPT=1.7321
+ +       0      * (normalized) SPT=0.60839
+ +       0      * (normalized) SPT=0.833333
+ +       0.0196 * (normalized) SPT=2.12727
+ +       0      * (normalized) SPT=1.02469
+ +       0      * (normalized) SPT=0.65
+ -       0.0038 * (normalized) SPT=2.5
+ +       0      * (normalized) SPT=1.17
+ +       0      * (normalized) SPT=0.8
+ +       0      * (normalized) SPT=1.2
+ +       0      * (normalized) SPT=0.76
+ +       0      * (normalized) SPT=0.88
+ -       0.0117 * (normalized) SPT=1.63
+ +       0      * (normalized) SPT=1.47
+ -       0.0048 * (normalized) SPT=6.6
+ +       0      * (normalized) SPT=2.2
+ +       0      * (normalized) SPT=1.8
+ +       0      * (normalized) SPT=16
+ -       0.0012 * (normalized) SPT=2.33
+ +       0.0012 * (normalized) CatSenspeanut=2
+ +       0.0091 * (normalized) CatSenspeanut=1
+ -       0.0077 * (normalized) CatSenspeanut=3
+ -       0.0026 * (normalized) CatSenspeanut=NA
+ -       0.031  * (normalized) Peanutallergysymtpoms=0
+ +       0.0081 * (normalized) Peanutallergysymtpoms=6
+ +       0.0194 * (normalized) Peanutallergysymtpoms=1
+ +       0.004  * (normalized) Peanutallergysymtpoms=2
+ -       0.0143 * (normalized) Peanutallergysymtpoms=NA
+ +       0      * (normalized) Peanutallergysymtpoms=9
+ +       0.0137 * (normalized) Peanutallergysymtpoms=7
+ +       0      * (normalized) Peanutallergysymtpoms=8
+ -       0.0262 * (normalized) Symptomseveritypeanut=0
+ +       0.045  * (normalized) Symptomseveritypeanut=3
+ +       0.0082 * (normalized) Symptomseveritypeanut=1
+ -       0.0176 * (normalized) Symptomseveritypeanut=2
+ -       0.0094 * (normalized) Symptomseveritypeanut=NA
+ +       0.0273 * (normalized) Ageofonsetallergydiagnosis=2
+ +       0.0439 * (normalized) Ageofonsetallergydiagnosis=3
+ -       0.0336 * (normalized) Ageofonsetallergydiagnosis=1
+ -       0.0253 * (normalized) Ageofonsetallergydiagnosis=33
+ +       0.0089 * (normalized) Ageofonsetallergydiagnosis=9
+ +       0.0097 * (normalized) Ageofonsetallergydiagnosis=4
+ -       0.029  * (normalized) Ageofonsetallergydiagnosis=11
+ +       0.0156 * (normalized) Ageofonsetallergydiagnosis=7
+ -       0.0089 * (normalized) Ageofonsetallergydiagnosis=NA
+ +       0      * (normalized) Ageofonsetallergydiagnosis=18
+ +       0.0037 * (normalized) Ageofonsetallergydiagnosis=5
+ -       0.0093 * (normalized) Ageofonsetallergydiagnosis=12
+ +       0      * (normalized) Ageofonsetallergydiagnosis=24
+ -       0.0029 * (normalized) Ageofonsetallergydiagnosis=6
+ +       0      * (normalized) Ageofonsetallergydiagnosis=63
+ +       0      * (normalized) Ageofonsetallergydiagnosis=10
+ -       0.0093 * (normalized) Ageofonsetfoodallerdiagnosis=9
+ +       0.0133 * (normalized) Ageofonsetfoodallerdiagnosis=24
+ -       0.034  * (normalized) Ageofonsetfoodallerdiagnosis=42
+ -       0.0253 * (normalized) Ageofonsetfoodallerdiagnosis=33
+ +       0.0418 * (normalized) Ageofonsetfoodallerdiagnosis=41
+ +       0.0074 * (normalized) Ageofonsetfoodallerdiagnosis=38
+ +       0.0194 * (normalized) Ageofonsetfoodallerdiagnosis=NA
+ +       0.0151 * (normalized) Ageofonsetfoodallerdiagnosis=10
+ +       0.0144 * (normalized) Ageofonsetfoodallerdiagnosis=12
+ +       0.0247 * (normalized) Ageofonsetfoodallerdiagnosis=6
+ -       0.029  * (normalized) Ageofonsetfoodallerdiagnosis=11
+ -       0.017  * (normalized) Ageofonsetfoodallerdiagnosis=70
+ -       0.0075 * (normalized) Ageofonsetfoodallerdiagnosis=7
+ +       0.0141 * (normalized) Ageofonsetfoodallerdiagnosis=15
+ -       0.0026 * (normalized) Ageofonsetfoodallerdiagnosis=1
+ -       0.0005 * (normalized) Ageofonsetfoodallerdiagnosis=83
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=27
+ +       0.0075 * (normalized) Ageofonsetfoodallerdiagnosis=8
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=50
+ -       0.011  * (normalized) Ageofonsetfoodallerdiagnosis=36
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=30
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=39
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=2
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=63
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=13
+ -       0.0074 * (normalized) Ageofonsetfoodallerdiagnosis=23
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=48
+ +       0      * (normalized) Ageofonsetfoodallerdiagnosis=74
+ -       0.0093 * (normalized) Ageofonsetfoodallerdiagnosis=18
+ -       0.0048 * (normalized) Ageofonsetfoodallerdiagnosis=60
+ -       0.0032 * (normalized) Dietitian
+ +       0.0063 * (normalized) Dietitiansinceonsetsympt=2
+ +       0.0287 * (normalized) Dietitiansinceonsetsympt=74
+ -       0.0418 * (normalized) Dietitiansinceonsetsympt=4
+ -       0.0277 * (normalized) Dietitiansinceonsetsympt=NA
+ +       0.0418 * (normalized) Dietitiansinceonsetsympt=3
+ +       0      * (normalized) Dietitiansinceonsetsympt=13
+ +       0.007  * (normalized) Dietitiansinceonsetsympt=9
+ +       0      * (normalized) Dietitiansinceonsetsympt=19
+ -       0.029  * (normalized) Dietitiansinceonsetsympt=87
+ +       0.0163 * (normalized) Dietitiansinceonsetsympt=1
+ -       0.0008 * (normalized) Dietitiansinceonsetsympt=7
+ -       0.023  * (normalized) Dietitiansinceonsetsympt=0
+ +       0      * (normalized) Dietitiansinceonsetsympt=62
+ +       0.0141 * (normalized) Dietitiansinceonsetsympt=18
+ -       0.0006 * (normalized) Dietitiansinceonsetsympt=12
+ +       0      * (normalized) Dietitiansinceonsetsympt=48
+ +       0      * (normalized) Dietitiansinceonsetsympt=5
+ +       0      * (normalized) Dietitiansinceonsetsympt=46
+ -       0.011  * (normalized) Dietitiansinceonsetsympt=38
+ +       0      * (normalized) Dietitiansinceonsetsympt=21
+ +       0.0196 * (normalized) Dietitiansinceonsetsympt=80
+ +       0      * (normalized) Dietitiansinceonsetsympt=6
+ +       0      * (normalized) Dietitiansinceonsetsympt=15
+ +       0      * (normalized) Dietitiansinceonsetsympt=17
+ +       0      * (normalized) Dietitiansinceonsetsympt=83
+ +       0      * (normalized) Dietitiansinceonsetsympt=25
+ +       0      * (normalized) Dietitiansinceonsetsympt=60
+ +       0.0215 * (normalized) OpenFCoutcome=2
+ -       0.0215 * (normalized) OpenFCoutcome=NA
+ +       0      * (normalized) OpenFCoutcome=1
+ +       0.0215 * (normalized) DBPCFCoutcome=NA
+ +       0.0075 * (normalized) DBPCFCoutcome=2
+ -       0.029  * (normalized) DBPCFCoutcome=3
+ +       0      * (normalized) DBPCFCoutcome=1
+ +       0      * (normalized) OutcomeFC
+ +       0.0136 * (normalized) Thresholddose=6
+ +       0.0861 * (normalized) Thresholddose=8
+ -       0.0883 * (normalized) Thresholddose=2
+ +       0      * (normalized) Thresholddose=NA
+ +       0.0625 * (normalized) Thresholddose=7
+ -       0.0517 * (normalized) Thresholddose=3
+ -       0.0195 * (normalized) Thresholddose=5
+ -       0.0026 * (normalized) Thresholddose=4
+ +       0.0196 * (normalized) Dosisherhaald=0
+ -       0.0123 * (normalized) Dosisherhaald=NA
+ -       0.004  * (normalized) Dosisherhaald=5
+ +       0.0084 * (normalized) Dosisherhaald=6
+ -       0.0117 * (normalized) Dosisherhaald=3
+ -       0.0189 * (normalized) DosisOpgegeten=1
+ -       0.0123 * (normalized) DosisOpgegeten=NA
+ +       0.0312 * (normalized) DosisOpgegeten=2
+ +       0.0236 * (normalized) Huidreacties=2
+ -       0.0053 * (normalized) Huidreacties=1
+ -       0.0209 * (normalized) Huidreacties=0
+ +       0.0064 * (normalized) Huidreacties=3
+ -       0.0039 * (normalized) Huidreacties=NA
+ +       0.0133 * (normalized) Jeuk=2
+ -       0.0204 * (normalized) Jeuk=0
+ +       0.0109 * (normalized) Jeuk=1
+ -       0.0039 * (normalized) Jeuk=NA
+ +       0.0241 * (normalized) Erytheem=2
+ -       0.0053 * (normalized) Erytheem=1
+ -       0.015  * (normalized) Erytheem=0
+ -       0.0039 * (normalized) Erytheem=NA
+ -       0.0096 * (normalized) Urticaria=2
+ +       0.0409 * (normalized) Urticaria=0
+ -       0.0304 * (normalized) Urticaria=1
+ +       0.0029 * (normalized) Urticaria=3
+ -       0.0039 * (normalized) Urticaria=NA
+ +       0.0226 * (normalized) Zwelling=1
+ -       0.026  * (normalized) Zwelling=0
+ +       0.0038 * (normalized) Zwelling=2
+ -       0.0039 * (normalized) Zwelling=NA
+ +       0.0034 * (normalized) Zwelling=3
+ -       0.0039 * (normalized) Overigehuidreact=NA
+ +       0.0075 * (normalized) Gastrointestinalereact=0
+ -       0.0137 * (normalized) Gastrointestinalereact=1
+ -       0.0039 * (normalized) Gastrointestinalereact=NA
+ +       0.0149 * (normalized) Gastrointestinalereact=2
+ -       0.0048 * (normalized) Gastrointestinalereact=3
+ +       0.0037 * (normalized) Zwellingtonggehemelte=NA
+ +       0.0358 * (normalized) Jeukmondkeel=0
+ -       0.0302 * (normalized) Jeukmondkeel=1
+ -       0.0039 * (normalized) Jeukmondkeel=NA
+ -       0.0018 * (normalized) Jeukmondkeel=2
+ -       0.0592 * (normalized) Buikpijn=0
+ +       0.0436 * (normalized) Buikpijn=1
+ -       0.0039 * (normalized) Buikpijn=NA
+ +       0.0242 * (normalized) Buikpijn=2
+ -       0.0048 * (normalized) Buikpijn=3
+ +       0.0053 * (normalized) Misselijkheid=0
+ -       0.0039 * (normalized) Misselijkheid=NA
+ +       0.0015 * (normalized) Misselijkheid=1
+ -       0.0029 * (normalized) Misselijkheid=2
+ +       0.0179 * (normalized) Spugen=0
+ -       0.0112 * (normalized) Spugen=1
+ -       0.0039 * (normalized) Spugen=NA
+ -       0.0029 * (normalized) Spugen=2
+ -       0.0042 * (normalized) Diarree=0
+ -       0.0039 * (normalized) Diarree=NA
+ +       0.0081 * (normalized) Diarree=1
+ -       0.0039 * (normalized) Overigemaagdarmreact=NA
+ +       0.0087 * (normalized) Respiratoirereact=0
+ -       0.0155 * (normalized) Respiratoirereact=1
+ +       0.0065 * (normalized) Respiratoirereact=2
+ -       0.0032 * (normalized) Respiratoirereact=NA
+ +       0.0034 * (normalized) Respiratoirereact=3
+ +       0.001  * (normalized) Neusobstructie=0
+ -       0.0032 * (normalized) Neusobstructie=NA
+ +       0.0034 * (normalized) Neusobstructie=3
+ -       0.0012 * (normalized) Neusobstructie=2
+ -       0.0145 * (normalized) Niezen=0
+ -       0.0016 * (normalized) Niezen=2
+ -       0.0026 * (normalized) Niezen=NA
+ +       0.0153 * (normalized) Niezen=1
+ +       0.0034 * (normalized) Niezen=3
+ +       0.0009 * (normalized) Conjunctivitis=0
+ -       0.004  * (normalized) Conjunctivitis=1
+ -       0.0039 * (normalized) Conjunctivitis=NA
+ +       0.007  * (normalized) Conjunctivitis=2
+ +       0.0414 * (normalized) Loopneus=0
+ -       0.0253 * (normalized) Loopneus=1
+ -       0.0039 * (normalized) Loopneus=NA
+ -       0.0122 * (normalized) Loopneus=2
+ -       0.0039 * (normalized) Zwellingkeel=NA
+ -       0.0039 * (normalized) Stridorheesheid=NA
+ +       0.0192 * (normalized) Hoesten=0
+ -       0.0309 * (normalized) Hoesten=1
+ -       0.0039 * (normalized) Hoesten=NA
+ +       0.0156 * (normalized) Hoesten=2
+ -       0.0039 * (normalized) Moelijkslikken=NA
+ -       0.0228 * (normalized) Benauwdheid=0
+ +       0.0267 * (normalized) Benauwdheid=1
+ -       0.0039 * (normalized) Benauwdheid=NA
+ +       0.0113 * (normalized) Astmaaanval=0
+ -       0.0039 * (normalized) Astmaaanval=NA
+ -       0.0074 * (normalized) Astmaaanval=2
+ +       0.0113 * (normalized) Overigerespiratoirereact=0
+ -       0.0039 * (normalized) Overigerespiratoirereact=NA
+ -       0.0074 * (normalized) Overigerespiratoirereact=2
+ +       0.0001 * (normalized) Cardiovascreact=0
+ +       0.0038 * (normalized) Cardiovascreact=1
+ -       0.0039 * (normalized) Cardiovascreact=NA
+ -       0.0039 * (normalized) Tachycardie=NA
+ -       0.0039 * (normalized) Slapworden=NA
+ -       0.0039 * (normalized) Hypotensie=NA
+ -       0.0039 * (normalized) Verminderdbewustzijn=NA
+ +       0.0001 * (normalized) Acutegedragsverandering=0
+ +       0.0038 * (normalized) Acutegedragsverandering=1
+ -       0.0039 * (normalized) Acutegedragsverandering=NA
+ -       0.0039 * (normalized) Overigecardiovasckl=NA
+ +       0.5402
+
+
+
+Number of kernel evaluations: 528 (96.44% cached)
+
+Time taken to build model: 0.01 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.5936
+Mean absolute error                      1.3177
+Root mean squared error                  1.6555
+Relative absolute error                 76.8585 %
+Root relative squared error             78.9584 %
+Total Number of Instances               32     
+

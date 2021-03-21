@@ -1,0 +1,102 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.REPTree -M 2 -V 0.001 -N 3 -S 1 -L -1 -I 0.0
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R66-167-weka.filters.unsupervised.attribute.Remove-R66-weka.filters.unsupervised.attribute.Reorder-R1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,30-weka.filters.unsupervised.attribute.NumericTransform-R65-Cjava.lang.Math-Mlog
+Instances:    32
+Attributes:   65
+              Gender
+              Age
+              AgeGroup
+              ABfirst3yrs
+              ABrecently
+              Siblings
+              Pets
+              Daycare
+              StartatopySx
+              SxHayfever
+              Sx_Asthma
+              Sx_Eczema
+              Sx_FoodAllergy
+              Familyhistoryatopy
+              Eliminationallergy
+              sIgE
+              arah2
+              SPT
+              CatSenspeanut
+              Peanutallergysymtpoms
+              Symptomseveritypeanut
+              Ageofonsetallergydiagnosis
+              Ageofonsetfoodallerdiagnosis
+              Dietitian
+              Dietitiansinceonsetsympt
+              OpenFCoutcome
+              DBPCFCoutcome
+              OutcomeFC
+              Thresholddose
+              Dosisherhaald
+              DosisOpgegeten
+              Huidreacties
+              Jeuk
+              Erytheem
+              Urticaria
+              Zwelling
+              Overigehuidreact
+              Gastrointestinalereact
+              Zwellingtonggehemelte
+              Jeukmondkeel
+              Buikpijn
+              Misselijkheid
+              Spugen
+              Diarree
+              Overigemaagdarmreact
+              Respiratoirereact
+              Neusobstructie
+              Niezen
+              Conjunctivitis
+              Loopneus
+              Zwellingkeel
+              Stridorheesheid
+              Hoesten
+              Moelijkslikken
+              Benauwdheid
+              Astmaaanval
+              Overigerespiratoirereact
+              Cardiovascreact
+              Tachycardie
+              Slapworden
+              Hypotensie
+              Verminderdbewustzijn
+              Acutegedragsverandering
+              Overigecardiovasckl
+              ThresholdCumupeanutprotein
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+
+Thresholddose = 6 : 6.22 (6/0.05) [2/0.02]
+Thresholddose = 8 : 8.38 (1/0) [2/0]
+Thresholddose = 2 : 1.39 (2/0) [1/0]
+Thresholddose = NA : 5.69 (0/0) [0/0]
+Thresholddose = 7 : 7.3 (6/0) [3/0.01]
+Thresholddose = 3 : 2.82 (2/0.07) [1/0.07]
+Thresholddose = 5 : 5.03 (3/0) [2/0.04]
+Thresholddose = 4 : 3.78 (1/0) [0/0]
+
+Size of the tree : 9
+
+Time taken to build model: 0.01 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.9808
+Mean absolute error                      0.1756
+Root mean squared error                  0.4035
+Relative absolute error                 10.241  %
+Root relative squared error             19.2453 %
+Total Number of Instances               32     
+

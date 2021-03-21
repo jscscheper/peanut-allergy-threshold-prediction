@@ -1,0 +1,43 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.functions.GaussianProcesses -L 1.0 -N 0 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007" -S 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R1-29-weka.filters.unsupervised.attribute.Remove-R2-36-weka.filters.unsupervised.attribute.Remove-R104-weka.filters.unsupervised.attribute.Reorder-R2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,1-weka.filters.unsupervised.attribute.NumericTransform-R103-Cjava.lang.Math-Mlog
+Instances:    32
+Attributes:   103
+              [list of attributes omitted]
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+Gaussian Processes
+
+Kernel used:
+  Linear Kernel: K(x,y) = <x,y>
+
+All values shown based on: Normalize training data
+
+Average Target Value : 0.613913645820232
+Inverted Covariance Matrix:
+    Lowest Value = -0.016992903336130266
+    Highest Value = 0.09327638534481276
+Inverted Covariance Matrix * Target-value Vector:
+    Lowest Value = -0.05965480501285764
+    Highest Value = 0.03410931936490853
+ 
+
+
+Time taken to build model: 0.05 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.05 seconds
+
+=== Summary ===
+
+Correlation coefficient                  0.9998
+Mean absolute error                      0.1308
+Root mean squared error                  0.1626
+Relative absolute error                  7.8201 %
+Root relative squared error              7.9476 %
+Total Number of Instances               32     
+

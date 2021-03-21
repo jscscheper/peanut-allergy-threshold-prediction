@@ -1,0 +1,233 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R66-167-weka.filters.unsupervised.attribute.Remove-R66-weka.filters.unsupervised.attribute.Reorder-R1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,30-weka.filters.unsupervised.attribute.NumericTransform-R65-Cjava.lang.Math-Mlog
+Instances:    32
+Attributes:   65
+              Gender
+              Age
+              AgeGroup
+              ABfirst3yrs
+              ABrecently
+              Siblings
+              Pets
+              Daycare
+              StartatopySx
+              SxHayfever
+              Sx_Asthma
+              Sx_Eczema
+              Sx_FoodAllergy
+              Familyhistoryatopy
+              Eliminationallergy
+              sIgE
+              arah2
+              SPT
+              CatSenspeanut
+              Peanutallergysymtpoms
+              Symptomseveritypeanut
+              Ageofonsetallergydiagnosis
+              Ageofonsetfoodallerdiagnosis
+              Dietitian
+              Dietitiansinceonsetsympt
+              OpenFCoutcome
+              DBPCFCoutcome
+              OutcomeFC
+              Thresholddose
+              Dosisherhaald
+              DosisOpgegeten
+              Huidreacties
+              Jeuk
+              Erytheem
+              Urticaria
+              Zwelling
+              Overigehuidreact
+              Gastrointestinalereact
+              Zwellingtonggehemelte
+              Jeukmondkeel
+              Buikpijn
+              Misselijkheid
+              Spugen
+              Diarree
+              Overigemaagdarmreact
+              Respiratoirereact
+              Neusobstructie
+              Niezen
+              Conjunctivitis
+              Loopneus
+              Zwellingkeel
+              Stridorheesheid
+              Hoesten
+              Moelijkslikken
+              Benauwdheid
+              Astmaaanval
+              Overigerespiratoirereact
+              Cardiovascreact
+              Tachycardie
+              Slapworden
+              Hypotensie
+              Verminderdbewustzijn
+              Acutegedragsverandering
+              Overigecardiovasckl
+              ThresholdCumupeanutprotein
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+
+RandomTree
+==========
+
+Loopneus = 0
+|   ABfirst3yrs = 0
+|   |   Ageofonsetfoodallerdiagnosis = 9 : 6.09 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 24 : 7.46 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 42 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 33 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 41 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 38 : 6.15 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = NA : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 10 : 7.28 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 12 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 6 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 11 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 70 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 7 : 8.34 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 15 : 7.28 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 1 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 83 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 27 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 8 : 7.28 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 50 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 36 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 30 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 39 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 2 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 63 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 13 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 23 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 48 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 74 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 18 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 60 : 0 (0/0)
+|   ABfirst3yrs = 6
+|   |   Ageofonsetfoodallerdiagnosis = 9 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 24 : 8.4 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 42 : 1.39 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 33 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 41 : 8.4 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 38 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = NA : 7.28 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 10 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 12 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 6 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 11 : 1.39 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 70 : 2.64 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 7 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 15 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 1 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 83 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 27 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 8 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 50 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 36 : 6.1 (1/0)
+|   |   Ageofonsetfoodallerdiagnosis = 30 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 39 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 2 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 63 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 13 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 23 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 48 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 74 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 18 : 0 (0/0)
+|   |   Ageofonsetfoodallerdiagnosis = 60 : 0 (0/0)
+|   ABfirst3yrs = 1
+|   |   sIgE = 1.06 : 0 (0/0)
+|   |   sIgE = 1.8 : 0 (0/0)
+|   |   sIgE = 0.51 : 0 (0/0)
+|   |   sIgE = 0.69 : 0 (0/0)
+|   |   sIgE = 0.37 : 0 (0/0)
+|   |   sIgE = 8.89 : 0 (0/0)
+|   |   sIgE = 0.5 : 0 (0/0)
+|   |   sIgE = 1.14 : 0 (0/0)
+|   |   sIgE = 11.6 : 6.15 (1/0)
+|   |   sIgE = 2.96 : 0 (0/0)
+|   |   sIgE = 1.82 : 6.1 (1/0)
+|   |   sIgE = 3.08 : 0 (0/0)
+|   |   sIgE = 0.99 : 0 (0/0)
+|   |   sIgE = 18.5 : 0 (0/0)
+|   |   sIgE = 3.51 : 0 (0/0)
+|   |   sIgE = 82.4 : 0 (0/0)
+|   |   sIgE = 1.09 : 2.64 (1/0)
+|   |   sIgE = 0.65 : 0 (0/0)
+|   |   sIgE = 13.6 : 0 (0/0)
+|   |   sIgE = NA
+|   |   |   Diarree = 0 : 6.5 (1/0)
+|   |   |   Diarree = NA : 0 (0/0)
+|   |   |   Diarree = 1 : 7.28 (1/0)
+|   |   sIgE = 100 : 0 (0/0)
+|   |   sIgE = 0.35 : 0 (0/0)
+|   |   sIgE = 2.6 : 0 (0/0)
+|   |   sIgE = 4.4 : 0 (0/0)
+|   |   sIgE = 1.2 : 0 (0/0)
+|   |   sIgE = 6.6 : 0 (0/0)
+|   |   sIgE = 0.54 : 0 (0/0)
+|   |   sIgE = 0.66 : 0 (0/0)
+|   |   sIgE = 0.71 : 0 (0/0)
+|   |   sIgE = 0.98 : 0 (0/0)
+|   |   sIgE = 3.57 : 0 (0/0)
+|   |   sIgE = 1.42 : 6.61 (1/0)
+|   |   sIgE = 1.67 : 0 (0/0)
+|   |   sIgE = 2.12 : 0 (0/0)
+|   |   sIgE = 1.05 : 0 (0/0)
+|   |   sIgE = 68 : 0 (0/0)
+|   |   sIgE = 0.64 : 0 (0/0)
+|   |   sIgE = 0.74 : 0 (0/0)
+|   |   sIgE = 1.61 : 0 (0/0)
+|   |   sIgE = 15.2 : 0 (0/0)
+|   |   sIgE = 6.7 : 4.97 (1/0)
+|   |   sIgE = 23.1 : 0 (0/0)
+|   |   sIgE = 12.8 : 0 (0/0)
+|   ABfirst3yrs = 2
+|   |   Peanutallergysymtpoms = 0 : 4.97 (1/0)
+|   |   Peanutallergysymtpoms = 6 : 0 (0/0)
+|   |   Peanutallergysymtpoms = 1 : 0 (0/0)
+|   |   Peanutallergysymtpoms = 2 : 5.27 (1/0)
+|   |   Peanutallergysymtpoms = NA : 0 (0/0)
+|   |   Peanutallergysymtpoms = 9 : 0 (0/0)
+|   |   Peanutallergysymtpoms = 7 : 6.1 (1/0)
+|   |   Peanutallergysymtpoms = 8 : 0 (0/0)
+|   ABfirst3yrs = 3
+|   |   Dosisherhaald = 0 : 7.28 (1/0)
+|   |   Dosisherhaald = NA : 4.97 (1/0)
+|   |   Dosisherhaald = 5 : 0 (0/0)
+|   |   Dosisherhaald = 6 : 0 (0/0)
+|   |   Dosisherhaald = 3 : 0 (0/0)
+|   ABfirst3yrs = 5 : 0 (0/0)
+|   ABfirst3yrs = NA : 7.28 (1/0)
+Loopneus = 1 : 1.39 (1/0)
+Loopneus = NA
+|   SxHayfever = 0 : 3.78 (1/0)
+|   SxHayfever = 1 : 0 (0/0)
+|   SxHayfever = 2 : 0 (0/0)
+|   SxHayfever = NA : 7.28 (1/0)
+Loopneus = 2
+|   AgeGroup < 2.5 : 4.97 (1/0)
+|   AgeGroup >= 2.5 : 3.18 (1/0)
+
+Size of the tree : 137
+
+Time taken to build model: 0 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0 seconds
+
+=== Summary ===
+
+Correlation coefficient                  1     
+Mean absolute error                      0     
+Root mean squared error                  0     
+Relative absolute error                  0      %
+Root relative squared error              0      %
+Total Number of Instances               32     
+
