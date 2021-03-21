@@ -31,7 +31,63 @@ For starters models are made for the complete dataset (patients with positive an
 
 ```{r}
 getwd()
+library(kableExtra)
+library(dplyr)
+
 food.intake.training <- read.csv("summaries/without-negatives/food-intake-training.csv", sep = ";")
-food.intake.training
+food.intake.cross <- read.csv("summaries/without-negatives/food-intake-cross.csv", sep = ";")
+
+kable(food.intake.training[order(food.intake.training[,2], decreasing = TRUE),],
+  caption = "Base performance of food intake on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+
+kable(food.intake.cross[order(food.intake.cross[,2], decreasing = TRUE),],
+  caption = "Base performance of food intake on
+  predicting ThresholdCumupeanutprotein, cross-validated",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
 ```
 
+```{r}
+getwd()
+library(kableExtra)
+library(dplyr)
+
+patient.char.training <- read.csv("summaries/without-negatives/patient-char-training.csv", sep = ";")
+patient.char.cross <- read.csv("summaries/without-negatives/patient-char-cross.csv", sep = ";")
+
+kable(patient.char.training[order(patient.char.training[,2], decreasing = TRUE),],
+  caption = "Base performance of patient characteristics on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+
+kable(patient.char.cross[order(patient.char.cross[,2], decreasing = TRUE),],
+  caption = "Base performance of patient characteristics on
+  predicting ThresholdCumupeanutprotein, cross-validated",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
+
+```{r}
+getwd()
+library(kableExtra)
+library(dplyr)
+
+whole.dataset.training <- read.csv("summaries/without-negatives/whole-dataset-training.csv", sep = ";")
+whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";")
+
+kable(whole.dataset.training[order(whole.dataset.training[,2], decreasing = TRUE),],
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+
+kable(whole.dataset.cross[order(whole.dataset.cross[,2], decreasing = TRUE),],
+  caption = "Base performance of whole dataset on
+  predicting ThresholdCumupeanutprotein, cross-validated",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
