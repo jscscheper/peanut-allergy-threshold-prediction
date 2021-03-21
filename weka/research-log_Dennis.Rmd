@@ -69,9 +69,40 @@ kable(dataset.cross)
 
 [Explanation]
 
-# ThresholdDosis
+# Predicting negative and positive provocations
 
-# Negative versus positive provocations
+## Base performance - food intake
+[Introduction]
+
+```{r Load in the results from the baseline on the whole food intake - provocation type}
+prov.food.intake <- read.csv("summaries/provocation-foodintake.csv", sep = ";")
+
+kable(prov.food.intake)
+```
+
+[Explanation]
+
+## Base performance - patient characteristics
+[Introduction]
+
+```{r Load in the results from the baseline on the patient characteristics - provocation type}
+prov.patient.char <- read.csv("summaries/provocation-patient-characteristics.csv", sep = ";")
+
+kable(prov.patient.char)
+```
+
+[Explanation]
+
+## Base performance - whole dataset
+[Introduction]
+
+```{r Load in the results from the baseline on the whole dataset - provocation type}
+prov.whole.dataset <- read.csv("summaries/provocation-whole-dataset.csv", sep = ";")
+
+kable(prov.whole.dataset)
+```
+
+[Explanation]
 
 # Attribute Selection
 
