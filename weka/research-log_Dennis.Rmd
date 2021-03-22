@@ -54,6 +54,7 @@ kable(food.intake.base.training,
   column_spec(1, width = "4cm")
 ```
 
+We now observe table 1 and 2 where the training and cross-validated results are depicted. We can conclude from the results gathered from table 1 that the training is perfectly correlated. One logical reason for this could simply be the amount the attributes overtake the sum of instances; this causes the correlation to be perfect. The training data is not really interesting to look out for. We are more interested in the performance when we are cross-validating. These results are depicted in table 2. We expect to see a different story, and we partly do: the correlation is no longer perfect across all algorithms but is now no longer present. Some algorithms even have a negative correlation and exhibit a large root mean squared error. The highest correlation we find is a mere 0,15 from the M5P algorithm. However, we are mostly interested in regression, which means this algorithm is not the to go to. Algorithms like linear regression have our preference but has a correlation of -0.15, something we do not want to see. An attribute selection may improve the performance of all involved algorithms. Thus far it the algorithms show signs of overfitting.
 
 \newpage
 ## Base performance on positive and negative provocations - patient characteristics
@@ -76,15 +77,15 @@ kable(patient.characteristics.cross,
   column_spec(1, width = "4cm")
 ```
 
-[Explanation]
+The table 3 and 4 depict the results from the base performance of all algorithms fitted on the patient characteristics subgroup. We see a trend in the results; the training or resubstitution performs well, almost perfect in some cases, and when cross-validation is performed the results show a different picture. A defined sign of overfitting. In this instance, the correlation performs quite well, showing results ranging from 0,39 in the MultilayerPerceptron and 0,97 on the DecisionTable algorithm. The regression algorithms, such as LinearRegression and SMOreg, perform quite well on the patient characteristics subgroup. The food intake subgroup has more problems surrounding its performance than this subgroup.
 
 \newpage
 ## Base performance on positive and negative provocations - whole dataset
 In this section, we once again perform the processes but this time on the whole dataset, with patient characteristics and food intake. The results will probably not be so good. However, it is essential to get a picture of the base performance of every algorithm to evaluate which ones are interesting to use in later stages. The best-performing algorithms will be optimized and maybe even used in an ensemble learning scheme. But that is something for later on in this research. We will, once more, use every algorithm and metric that was used in previous steps.
 
 ```{r Load in the results from the base line on the whole dataset}
-dataset.training <- read.csv("summaries/complete/patient-characteristics-training.csv", sep = ";")
-dataset.cross <- read.csv("summaries/complete/patient-characteristics-training.csv", sep = ";")
+dataset.training <- read.csv("summaries/complete/whole-dataset-training.csv", sep = ";")
+dataset.cross <- read.csv("summaries/complete/whole-dataset-cross.csv", sep = ";")
 
 kable(dataset.training,
   caption = "Base performance of the whole dataset on
@@ -99,15 +100,26 @@ kable(dataset.cross,
   column_spec(1, width = "4cm")
 ```
 
-[Explanation]
+We now observe table 5 and 6, which depict the training and cross-validated results from algorithms fitted on the whole dataset - patient characteristics and food intake together. We see the same happening in comparing the training with the cross-validated results; the training shows almost perfect correlation, but the DecisionStump and MultilayerPerceptron perform worse than seen before. This may be because of the inclusion of the food intake subgroup. Others show much better results than on the cross-validated results. Again, this could be a sign of overfitting. If we look at the cross-validated result itself, we see that some algorithms have a high correlation coefficient but exhibit high relative absolute errors or other errors. For instance, linear regression has a correlation coefficient of 0,46 and a relative absolute error rate of 47,49%. The only clustering algorithm involved - IBk - performs with a correlation coefficient of 0,53 and a relative absolute error of 56,30%. 
+
+Candidates for a final model is something that is still up for debate. Since we have seen that the MultilayerPerceptron performs the worst overall, we will exclude this algorithm together with REPTree and RandomTree, as their correlation is 0 and 0,05 respectfully. Something worth mentioning is that we still have the ThresholdDosis attribute included in all of these datasets. This attribute is correlated with the class variable as it consists of valuations that represent a range of values in the Thresholdcumupeanutprotein. For example, a value of 4 mg peanut would fall into the 1 category in the ThresholdDosis attribute. This correlation can have an unintentinal effect on the outcome of prediction made by algorithm. Therefore, we are going to discuss all subgroups again with the exclusion of this attribute.
+
+# Regression on ThresholdCumupeanutprotein
+As we have seen in previous sections,
+
+## Food intake subgroup
+
+## Patient characteristics subgroup
+
+## Whole dataset
 
 \newpage
 # Predicting negative and positive provocations
-In this section, we will take a look at the base performance on predicting which type of provocation a patient endures. This is not necessarily the main goal, as that is predicting the response threshold. However, understanding the differences between provocation types can help with making a choice surrounding the involvement of the negatives. The negative provocations contain a large number of missing values and have arbitrary valuations in some attributes. In addition, negatives have no cause for our research goals, as that is predicting the height of the response threshold. Negatives do not contribute to that goal and can harm the performance of our model. Deciding on whether to take these instances along is essential.  
+In this section, we will take a look at the base performance on predicting which type of provocation a patient endures. This is not necessarily the main goal, as that is predicting the response threshold. However, understanding the differences between provocation types can help with making a choice surrounding the involvement of the negatives. The negative provocations contain a large number of missing values and have arbitrary valuations in some attributes. In addition, negatives have no cause for our research goals, as that is predicting the height of the response threshold. Negatives do not contribute to that goal and can harm the performance of our model. However, they can function as a control group. Deciding on whether to take these instances along is essential.  
 
 \newpage
 ## Base performance - food intake
-We first take a look at the food intake subgroup, just as we did in previous sections. This subgroup contains the most numeric attributes and, as we observed in previous sections, has the worst performance but the least overfitting. Now that we want to predict the provocation type of a patient, we are dealing with a classification problem instead of regression. For this reason, it is only logical to explore different algorithms. We are measuring the base performance of OneR, Naïve Bayes, SMO, Simple Regression, IBk, J.48/C4.5, and RandomForest. We also include ZeroR as a base mark once more. Just as we chose a different ensemble of algorithms, the quality metrics also differ; we use the true positive (TP) rate, the false positive (FP) rate, precision, recall, F-measure, and the ROC area for all algorithms involved.
+We first take a look at the food intake subgroup, just as we did in previous sections. This subgroup contains the most numeric attributes and, as we observed in previous sections, has the worst performance but the least overfitted. Now that we want to predict the provocation type of a patient, we are dealing with a classification problem instead of regression. For this reason, it is only logical to explore different algorithms. We are measuring the base performance of OneR, Naïve Bayes, SMO, Simple Regression, IBk, J.48/C4.5, and RandomForest. We also include ZeroR as a base mark once more. Just as we chose a different ensemble of algorithms, the quality metrics also differ; we use the true positive (TP) rate, the false positive (FP) rate, precision, recall, F-measure, and the ROC area for all algorithms involved.
 
 ```{r Load in the results from the baseline on the whole food intake - provocation type}
 prov.food.intake <- read.csv("summaries/complete/provocation-foodintake.csv", sep = ";")
@@ -119,11 +131,11 @@ kable(prov.food.intake,
   column_spec(1, width = "4cm")
 ```
 
-[Explanation]
+As we observe table [number], we see the performance on the food intake subgroup. 
 
 \newpage
 ## Base performance - patient characteristics
-In this section, we take a look at the base performance of the patient characteristics. This subgroup performed the best but is also the most prone to be overfitted to our data. One reason for this could be the number of nominal attributes as these do not exhibit much variance. The lack of variation makes it easier to make a good prediction. However, as said before, overfitting can be a real problem in this regard as the number of instances is low. In addition, we expect to see a rise in the base performance since we are dealing with a classification problem and the algorithms only have two options to choose from. If this prediction is proper, we can assume that the patient characteristics subgroup causes overfitting.
+In this section, we take a look at the base performance of the patient characteristics. This subgroup performed the best on predicting the Thresholdcumupeanutprotein. One reason for this could be the number of nominal attributes as these do not exhibit much variance. The lack of variation makes it easier to make a good prediction. We expect to see a rise in the base performance since we are dealing with a classification problem and the algorithms only have two options to choose from.
 
 ```{r Load in the results from the baseline on the patient characteristics - provocation type}
 prov.patient.char <- read.csv("summaries/complete/provocation-patient-characteristics.csv", sep = ";")
@@ -135,7 +147,7 @@ kable(prov.patient.char,
   column_spec(1, width = "4cm")
 ```
 
-[Explanation]
+As we observe table [number], we see the performance on the food intake subgroup. 
 
 \newpage
 ## Base performance - whole dataset
@@ -151,4 +163,4 @@ kable(prov.whole.dataset,
   column_spec(1, width = "4cm")
 ```
 
-[Explanation]
+As we observe table [number], we see the performance on the food intake subgroup. 
