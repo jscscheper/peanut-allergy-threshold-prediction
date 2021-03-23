@@ -100,18 +100,9 @@ kable(dataset.cross,
   column_spec(1, width = "4cm")
 ```
 
-We now observe table 5 and 6, which depict the training and cross-validated results from algorithms fitted on the whole dataset - patient characteristics and food intake together. We see the same happening in comparing the training with the cross-validated results; the training shows almost perfect correlation, but the DecisionStump and MultilayerPerceptron perform worse than seen before. This may be because of the inclusion of the food intake subgroup. Others show much better results than on the cross-validated results. Again, this could be a sign of overfitting. If we look at the cross-validated result itself, we see that some algorithms have a high correlation coefficient but exhibit high relative absolute errors or other errors. For instance, linear regression has a correlation coefficient of 0,46 and a relative absolute error rate of 47,49%. The only clustering algorithm involved - IBk - performs with a correlation coefficient of 0,53 and a relative absolute error of 56,30%. 
+We now observe tables 5 and 6, which depict the training and cross-validated results from algorithms fitted on the whole dataset - patient characteristics and food intake together. We see the same happening in comparing the training with the cross-validated results; the training shows almost perfect correlation, but the DecisionStump and MultilayerPerceptron perform worse than seen before. This may be because of the inclusion of the food intake subgroup. Others show much better results than the cross-validated results. Again, this could be a sign of overfitting. If we look at the cross-validated result itself, we see that some algorithms have a high correlation coefficient but exhibit high relative absolute errors or other errors. For instance, linear regression has a correlation coefficient of 0,46 and a relative absolute error rate of 47,49%. The only clustering algorithm involved - IBk - performs with a correlation coefficient of 0,53 and a relative absolute error of 56,30%. 
 
-Candidates for a final model is something that is still up for debate. Since we have seen that the MultilayerPerceptron performs the worst overall, we will exclude this algorithm together with REPTree and RandomTree, as their correlation is 0 and 0,05 respectfully. Something worth mentioning is that we still have the ThresholdDosis attribute included in all of these datasets. This attribute is correlated with the class variable as it consists of valuations that represent a range of values in the Thresholdcumupeanutprotein. For example, a value of 4 mg peanut would fall into the 1 category in the ThresholdDosis attribute. This correlation can have an unintentinal effect on the outcome of prediction made by algorithm. Therefore, we are going to discuss all subgroups again with the exclusion of this attribute.
-
-# Regression on ThresholdCumupeanutprotein
-As we have seen in previous sections,
-
-## Food intake subgroup
-
-## Patient characteristics subgroup
-
-## Whole dataset
+Candidates for a final model are something that is still up for debate. Since we have seen that the MultilayerPerceptron performs the worst overall, we will exclude this algorithm together with REPTree and RandomTree, as their correlation is 0 and 0,05 respectfully. Something worth mentioning is that we still have the ThresholdDosis attribute included in all of these datasets. This attribute is correlated with the class variable as it consists of valuations that represent a range of values in the Thresholdcumupeanutprotein. For example, a value of 4 mg peanut would fall into the 1 category in the ThresholdDosis attribute. This correlation can have an unintentional effect on the outcome of a prediction made by an algorithm. Therefore, we are going to discuss all subgroups again with the exclusion of this attribute.
 
 \newpage
 # Predicting negative and positive provocations
@@ -119,7 +110,7 @@ In this section, we will take a look at the base performance on predicting which
 
 \newpage
 ## Base performance - food intake
-We first take a look at the food intake subgroup, just as we did in previous sections. This subgroup contains the most numeric attributes and, as we observed in previous sections, has the worst performance but the least overfitted. Now that we want to predict the provocation type of a patient, we are dealing with a classification problem instead of regression. For this reason, it is only logical to explore different algorithms. We are measuring the base performance of OneR, Naïve Bayes, SMO, Simple Regression, IBk, J.48/C4.5, and RandomForest. We also include ZeroR as a base mark once more. Just as we chose a different ensemble of algorithms, the quality metrics also differ; we use the true positive (TP) rate, the false positive (FP) rate, precision, recall, F-measure, and the ROC area for all algorithms involved.
+We first take a look at the food intake subgroup, just as we did in previous sections. This subgroup contains the most numeric attributes and, as we observed in previous sections, has the worst performance. Now that we want to predict the provocation type of a patient, we are dealing with a classification problem instead of regression. For this reason, it is only logical to explore different algorithms. We are measuring the base performance of OneR, Naïve Bayes, SMO, Simple Regression, IBk, J.48/C4.5, and RandomForest. We also include ZeroR as a base mark once more. Just as we chose a different ensemble of algorithms, the quality metrics also differ; we use the true positive (TP) rate, the false positive (FP) rate, precision, recall, F-measure, and the ROC area for all algorithms involved.
 
 ```{r Load in the results from the baseline on the whole food intake - provocation type}
 prov.food.intake <- read.csv("summaries/complete/provocation-foodintake.csv", sep = ";")
@@ -131,7 +122,7 @@ kable(prov.food.intake,
   column_spec(1, width = "4cm")
 ```
 
-As we observe table [number], we see the performance on the food intake subgroup. 
+As we observe table 7, we see the performance of the food intake subgroup. As we observed in predicting the ThresholdCumupeanutprotein attribute, the food intake scores not great across all algorithms involved. The baseline algorithm, ZeroR, scores a TP rate of 0,462 and an FP rate of 0,544. Only J.48/C4.5 scores lower than ZeroR with a TP rate of 0,446, which is only slightly worse. The best performance goes to IBk with a TP rate of 0,554 and an FP rate of 0,449. However, IBk is not a classification algorithm - it clusters - which means that classification algorithms perform worse. However, this is before optimization, of course. All algorithms involved score at least half of the prediction right, but if we see which ones are predicted right, we see a different story unfold. All negative provocations are predicted right, whereas almost all positive provocations are predicted as negatives. [Nog toevoegen!] This could be an indicator for negative provocation removal, as the valuations of this type do not have a great range in, for example, the class variable. This means that algorithms can predict what negatives are more immediate and cannot recognize positives.
 
 \newpage
 ## Base performance - patient characteristics
@@ -147,11 +138,11 @@ kable(prov.patient.char,
   column_spec(1, width = "4cm")
 ```
 
-As we observe table [number], we see the performance on the food intake subgroup. 
+As we observe table 8, we see the performance of the patient characteristics subgroup. Almost every involved algorithm can perfectly distinguish both provocation types. An exception on this is the only clustering algorithm, IBk, which scores a TP rate of 0,954. We can conclude that on the patient characteristics subgroup classification is almost perfect in every regard.
 
 \newpage
 ## Base performance - whole dataset
-Now that we have seen the base performance of both subgroups, we are moving on to the whole dataset. The inclusion of the food intake subgroup will probably cause a reduction in performance as the patient characteristics has, in almost every situation, performed perfect prediction. This is, of course, a sign of overfitting and will be dealt with in the attribute selection. We now take a look at the results of the whole dataset.
+Now that we have seen the base performance of both subgroups, we are moving on to the whole dataset. The inclusion of the food intake subgroup will probably cause a reduction in performance as the patient characteristics has, in almost every situation, performed perfect prediction. 
 
 ```{r Load in the results from the baseline on the whole dataset - provocation type}
 prov.whole.dataset <- read.csv("summaries/complete/provocation-whole-dataset.csv", sep = ";")
@@ -163,4 +154,47 @@ kable(prov.whole.dataset,
   column_spec(1, width = "4cm")
 ```
 
-As we observe table [number], we see the performance on the food intake subgroup. 
+As we observe table 9, we see the performance of the whole dataset. Even now, with the inclusion of the food intake subgroup, every algorithm can make the distinction between both provocation types perfectly. If we only classify on the food intake, we do not even come near the performance of the whole dataset and the patient characteristics. One reason for this could be the inclusion of the ThresholdCumupeanutprotein and ThresholdDosis attributes, as all negatives have an arbitrary number of 15.000 mg peanut protein, whereas positives' valuation ranges from 4 to 4.000. It is at least that we can conclude that, with the inclusion of the patient characteristics, classification algorithms are able to differentiate the two types of provocation.
+
+\newpage
+# Performance without ThresholdDosis
+In this section, we are going to look at the performance of the algorithms without the attribute ThresholdDosis. As we have discussed before, this attribute has a great correlation and in some way, depicts the same information as ThresholdCumupeanutprotein. This can help the algorithm to make a good prediction, only based on this single attribute. This can be dangerous for the validity of the performance of the algorithms. Without the inclusion of this attribute, the results can be more trustworthy, as algorithms need to base their predictions on other attributes than one that is strongly correlated with the class variable.
+
+As discussed, we are excluding the RandomTree, MultilayerPerceptron, and REPTree from the set of algorithms we are going to look at.
+
+\newpage
+## Food intake subgroup
+As we did before, we 
+
+```{r}
+food.intake.thres <- read.csv("summaries/complete/thres.food.intake")
+kable(dataset.training,
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
+
+\newpage
+## Patient characteristics subgroup
+
+```{r}
+patient.char.thres <- read.csv("summaries/complete/thres.patient.char")
+kable(patient.char.thres,
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
+
+\newpage
+## Whole dataset
+
+```{r}
+whole.dataset.thres <- read.csv("summaries/complete/thres.whole.dataset")
+kable(whole.dataset.thres,
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
