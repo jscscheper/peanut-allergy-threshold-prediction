@@ -27,7 +27,10 @@ Our initial research goal was to research a relationship between patient charact
 Since the response threshold is a numeric attribute, the most logical model type would be a regression. However, if the results of regression do not suit our research goals, we still have other options; such as classification between negative and positive provocations or predicting the class of the response threshold, which is included in the ThresholdDosis attribute and ranges from 1 to 8. Although the negative provocations in this attribute have not been filled in. The ThresholdDosis can be predicted through classification or regression, but the latter one has the benefit of the doubt.
 
 # ThresholdCumupeanutprotein
-For starters models are made for the complete dataset (patients with positive and negative provocations) and for a dataset without the patients with a negative provocation. Both the complete dataset and the dataset without negative provocations are divided into three subsets: One dataset with all attributes, a dataset with the food intake data and last a dataset containing the patient characteristics. The models below are fit to predict the ThresholdCumpeanutprotein value.
+In this dataset, we are dealing with negative and positive provocations. The negative provocations contain a big share of the missing values and have arbitrary valuations, for example, the ThresholdCumupeanutprotein attribute. These valuations can have an impact on predicting the response threshold or other metrics. To understand these implications, the dataset will be examined as positive and negative provocations and one with only positives. In addition, the dataset consists of multiple subgroups; in this case, the patient characteristics and food intake subgroups. The influence of these subgroups will be explored in a way that we examine the base performance of used algorithms only on these subgroups and the dataset as a whole. We will also look at predicting different scenarios. The main class is ThresholdCumupeanutprotein, but it could also be interesting to look at predicting the ThresholdDosis or the type of provocation. All of these scenarios will be examined. After that, we hope to have better idea on what we want to base our model on.
+
+## Base performance on positive provocations - food intake
+In this section, we start with exploring base performance of algorithms on the food intake subgroup. To get a picture of the set of algorithms that are a good fit, we tried as many algorithms as possible. These algorithms include: DecisionStump, GaussianProcesses, IBk, LinearRegression, M5, M5P, MultiLayerPerceptron, RandomForest, RandomTree, REPTree, SMOreg and, to determine a baseline performance as a benchmark for other models, ZeroR. We preformed all algorithms with base settings and on both the training set and cross-validation. For summarizing the results gathered from all algorithms involved, we observed the correlation coefficient, the mean absolute error, the root mean squared error, the realtive absolute error and the root relative squared error. As we only have 65 instances, the run time is not really an issue; most algorithms have a run time below 10 seconds, whereas some may be in reach of 120 seconds per fold.
 
 ```{r}
 getwd()
@@ -36,19 +39,29 @@ library(dplyr)
 
 food.intake.training <- read.csv("summaries/without-negatives/food-intake-training.csv", sep = ";")
 food.intake.cross <- read.csv("summaries/without-negatives/food-intake-cross.csv", sep = ";")
+food.intake.training <- food.intake.training[order(food.intake.training[,2], decreasing = TRUE),]
+food.intake.cross <- food.intake.cross[order(food.intake.cross[,2], decreasing = TRUE),]
+row.names(food.intake.training) <- NULL
+row.names(food.intake.cross) <- NULL
 
-kable(food.intake.training[order(food.intake.training[,2], decreasing = TRUE),],
+kable(food.intake.training,
   caption = "Base performance of food intake on
   predicting ThresholdCumupeanutprotein, training",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
+```
 
-kable(food.intake.cross[order(food.intake.cross[,2], decreasing = TRUE),],
+First let us take a look at table 1, which holds the results of the training dataset. Notice a high correlation coefficient for the algorithms RandomTree until MultilayerPerceptron. The high performance of these algorithms can be explained focusing on the amount of attributes instances of the dataset. There are way more attributes than instances; causing a high correlation for these datasets. Table 2, however, depicts the cross-validation performance of the same algorithms but showing lower performance for each model and even negative correlation coefficients. The error measures in this table are high for each model. For this research the model we would like to use is Linear regression. As one can see it performs badly using the food intake data (Correlation coefficient of -0.2062), cross-validated. Hopefully using attribute selecting in the next section exploring multiple models, the values improve and a trustworthy model predicting the ThresholdCumuprotein more precise.
+
+```{r}
+kable(food.intake.cross,
   caption = "Base performance of food intake on
   predicting ThresholdCumupeanutprotein, cross-validated",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
+
+Next, the same process is performed again, only now not the food intake data but the patient characteristics data is used to fit the models we earlier saw in table 1 and 2. The trend we found analyzing table 1 and 2 is also present when analyzing table 3 and 4. Table 3 shows the training which performs very well on the patient characteristics data. The cross-validated data in table 4 performs worse than the trained data, but performs better comparing it to the cross-validated data of the food-intake data in table 2. Linear regression, the model we aim for to use during this project, has a correlation coefficient of 0.6883, but also yields an relative absolute error of approximately 80%. 
 
 ```{r}
 getwd()
@@ -57,19 +70,27 @@ library(dplyr)
 
 patient.char.training <- read.csv("summaries/without-negatives/patient-char-training.csv", sep = ";")
 patient.char.cross <- read.csv("summaries/without-negatives/patient-char-cross.csv", sep = ";")
+patient.char.training <- patient.char.training[order(patient.char.training[,2], decreasing = TRUE),]
+patient.char.cross <- patient.char.cross[order(patient.char.cross[,2], decreasing = TRUE),]
+row.names(patient.char.training) <- NULL
+row.names(patient.char.cross) <- NULL
 
-kable(patient.char.training[order(patient.char.training[,2], decreasing = TRUE),],
+kable(patient.char.training,
   caption = "Base performance of patient characteristics on
   predicting ThresholdCumupeanutprotein, training",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
+```
 
-kable(patient.char.cross[order(patient.char.cross[,2], decreasing = TRUE),],
+```{r}
+kable(patient.char.cross,
   caption = "Base performance of patient characteristics on
   predicting ThresholdCumupeanutprotein, cross-validated",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
+
+Besides analyzing the food-intake data and the patient characteristics, it is also useful to yield the performance of the different algorithms as we have seen before on the patient characteristics and the food-intake data. This is depicted in table 5 and 6. As one might expected, using the training data the performance of most algorithms is good. Table 5 shows good results until ZeroR, with a correlation coefficient of 0.6770. Table 6 which yields the output of the cross-validated data shows two average performing algorithms, M5Rules and M5P. Linear regression performs porely, having a correlation coefficient of 0.1545.     
 
 ```{r}
 getwd()
@@ -78,16 +99,25 @@ library(dplyr)
 
 whole.dataset.training <- read.csv("summaries/without-negatives/whole-dataset-training.csv", sep = ";")
 whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";")
+whole.dataset.training <- whole.dataset.training[order(whole.dataset.training[,2], decreasing = TRUE),]
+whole.dataset.cross <- whole.dataset.cross[order(whole.dataset.cross[,2], decreasing = TRUE),]
+row.names(whole.dataset.training) <- NULL
+row.names(whole.dataset.cross) <- NULL
 
-kable(whole.dataset.training[order(whole.dataset.training[,2], decreasing = TRUE),],
+
+kable(whole.dataset.training,
   caption = "Base performance of the whole dataset on
   predicting ThresholdCumupeanutprotein, training",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
+```
 
-kable(whole.dataset.cross[order(whole.dataset.cross[,2], decreasing = TRUE),],
+```{r}
+kable(whole.dataset.cross,
   caption = "Base performance of whole dataset on
   predicting ThresholdCumupeanutprotein, cross-validated",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
+
+Taking the performances of the tables above in account, the question which algorithm to chose is still a quit tricky one. What can be concluded is that there are certain models which perform very poorly throughout each dataset used. These are the MultilayerPerceptron, IBk, ZeroR and RandomTree. According to the positive provocation instances it is wise to drop these models before starting the attribute selection using multiple models. 
