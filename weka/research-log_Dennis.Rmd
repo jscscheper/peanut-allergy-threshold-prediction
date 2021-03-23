@@ -167,7 +167,7 @@ As discussed, we are excluding the RandomTree, MultilayerPerceptron, and REPTree
 As we did before, we 
 
 ```{r}
-food.intake.thres <- read.csv("summaries/complete/thres.food.intake")
+food.intake.thres <- read.csv("summaries/complete/thres-food-intake.csv", sep = ';')
 kable(dataset.training,
   caption = "Base performance of the whole dataset on
   predicting ThresholdCumupeanutprotein, training",
@@ -179,7 +179,7 @@ kable(dataset.training,
 ## Patient characteristics subgroup
 
 ```{r}
-patient.char.thres <- read.csv("summaries/complete/thres.patient.char")
+patient.char.thres <- read.csv("summaries/complete/thres-patient-char.csv", sep = ';')
 kable(patient.char.thres,
   caption = "Base performance of the whole dataset on
   predicting ThresholdCumupeanutprotein, training",
@@ -191,7 +191,7 @@ kable(patient.char.thres,
 ## Whole dataset
 
 ```{r}
-whole.dataset.thres <- read.csv("summaries/complete/thres.whole.dataset")
+whole.dataset.thres <- read.csv("summaries/complete/thres-whole-dataset.csv", sep = ';')
 kable(whole.dataset.thres,
   caption = "Base performance of the whole dataset on
   predicting ThresholdCumupeanutprotein, training",
