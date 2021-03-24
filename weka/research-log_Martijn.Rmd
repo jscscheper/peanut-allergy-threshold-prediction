@@ -48,7 +48,7 @@ kable(food.intake.training,
   caption = "Base performance of food intake on
   predicting ThresholdCumupeanutprotein, training",
   booktabs = T) %>%
-  column_spec(1, width = "4cm")
+  kable_styling(latex_options = "scale_down")
 ```
 
 First let us take a look at table 1, which holds the results of the training dataset. Notice a high correlation coefficient for the algorithms RandomTree until MultilayerPerceptron. The high performance of these algorithms can be explained focusing on the amount of attributes instances of the dataset. There are way more attributes than instances; causing a high correlation for these datasets. Table 2, however, depicts the cross-validation performance of the same algorithms but showing lower performance for each model and even negative correlation coefficients. The error measures in this table are high for each model. For this research the model we would like to use is Linear regression. As one can see it performs badly using the food intake data (Correlation coefficient of -0.2062), cross-validated. Hopefully using attribute selecting in the next section exploring multiple models, the values improve and a trustworthy model predicting the ThresholdCumuprotein more precise.
@@ -58,16 +58,12 @@ kable(food.intake.cross,
   caption = "Base performance of food intake on
   predicting ThresholdCumupeanutprotein, cross-validated",
   booktabs = T) %>%
-  column_spec(1, width = "4cm")
+  kable_styling(latex_options = "scale_down")
 ```
 
 Next, the same process is performed again, only now not the food intake data but the patient characteristics data is used to fit the models we earlier saw in table 1 and 2. The trend we found analyzing table 1 and 2 is also present when analyzing table 3 and 4. Table 3 shows the training which performs very well on the patient characteristics data. The cross-validated data in table 4 performs worse than the trained data, but performs better comparing it to the cross-validated data of the food-intake data in table 2. Linear regression, the model we aim for to use during this project, has a correlation coefficient of 0.6883, but also yields an relative absolute error of approximately 80%. 
 
 ```{r}
-getwd()
-library(kableExtra)
-library(dplyr)
-
 patient.char.training <- read.csv("summaries/without-negatives/patient-char-training.csv", sep = ";")
 patient.char.cross <- read.csv("summaries/without-negatives/patient-char-cross.csv", sep = ";")
 patient.char.training <- patient.char.training[order(patient.char.training[,2], decreasing = TRUE),]
@@ -79,7 +75,7 @@ kable(patient.char.training,
   caption = "Base performance of patient characteristics on
   predicting ThresholdCumupeanutprotein, training",
   booktabs = T) %>%
-  column_spec(1, width = "4cm")
+  kable_styling(latex_options = "scale_down")
 ```
 
 ```{r}
@@ -87,16 +83,12 @@ kable(patient.char.cross,
   caption = "Base performance of patient characteristics on
   predicting ThresholdCumupeanutprotein, cross-validated",
   booktabs = T) %>%
-  column_spec(1, width = "4cm")
+  kable_styling(latex_options = "scale_down")
 ```
 
 Besides analyzing the food-intake data and the patient characteristics, it is also useful to yield the performance of the different algorithms as we have seen before on the patient characteristics and the food-intake data. This is depicted in table 5 and 6. As one might expected, using the training data the performance of most algorithms is good. Table 5 shows good results until ZeroR, with a correlation coefficient of 0.6770. Table 6 which yields the output of the cross-validated data shows two average performing algorithms, M5Rules and M5P. Linear regression performs porely, having a correlation coefficient of 0.1545.     
 
 ```{r}
-getwd()
-library(kableExtra)
-library(dplyr)
-
 whole.dataset.training <- read.csv("summaries/without-negatives/whole-dataset-training.csv", sep = ";")
 whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";")
 whole.dataset.training <- whole.dataset.training[order(whole.dataset.training[,2], decreasing = TRUE),]
@@ -109,7 +101,7 @@ kable(whole.dataset.training,
   caption = "Base performance of the whole dataset on
   predicting ThresholdCumupeanutprotein, training",
   booktabs = T) %>%
-  column_spec(1, width = "4cm")
+  kable_styling(latex_options = "scale_down")
 ```
 
 ```{r}
@@ -117,7 +109,39 @@ kable(whole.dataset.cross,
   caption = "Base performance of whole dataset on
   predicting ThresholdCumupeanutprotein, cross-validated",
   booktabs = T) %>%
-  column_spec(1, width = "4cm")
+  kable_styling(latex_options = "scale_down")
 ```
 
-Taking the performances of the tables above in account, the question which algorithm to chose is still a quit tricky one. What can be concluded is that there are certain models which perform very poorly throughout each dataset used. These are the MultilayerPerceptron, IBk, ZeroR and RandomTree. According to the positive provocation instances it is wise to drop these models before starting the attribute selection using multiple models. 
+Taking the performances of the tables above in account, the question which algorithm to chose is still a quit tricky one. What can be concluded is that there are certain models which perform very poorly throughout each dataset used. These are the MultilayerPerceptron, REPTree, ZeroR and RandomTree. According to the positive provocation instances it is wise to drop these models before starting the attribute selection using multiple models. 
+
+\newpage
+# Performance without ThresholdDosis
+In this section, we are going to look at the performance of the algorithms without the attribute ThresholdDosis. As we have discussed before, this attribute has a great correlation and in some way, depicts the same information as ThresholdCumupeanutprotein. This can help the algorithm to make a good prediction, only based on this single attribute. This can be dangerous for the validity of the performance of the algorithms. Without the inclusion of this attribute, the results can be more trustworthy, as algorithms need to base their predictions on other attributes than one that is strongly correlated with the class variable.
+
+As discussed, we are excluding the RandomTree, MultilayerPerceptron, and REPTree from the set of algorithms we are going to look at. For the results without the ThresholdDosis we will again took into the performance of the algorithms when cross-validating. The ThresholdDosis is not present in the food-intake dataset, therefore only the patient characteristics dataset and the whole dataset are shown below.
+
+```{r}
+patient.char.no.dose.cross <- read.csv("summaries/without-negatives/without-thresholddosis/patient-char-cross.csv", sep = ";")
+patient.char.no.dose.cross <- patient.char.no.dose.cross[order(patient.char.no.dose.cross[,2], decreasing = TRUE),]
+row.names(patient.char.no.dose.cross) <- NULL
+
+kable(patient.char.no.dose.cross,
+  caption = "Base performance of the patient characteristics on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+
+```
+Analyzing table 7 we see a dramatic decrease in the performance of the algorithms. As mentioned before, the ThresholdDosis removed from the dataset and the ThresholdCumupeanutprotein value depict the same information, only different scaled. Because both attributes correlate great with respect to each other, logically the performance decreases when removing the ThresholdDosis. A similar trend can be observed in table 8, where the whole dataset, again without the ThresholdDosis can ben seen. The main focus after the poor results of the base performance of the algorithms will be attribute selection. Removing certain attributes from the dataset might improve the performance of the algorithms and as we especially hope the performance of linear regression, which we still aim te use. 
+
+```{r}
+whole.dataset.no.dose.cross <- read.csv("summaries/without-negatives/without-thresholddosis/whole-dataset-cross.csv", sep = ";")
+whole.dataset.no.dose.cross <- whole.dataset.no.dose.cross[order(whole.dataset.no.dose.cross[,2], decreasing = TRUE),]
+row.names(whole.dataset.no.dose.cross) <- NULL
+
+kable(whole.dataset.no.dose.cross,
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
