@@ -211,30 +211,56 @@ kable(whole.dataset.thres,
 We now observe table 12. Here, the performance of the whole dataset is depicted. The performance compared to the inclusion of the attribute ThresholdDosis, and the other highly correlated attributes is worse, just as we saw in the patient characteristics subgroup. However, with the inclusion of the patient characteristics, the overall performance is better than on the food intake subgroup alone. We see a reoccurring trend in which algorithms have the worst and best results. LinearRegression has now one of the best performances, scoring a 0,54 correlation coefficient. It had a score of -1 in the patient characteristics subgroup alone. The best-performing algorithm is GaussianProcesses with a correlation coefficient of 0,63, followed by DecisionTable with a score of 0,57. The error rates are higher than in comparison with the patient characteristics subgroup, but still performs better than the food intake subgroup alone. Most of the error rates stay below 90%, which is still a high error rate. An attribute selection may improve these rates.
 
 # Attribute selection
-Since the performance of all datasets, including the negatives and positives and positives only, and the distinction between all subgroups and the whole dataset did not perform fairly well, we are going to reduce the amount of attributes. The number of attributes is reasonably large, standing at a total of 166 in the whole dataset, 103 of those reside in the food intake subgroup and the rest is coming from the patient characteristics. To test the quality or, in other words, the contribution an attribute delivers to a prediction can be measured in quite a few different ways. Weka contains an AttributeSelectionClassifier where a user can choose an algorithm to run with an evaluater that highlights the quality or redundancy of said attributes. The list of choices is quite large, but we will use only [NUMBER] of them: CorrelationAttributeEval, PrincipalComponent and WrapperSubsetEval. When we perform a multitude of evaluators, we get a better picture of which attributes need to be retained for an overall better performance.
+Since the performance of all datasets, including the negatives and positives and positives only, and the distinction between all subgroups and the whole dataset did not perform fairly well, we are going to reduce the number of attributes. The number of attributes is reasonably large, standing at a total of 160 in the whole dataset, 103 of those reside in the food intake subgroup and the rest is coming from the patient characteristics. To test the quality or, in other words, the contribution an attribute delivers to a prediction can be measured in quite a few different ways. Weka contains an AttributeSelectionClassifier where a user can choose an algorithm to run with an evaluator that highlights the quality or redundancy of said attributes. The list of choices is quite large, but we will use only [NUMBER] of them: CorrelationAttributeEval, CfsSubsetEval, and WrapperSubsetEval. When we perform a multitude of evaluators, we get a better picture of which attributes need to be retained for overall better performance.
 
 ## CorrelationAttributeEval 
-The CorrelationAttributeEval evaluates attributes on their correlation (Pearson's) between it and the class variable. Since we are dealing with multiple subgroups, we will start with the food intake, then move on to the patient characteristics and, lastly, discuss the results from the whole dataset. The goal of this is to fit the best set of attributes that handle the best possible performance. One practice is to simply start with, for example, the five best attributes, discuss and observe the given results, and to add five more. This can make this process quite long but guarantees us the best-performing outcome of predicting the class variable, which is the goal of our research. This is a good result picture of what we would like to see, and of course, this is just the beginning.
+The CorrelationAttributeEval evaluates attributes on their correlation (Pearson's) between it and the class variable. For this specific evaluator, we used three different classifiers, GaussianProcesses, SMOreg and LinearRegression, as these performed well on the whole dataset. Their results are almost identical and the differences weren't substantial. We still performed cross-validation with 65 runs and used the Ranker search method. The results are displayed below.
 
 ```{r Load in the results from the attribute selection based on CorrelationAttributeEval}
-corr.results <- read.csv("summaries/complete/attribute-selection/corr_total.csv", sep = ";")
+library(ggplot2)
+library(dplyr)
+
+corr.results <- read.csv("summaries/complete/attribute_selection_correlation.csv", sep = ";")
+  
 kable(corr.results,
   caption = "Attribute selection based on
   CorrelationAttributeEval, cross-validated",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
+
+# Still make a distinction between the two subgroups
+ggplot(corr.results, aes(x=Number, y=Score)) + 
+  geom_point() + 
+  labs(title = "Attribute selection based on correlation (Pearson's)",
+       y = "Correlation score [Pearson's]", x = "Attribute [number]")
 ```
 
-We now observe the results from the CorrelationAttributeEval, which are depicted in table [NUMBER].
+We now observe the results from the CorrelationAttributeEval, which are depicted in table 13 and figure 1. A figure was made to summarize the complexity of the number of attributes. We also made the distinction between the two subgroups we talked about before, food intake and patient characteristics. As we observe the table and figure, we see that the patient characteristics perform better than the attributes from the food intake subgroup, which have a milder spread overall but also contain the worst-performing attributes overall. [more?]
+
+## CfsSubsetEval
+The CfsSubsetEval evaluates a subset attributes by their degree of redundancy between each attribute. Here, the height of correlation between the class variable while having low correlation between other attributes is preferred. So, looking back at the ThresholdDosis attribute, which had a high correlation with the class variable but also with other attributes related to the test that determined the response threshold of a provocation. These attributes would be deemed unfavorable to keep.
+
+```{r Load in the results from the attribute selection based on CfsSubsetEval}
+cfs.results <- read.csv("summaries/complete/attribute_selection_cfs.csv")
+kable(cfs.results,
+      caption = "Attribute selection based on
+      CfsSubsetEval, cross-validated",
+      booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
+
+[Discuss results]
 
 ## WrapperSubsetEval
 The WrapperSubsetEval evaluates attributes by using a learning scheme. Cross-validation is then used to estimate the accuracy for a subset of attributes. We will perform this evaluator with the evaluator of ZeroR and LinearRegression, as we perform regression. 
 
 ```{r Load in the results from the attribute selection based on WrapperSubsetEval}
-wrap.results <- read.csv("summaries/complete/attribute-selection/wrapper_total.csv", sep = ";")
+wrap.results <- read.csv("summaries/complete/attribute_selection_wrap.csv", sep = ";")
 kable(wrap.results,
   caption = "Attribute selection based on
   WrapperSubsetEval, cross-validated",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
+
+[Discuss results]
