@@ -1,0 +1,92 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.AttributeSelectedClassifier -E "weka.attributeSelection.CfsSubsetEval -P 1 -E 1" -S "weka.attributeSelection.BestFirst -D 1 -N 5" -W weka.classifiers.functions.LinearRegression -- -S 0 -R 1.0E-8 -num-decimal-places 4
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31
+Instances:    65
+Attributes:   161
+              [list of attributes omitted]
+Test mode:    65-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+AttributeSelectedClassifier:
+
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Best first.
+	Start set: no attributes
+	Search direction: forward
+	Stale search after 5 node expansions
+	Total number of subsets evaluated: 1933
+	Merit of best subset found:    0.691
+
+Attribute Subset Evaluator (supervised, Class (numeric): 26 ThresholdCumupeanutprotein):
+	CFS Subset Evaluator
+	Including locally predictive attributes
+
+Selected attributes: 8,29,33,35,45,61,72,73,104,113,135 : 11
+                     Daycare
+                     Erytheem
+                     Gastrointestinalereact
+                     Jeukmondkeel
+                     Loopneus
+                     Carbohydrates
+                     EPA
+                     DHA
+                     melkprod
+                     kruid.ongemend
+                     om6.olie
+
+
+Header of reduced data:
+@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Remove-V-R8,29,33,35,45,61,72-73,104,113,135,26'
+
+@attribute Daycare numeric
+@attribute Erytheem {2,1,0,'?'}
+@attribute Gastrointestinalereact {0,1,'?',2,3}
+@attribute Jeukmondkeel {0,1,'?',2}
+@attribute Loopneus {0,1,'?',2}
+@attribute Carbohydrates numeric
+@attribute EPA numeric
+@attribute DHA numeric
+@attribute melkprod numeric
+@attribute kruid.ongemend numeric
+@attribute om6.olie numeric
+@attribute ThresholdCumupeanutprotein numeric
+
+@data
+
+
+Classifier Model
+
+Linear Regression Model
+
+ThresholdCumupeanutprotein =
+
+      1.4036 * Daycare +
+      1.9277 * Erytheem=2,?,0 +
+      1.2382 * Gastrointestinalereact=?,0 +
+      1.2382 * Gastrointestinalereact=0 +
+      1.8172 * Loopneus=?,0 +
+      1.8172 * Loopneus=0 +
+      0.0178 * Carbohydrates +
+     -5.5094 * EPA +
+     -0.0182 * melkprod +
+     -0.3116 * om6.olie +
+     -2.2765
+
+Time taken to build model: 0.02 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.2932
+Mean absolute error                      1.682 
+Root mean squared error                  2.6274
+Relative absolute error                 81.7611 %
+Root relative squared error            106.4289 %
+Total Number of Instances               65     
+
