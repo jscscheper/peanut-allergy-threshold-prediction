@@ -122,7 +122,7 @@ kable(prov.food.intake,
   column_spec(1, width = "4cm")
 ```
 
-As we observe table 7, we see the performance of the food intake subgroup. As we observed in predicting the ThresholdCumupeanutprotein attribute, the food intake scores not great across all algorithms involved. The baseline algorithm, ZeroR, scores a TP rate of 0,462 and an FP rate of 0,544. Only J.48/C4.5 scores lower than ZeroR with a TP rate of 0,446, which is only slightly worse. The best performance goes to IBk with a TP rate of 0,554 and an FP rate of 0,449. However, IBk is not a classification algorithm - it clusters - which means that classification algorithms perform worse. However, this is before optimization, of course. All algorithms involved score at least half of the prediction right, but if we see which ones are predicted right, we see a different story unfold. All negative provocations are predicted right, whereas almost all positive provocations are predicted as negatives. [Nog toevoegen!] This could be an indicator for negative provocation removal, as the valuations of this type do not have a great range in, for example, the class variable. This means that algorithms can predict what negatives are more immediate and cannot recognize positives.
+As we observe table 7, we see the performance of the food intake subgroup. As we observed in predicting the ThresholdCumupeanutprotein attribute, the food intake scores not great across all algorithms involved. The baseline algorithm, ZeroR, scores a TP rate of 0,462 and an FP rate of 0,544. Only J.48/C4.5 scores lower than ZeroR with a TP rate of 0,446, which is only slightly worse. The best performance goes to IBk with a TP rate of 0,554 and an FP rate of 0,449. However, IBk is not a classification algorithm - it clusters - which means that classification algorithms perform worse. However, this is before optimization, of course. All algorithms involved score at least half of the prediction right, but if we see which ones are predicted right, we see a different story unfold. All negative provocations are predicted right, whereas almost all positive provocations are predicted as negatives. This could be an indicator for negative provocation removal, as the valuations of this type do not have a great range in, for example, the class variable. This means that algorithms can predict what negatives are more immediate and cannot recognize positives.
 
 \newpage
 ## Base performance - patient characteristics
@@ -157,31 +157,32 @@ kable(prov.whole.dataset,
 As we observe table 9, we see the performance of the whole dataset. Even now, with the inclusion of the food intake subgroup, every algorithm can make the distinction between both provocation types perfectly. If we only classify on the food intake, we do not even come near the performance of the whole dataset and the patient characteristics. One reason for this could be the inclusion of the ThresholdCumupeanutprotein and ThresholdDosis attributes, as all negatives have an arbitrary number of 15.000 mg peanut protein, whereas positives' valuation ranges from 4 to 4.000. It is at least that we can conclude that, with the inclusion of the patient characteristics, classification algorithms are able to differentiate the two types of provocation.
 
 \newpage
-# Performance without ThresholdDosis
-In this section, we are going to look at the performance of the algorithms without the attribute ThresholdDosis. As we have discussed before, this attribute has a great correlation and in some way, depicts the same information as ThresholdCumupeanutprotein. This can help the algorithm to make a good prediction, only based on this single attribute. This can be dangerous for the validity of the performance of the algorithms. Without the inclusion of this attribute, the results can be more trustworthy, as algorithms need to base their predictions on other attributes than one that is strongly correlated with the class variable.
+# Performance without correlated attributes
+In this section, we are going to look at the performance of the algorithms without the attributes ThresholdDosis, DosisHerhaald, OpenFCoutcome, DBPCFCoutcome, OutcomeFC and Dosisopgegeten. As we have discussed before, this attribute has a great correlation and in some way, depicts the same information as ThresholdCumupeanutprotein. This can help the algorithm to make a good prediction, only based on this single attribute. This can be dangerous for the validity of the performance of the algorithms. Without the inclusion of this attribute, the results can be more trustworthy, as algorithms need to base their predictions on other attributes than one that is strongly correlated with the class variable. We perform cross-validation with 65 runs, which can be referred to as the leave-one-out method. Since the training dataset predicts everything perfectly, we are not performing these again.
 
 As discussed, we are excluding the RandomTree, MultilayerPerceptron, and REPTree from the set of algorithms we are going to look at.
 
 \newpage
 ## Food intake subgroup
-As we did before, we will start off with looking at the results of the food intake subgroup. We are applying the same metrics used when we predicted the ThresholdCumupeanutprotein with the attribute ThresholdDosis included. The food intake subgroup had the worst results across all datasets examined. Naturally, when excluding a highly correlated attribue, we expect to see a drop in overall perfomance of all algorithms involved. We are now going to look at the impact this attribute had on the predictions made by the algorithms.
+As we did before, we will start off with looking at the results of the food intake subgroup. We are applying the same metrics used when we predicted the ThresholdCumupeanutprotein. Since the food intake subgroup already excluded these highly correlated attributes, there would not be a change in performance caused from that factor. However, since we performed cross-validation with 10 runs instead of 65, we still can expect some changes in performance. The food intake subgroup had the worst results across all datasets examined. The performance could improve but also holds the potential to worsen.
 
-```{r}
+```{r Load in the results from the baseline on the food intake subgroup - ThresholdCumupeanutprotein}
 food.intake.thres <- read.csv("summaries/complete/thres-food-intake.csv", sep = ';')
 kable(food.intake.thres,
   caption = "Base performance of the food intake on
   predicting ThresholdCumupeanutprotein, 
-  without ThresholdDosis, cross-validated",
+  cross-validated",
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
-We now observe table [NUMBER], where the performance of all involved algorithms is displayed. As we compared the results from the previous run of predicting ThresholdCumupeanutprotein on the food intake subgroup, we see that the performance has worsened overall metrics involved. Some algorithms even score a negative correlation coefficient. All algorithms have a relative absolute error and root relative squared error above 100% - LinearRegression scores a whopping 846,52% error rate - which is something we could have expected since the ThresholdDosis had a big influence on the performance. Removing this attribute from the pool and rerunning every algorithm, gives away how much this attribute contributed to better performance. We can argue about how the removal is a good or a bad prospect. Since it correlates much with the class variable, it can produce biased results, but since the overall performance was already low, we could argue that keeping this attribute is a good thing. However, we think that keeping this attribute would create a more biased approach, and, therefore, we are keeping it out of the pool of attributes.
+
+We now observe table 10, where the performance of all involved algorithms is displayed. As we compared the results from the previous run of predicting ThresholdCumupeanutprotein on the food intake subgroup, we see that the performance has worsened overall metrics involved. Some algorithms even score a negative correlation coefficient. All algorithms have a relative absolute error and root relative squared error above 100% - LinearRegression scores a whopping 266,26% error rate and SMOreg a 238,14% rate. These rates are worse than we have seen in table 2, where the cross-validation is done with 10 runs. However, we corrected some mistakes regarding the data structure, so these rates would reflect the situation better.
 
 \newpage
 ## Patient characteristics subgroup
-In this section, we are looking at the patient characteristics subgroup and how the performance changed with the exclusion of ThresholdDosis. As we saw before, the patient characteristics perform better on predicting ThresholdCumupeanutprotein than on the food intake subgroup and on the dataset as a whole. Nonetheless, we expect a drop in overall performance.
+In this section, we are looking at the patient characteristics subgroup and how the performance changed with the exclusion of ThresholdDosis, DosisHerhaald, OpenFCoutcome, DBPCFCoutcome, OutcomeFC and Dosisopgegeten. As we saw before, the patient characteristics perform better on predicting ThresholdCumupeanutprotein than on the food intake subgroup and on the dataset as a whole. Nonetheless, we expect a drop in overall performance. In addition to the exclusion of all said attributes, we changed the types of some attributes from nominal to numeric, as these were wrongly converted. Now, with the exclusion of every attribute in the symptoms subgroup and the Gender attribute, which are part of the patient characteristics subgroup, are the only nominal attributes left. The reason for this is simply the labeling system of the symptoms. These symptoms are ranked from 0-3, with 0 meaning no symptoms and 3 being the most severe reaction in that category. Even though the presentation is in numbers, the scale and meaning are not. An alternative scoring system is to use colors instead of a numeric representation. Therefore, we chose to leave it as nominal.
 
-```{r}
+```{r Load in the results from the baseline on the patient characteristics - ThresholdCumupeanutprotein}
 patient.char.thres <- read.csv("summaries/complete/thres-patient-char.csv", sep = ';')
 kable(patient.char.thres,
   caption = "Base performance of the patient characteristics on
@@ -190,13 +191,14 @@ kable(patient.char.thres,
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
-The results of the patient characteristics subgroup are displayed in table [NUMBER]. These results are, just as we saw in the food intake subgroup, worse than when the ThresholdDosis attribute is included. However, the correlation coefficient is much better across the board and no algorithm has a negative valuation, except for ZeroR, of course. The best-performing algorithm here is DecisionStump, followed by SMOreg and GaussianProcesses if we look at the correlation coefficient alone. The error rate for both algorithms is still above 50%, but this can be improved in optimization and is not the worst results we have seen; every rate is under 100%, in comparison with the food intake that scores only above 100%. When we look at the difference between the inclusion and exclusion of ThresholdDosis, we see a trend; the results without this attribute are significantly worse off.
+
+The results of the patient characteristics subgroup are displayed in table 11. These results are, just as we saw in the food intake subgroup, worse than when the all highly correlated attributes are included. However, the correlation coefficient is much better across the board and no algorithm has a negative valuation, except for ZeroR and LinearRegression. The baseline is reflected in the performance of ZeroR. But that is not a well-enough explanation for the correlation coefficient of LinearRegression. One possible reason could be the amount of attributes' missing values having an impact on the performance of this algorithm - something that is not present in the food intake subgroup. The best-performing algorithm here is DecisionTable, followed by RandomForest and GaussianProcesses, if we look at the correlation coefficient alone. The error rate for both algorithms is still above 50%, but this can be improved in optimization and is not the worst results we have seen; every rate is under 100%, in comparison with the food intake that scores fairly often above 100$ When we look at the difference between the inclusion and exclusion of ThresholdDosis and the other attributes, we see a trend; the results without these attributes are significantly worse off.
 
 \newpage
 ## Whole dataset
-In this section, we are looking at the whole dataset and how the performance changed with the exclusion of ThresholdDosis. As we saw before, the dataset as a whole performs better on predicting ThresholdCumupeanutprotein than on the food intake subgroup, but worse than the patient characteristics subgroup. Nonetheless, we expect a drop in overall performance.
+In this section, we are looking at the whole dataset and how the performance changed with the exclusion of all excluded, highly correlated attributes. As we saw before, the dataset as a whole performs better on predicting ThresholdCumupeanutprotein than on the food intake subgroup, but worse than the patient characteristics subgroup. Nonetheless, we expect a drop in overall performance. We also run with 65 (leave-one-out) for cross-validation.
 
-```{r}
+```{r Load in the results from the baseline on the whole dataset - ThresholdCumupeanutprotein}
 whole.dataset.thres <- read.csv("summaries/complete/thres-whole-dataset.csv", sep = ';')
 kable(whole.dataset.thres,
   caption = "Base performance of the whole dataset on
@@ -205,4 +207,34 @@ kable(whole.dataset.thres,
   booktabs = T) %>%
   column_spec(1, width = "4cm")
 ```
-We now observe table [NUMBER]. Here, the performance of the whole dataset is depicted. The performance compared to the inclusion of the attribute ThresholdDosis is worse, just as we saw with the other two subgroups. However, with the inclusion of the patient characteristics, the overall performance is better than on the food intake subgroup alone. We see a reoccurring trend in which algorithms have the worst and best results. LinearRegression performs the worst with 92,31% and 124,19% error rates, and DecisionStump comes out as the best-performing algorithm. SMOreg is not far off of the results seen in LinearRegression.
+
+We now observe table 12. Here, the performance of the whole dataset is depicted. The performance compared to the inclusion of the attribute ThresholdDosis, and the other highly correlated attributes is worse, just as we saw in the patient characteristics subgroup. However, with the inclusion of the patient characteristics, the overall performance is better than on the food intake subgroup alone. We see a reoccurring trend in which algorithms have the worst and best results. LinearRegression has now one of the best performances, scoring a 0,54 correlation coefficient. It had a score of -1 in the patient characteristics subgroup alone. The best-performing algorithm is GaussianProcesses with a correlation coefficient of 0,63, followed by DecisionTable with a score of 0,57. The error rates are higher than in comparison with the patient characteristics subgroup, but still performs better than the food intake subgroup alone. Most of the error rates stay below 90%, which is still a high error rate. An attribute selection may improve these rates.
+
+# Attribute selection
+Since the performance of all datasets, including the negatives and positives and positives only, and the distinction between all subgroups and the whole dataset did not perform fairly well, we are going to reduce the amount of attributes. The number of attributes is reasonably large, standing at a total of 166 in the whole dataset, 103 of those reside in the food intake subgroup and the rest is coming from the patient characteristics. To test the quality or, in other words, the contribution an attribute delivers to a prediction can be measured in quite a few different ways. Weka contains an AttributeSelectionClassifier where a user can choose an algorithm to run with an evaluater that highlights the quality or redundancy of said attributes. The list of choices is quite large, but we will use only [NUMBER] of them: CorrelationAttributeEval, PrincipalComponent and WrapperSubsetEval. When we perform a multitude of evaluators, we get a better picture of which attributes need to be retained for an overall better performance.
+
+## CorrelationAttributeEval 
+The CorrelationAttributeEval evaluates attributes on their correlation (Pearson's) between it and the class variable. Since we are dealing with multiple subgroups, we will start with the food intake, then move on to the patient characteristics and, lastly, discuss the results from the whole dataset. The goal of this is to fit the best set of attributes that handle the best possible performance. One practice is to simply start with, for example, the five best attributes, discuss and observe the given results, and to add five more. This can make this process quite long but guarantees us the best-performing outcome of predicting the class variable, which is the goal of our research. This is a good result picture of what we would like to see, and of course, this is just the beginning.
+
+```{r Load in the results from the attribute selection based on CorrelationAttributeEval}
+corr.results <- read.csv("summaries/complete/attribute-selection/corr_total.csv", sep = ";")
+kable(corr.results,
+  caption = "Attribute selection based on
+  CorrelationAttributeEval, cross-validated",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
+
+We now observe the results from the CorrelationAttributeEval, which are depicted in table [NUMBER].
+
+## WrapperSubsetEval
+The WrapperSubsetEval evaluates attributes by using a learning scheme. Cross-validation is then used to estimate the accuracy for a subset of attributes. We will perform this evaluator with the evaluator of ZeroR and LinearRegression, as we perform regression. 
+
+```{r Load in the results from the attribute selection based on WrapperSubsetEval}
+wrap.results <- read.csv("summaries/complete/attribute-selection/wrapper_total.csv", sep = ";")
+kable(wrap.results,
+  caption = "Attribute selection based on
+  WrapperSubsetEval, cross-validated",
+  booktabs = T) %>%
+  column_spec(1, width = "4cm")
+```
