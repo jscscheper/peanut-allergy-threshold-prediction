@@ -18,42 +18,40 @@ AttributeSelectedClassifier:
 Search Method:
 	Greedy Stepwise (forwards).
 	Start set: no attributes
-	Merit of best subset found:    0.676
+	Merit of best subset found:    0.677
 
 Attribute Subset Evaluator (supervised, Class (numeric): 26 ThresholdCumupeanutprotein):
 	CFS Subset Evaluator
 	Including locally predictive attributes
 
-Selected attributes: 8,12,13,30,35,38,45,63,72,113,135,144 : 12
+Selected attributes: 8,12,13,27,33,35,45,63,73,113,135 : 11
                      Daycare
                      Sx_Eczema
                      Sx_FoodAllergy
-                     Urticaria
+                     Huidreacties
+                     Gastrointestinalereact
                      Jeukmondkeel
-                     Spugen
                      Loopneus
                      Polysaccharides
-                     EPA
+                     DHA
                      kruid.ongemend
                      om6.olie
-                     beschuit
 
 
 Header of reduced data:
-@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Remove-V-R8,12-13,30,35,38,45,63,72,113,135,144,26'
+@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Remove-V-R8,12-13,27,33,35,45,63,73,113,135,26'
 
 @attribute Daycare numeric
 @attribute Sx_Eczema numeric
 @attribute Sx_FoodAllergy numeric
-@attribute Urticaria {2,0,1,3,'?'}
-@attribute Jeukmondkeel {0,1,'?',2}
-@attribute Spugen {0,1,'?',2}
-@attribute Loopneus {0,1,'?',2}
+@attribute Huidreacties numeric
+@attribute Gastrointestinalereact numeric
+@attribute Jeukmondkeel numeric
+@attribute Loopneus numeric
 @attribute Polysaccharides numeric
-@attribute EPA numeric
+@attribute DHA numeric
 @attribute kruid.ongemend numeric
 @attribute om6.olie numeric
-@attribute beschuit numeric
 @attribute ThresholdCumupeanutprotein numeric
 
 @data
@@ -69,23 +67,23 @@ All values shown based on: Normalize training data
 
 Average Target Value : 0.7652501139823777
 Inverted Covariance Matrix:
-    Lowest Value = -0.39013678676317715
-    Highest Value = 0.9669700840966965
+    Lowest Value = -0.3178159656319854
+    Highest Value = 0.9741801860045911
 Inverted Covariance Matrix * Target-value Vector:
-    Lowest Value = -0.5582183478144713
-    Highest Value = 0.3083767536555897
+    Lowest Value = -0.6669467850923165
+    Highest Value = 0.44620516872949467
  
 
 
-Time taken to build model: 0 seconds
+Time taken to build model: 0.01 seconds
 
 === Cross-validation ===
 === Summary ===
 
-Correlation coefficient                  0.3542
-Mean absolute error                      1.7481
-Root mean squared error                  2.3199
-Relative absolute error                 84.9736 %
-Root relative squared error             93.9724 %
+Correlation coefficient                  0.4732
+Mean absolute error                      1.5203
+Root mean squared error                  2.1834
+Relative absolute error                 73.8986 %
+Root relative squared error             88.4438 %
 Total Number of Instances               65     
 

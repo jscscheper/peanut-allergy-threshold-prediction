@@ -1,0 +1,143 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.AttributeSelectedClassifier -E "weka.attributeSelection.CfsSubsetEval -P 1 -E 1" -S "weka.attributeSelection.GreedyStepwise -B -T -1.7976931348623157E308 -N -1 -num-slots 1" -W weka.classifiers.trees.DecisionStump
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31
+Instances:    65
+Attributes:   161
+              [list of attributes omitted]
+Test mode:    65-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+AttributeSelectedClassifier:
+
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Greedy Stepwise (backwards).
+	Start set: all attributes
+	Merit of best subset found:    0.517
+
+Attribute Subset Evaluator (supervised, Class (numeric): 26 ThresholdCumupeanutprotein):
+	CFS Subset Evaluator
+	Including locally predictive attributes
+
+Selected attributes: 7,8,12,13,16,27,29,30,31,33,35,36,37,38,41,42,43,44,45,48,61,63,66,69,72,73,78,81,90,106,113,115,119,132,133,135,138,139,142,143,144,156 : 42
+                     Pets
+                     Daycare
+                     Sx_Eczema
+                     Sx_FoodAllergy
+                     sIgE
+                     Huidreacties
+                     Erytheem
+                     Urticaria
+                     Zwelling
+                     Gastrointestinalereact
+                     Jeukmondkeel
+                     Buikpijn
+                     Misselijkheid
+                     Spugen
+                     Respiratoirereact
+                     Neusobstructie
+                     Niezen
+                     Conjunctivitis
+                     Loopneus
+                     Hoesten
+                     Carbohydrates
+                     Polysaccharides
+                     MonoUnsaturatedfat
+                     Omega3
+                     EPA
+                     DHA
+                     Iron
+                     Selenium
+                     VitB12
+                     zoetigheden
+                     kruid.ongemend
+                     zuivel.choco.dr
+                     noten.zaden
+                     halverine
+                     marg.frituurvet
+                     om6.olie
+                     vet.vis
+                     gehakt
+                     vleeswaren
+                     leverpr.orgaanvl
+                     beschuit
+                     cake.gr.koek
+
+
+Header of reduced data:
+@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Remove-V-R7-8,12-13,16,27,29-31,33,35-38,41-45,48,61,63,66,69,72-73,78,81,90,106,113,115,119,132-133,135,138-139,142-144,156,26'
+
+@attribute Pets numeric
+@attribute Daycare numeric
+@attribute Sx_Eczema numeric
+@attribute Sx_FoodAllergy numeric
+@attribute sIgE numeric
+@attribute Huidreacties numeric
+@attribute Erytheem numeric
+@attribute Urticaria numeric
+@attribute Zwelling numeric
+@attribute Gastrointestinalereact numeric
+@attribute Jeukmondkeel numeric
+@attribute Buikpijn numeric
+@attribute Misselijkheid numeric
+@attribute Spugen numeric
+@attribute Respiratoirereact numeric
+@attribute Neusobstructie numeric
+@attribute Niezen numeric
+@attribute Conjunctivitis numeric
+@attribute Loopneus numeric
+@attribute Hoesten numeric
+@attribute Carbohydrates numeric
+@attribute Polysaccharides numeric
+@attribute MonoUnsaturatedfat numeric
+@attribute Omega3 numeric
+@attribute EPA numeric
+@attribute DHA numeric
+@attribute Iron numeric
+@attribute Selenium numeric
+@attribute VitB12 numeric
+@attribute zoetigheden numeric
+@attribute kruid.ongemend numeric
+@attribute zuivel.choco.dr numeric
+@attribute noten.zaden numeric
+@attribute halverine numeric
+@attribute marg.frituurvet numeric
+@attribute om6.olie numeric
+@attribute vet.vis numeric
+@attribute gehakt numeric
+@attribute vleeswaren numeric
+@attribute leverpr.orgaanvl numeric
+@attribute beschuit numeric
+@attribute cake.gr.koek numeric
+@attribute ThresholdCumupeanutprotein numeric
+
+@data
+
+
+Classifier Model
+Decision Stump
+
+Classifications
+
+Gastrointestinalereact <= 0.5 : 8.690646767441864
+Gastrointestinalereact > 0.5 : 5.734908099999987
+Gastrointestinalereact is missing : 5.529681
+
+
+Time taken to build model: 0.46 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.5016
+Mean absolute error                      1.6234
+Root mean squared error                  2.1146
+Relative absolute error                 78.912  %
+Root relative squared error             85.6578 %
+Total Number of Instances               65     
+

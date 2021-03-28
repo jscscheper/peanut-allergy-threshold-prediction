@@ -1,0 +1,176 @@
+=== Run information ===
+
+Evaluator:    weka.attributeSelection.WrapperSubsetEval -B weka.classifiers.functions.GaussianProcesses -F 5 -T 0.01 -R 1 -E DEFAULT -- -L 1.0 -N 0 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007" -S 1
+Search:       weka.attributeSelection.GreedyStepwise -R -T -1.7976931348623157E308 -N -1 -num-slots 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31
+Instances:    65
+Attributes:   161
+              [list of attributes omitted]
+Evaluation mode:    65-fold cross-validation
+
+
+
+=== Attribute selection 65 fold cross-validation seed: 1 ===
+
+average merit      average rank  attribute
+-1.914 +- 0.037        3   +- 0         30 Urticaria
+-2.098 +- 0.247        3.8 +-12.79      33 Gastrointestinalereact
+-1.744 +- 0.089        5.9 +- 7.7       45 Loopneus
+-1.885 +- 0.322       19.5 +-37.75      35 Jeukmondkeel
+-1.825 +- 0.357       19.5 +-29.27      63 Polysaccharides
+-1.616 +- 0.192       24.6 +-38.42       4 ABfirst3yrs
+-1.456 +- 0.122       25.5 +-25.76     144 beschuit
+-1.417 +- 0.087       25.7 +-22.67     148 croissants
+-1.626 +- 0.185       25.9 +-38.25     160 groente.bereid
+-1.311 +- 0.077       29   +- 4.35      32 Overigehuidreact
+-1.311 +- 0.077       30   +- 4.35      34 Zwellingtonggehemelte
+-1.404 +- 0.132       30.6 +-23.3      111 aard.bewerkt
+-1.311 +- 0.077       31   +- 4.32      40 Overigemaagdarmreact
+-1.311 +- 0.077       32   +- 4.32      46 Zwellingkeel
+-1.311 +- 0.077       33   +- 4.32      47 Stridorheesheid
+-1.311 +- 0.077       34   +- 4.32      49 Moelijkslikken
+-1.525 +- 0.206       34.7 +-38.15     120 chips.zoutjes
+-1.311 +- 0.077       35.1 +- 4.35      54 Tachycardie
+-1.311 +- 0.077       36.1 +- 4.35      55 Slapworden
+-1.526 +- 0.219       36.7 +-40.17     110 aard.gekookt
+-1.311 +- 0.077       37.1 +- 4.35      56 Hypotensie
+-1.658 +- 0.224       37.3 +-49        132 halverine
+-1.311 +- 0.077       38.1 +- 4.35      57 Verminderdbewustzijn
+-1.888 +- 0.629       38.2 +-48.09       8 Daycare
+-1.311 +- 0.077       39.1 +- 4.37      59 Overigecardiovasckl
+-1.491 +- 0.233       39.1 +-33.53      61 Carbohydrates
+-1.468 +- 0.195       39.2 +-35.68      12 Sx_Eczema
+-1.312 +- 0.074       40.8 +- 9.78      39 Diarree
+-1.455 +- 0.163       45.4 +-36.42      93 VitE
+-1.313 +- 0.075       46.5 +- 9.63      51 Astmaaanval
+-1.314 +- 0.076       47.7 +- 9.3       52 Overigerespiratoirereact
+-1.316 +- 0.072       48.8 +-10.69      53 Cardiovascreact
+-1.317 +- 0.072       50.2 +-10.18      58 Acutegedragsverandering
+-1.367 +- 0.115       51.9 +-23.45      37 Misselijkheid
+-1.42  +- 0.143       52   +-34.48     151 ei
+-1.401 +- 0.21        52   +-31.13      27 Huidreacties
+-1.483 +- 0.266       53.8 +-42.73     154 gedr.fruit
+-1.44  +- 0.211       53.8 +-37.15     158 ontbijtgraan.zndr.havermout
+-1.47  +- 0.194       54.8 +-38.27      95 RAE.PLUS.RAESupp
+-1.418 +- 0.177       56.2 +-31.47      67 Polyunsaturatedfat
+-1.354 +- 0.162       57.3 +-18.79      42 Neusobstructie
+-1.493 +- 0.201       57.5 +-40.51      92 VitD
+-1.379 +- 0.12        58   +-24.89     103 groenten
+-1.406 +- 0.177       58.5 +-29.09      84 RAE
+-1.43  +- 0.177       58.6 +-33.09     117 gefer.zuivel
+-1.39  +- 0.175       59.4 +-24.62      79 Magnesium
+-1.406 +- 0.133       61.2 +-26.4       80 Zinc
+-1.485 +- 0.196       61.6 +-39.03      76 Calcium
+-1.504 +- 0.213       62.2 +-41.65     119 noten.zaden
+-1.44  +- 0.154       63.4 +-33.25      88 VitB6
+-1.746 +- 1.2         65.9 +-40.16      98 Omega3.PLUS.Omega3Supp
+-1.53  +- 0.274       67.2 +-42.31      15 Eliminationallergy
+-1.593 +- 0.329       67.5 +-48.13       1 Gender
+-1.404 +- 0.162       67.6 +-22.18      78 Iron
+-1.443 +- 0.2         67.9 +-29.56       2 Age
+-1.417 +- 0.16        68.9 +-24.72      70 Omega6
+-1.427 +- 0.164       69.6 +-25.99      31 Zwelling
+-1.491 +- 0.626       70   +-28.58      87 VitB3
+-1.591 +- 0.343       70.4 +-47.36     114 melkdrank
+-1.439 +- 0.169       70.8 +-29.2      129 suiker
+-1.412 +- 0.172       71   +-23.05      74 Dietaryfiber
+-1.599 +- 0.386       71   +-46.5      113 kruid.ongemend
+-1.451 +- 0.218       71.5 +-30.57      83 Iodine
+-1.466 +- 0.155       71.6 +-31.74     153 appelmoes.fruitcon
+-1.454 +- 0.205       72.2 +-28.53      50 Benauwdheid
+-1.418 +- 0.162       72.5 +-21.5       68 Linoleicacid
+-1.476 +- 0.275       74   +-29.41     106 zoetigheden
+-1.484 +- 0.281       74   +-29.34       3 AgeGroup
+-1.502 +- 0.209       74.5 +-34.19     131 boter
+-1.414 +- 0.116       74.9 +-18.45      77 Phosphorus
+-1.444 +- 0.175       75.9 +-23.16      82 Koper
+-1.579 +- 0.545       76.2 +-37.56     101 DHA.PLUS.DHASupp
+-1.664 +- 0.232       76.5 +-46.74      64 Fat
+-1.694 +- 0.716       76.6 +-48.47      11 Sx_Asthma
+-1.53  +- 0.369       77.3 +-33.64     124 sap.verhit
+-1.684 +- 0.326       78   +-53.42     121 peulvr.hummus
+-1.482 +- 0.222       78.1 +-27.68      43 Niezen
+-1.49  +- 0.199       78.2 +-29.07      36 Buikpijn
+-1.486 +- 0.176       79.4 +-27.42      89 VitB11
+-1.466 +- 0.163       80.2 +-23.76      86 VitB2
+-1.477 +- 0.204       80.3 +-25.23      91 VitC
+-1.488 +- 0.152       82.2 +-25.82      16 sIgE
+-1.506 +- 0.214       82.6 +-25.75      90 VitB12
+-1.673 +- 0.399       82.9 +-48.99     112 kaas.kwark
+-1.514 +- 0.209       83.2 +-27.78      69 Omega3
+-1.775 +- 0.605       83.5 +-52.03      81 Selenium
+-1.615 +- 0.289       84.5 +-42.74     128 snoep
+-1.591 +- 0.291       84.7 +-37.82     155 kleine.koek
+-1.72  +- 0.617       85.3 +-46.16      99 Omega6.PLUS.Omega6Supp
+-1.505 +- 0.201       85.8 +-22.1       60 Protein
+-1.926 +- 0.478       86.2 +-62.65     135 om6.olie
+-1.508 +- 0.183       86.4 +-22.4       38 Spugen
+-1.612 +- 0.31        86.6 +-39.19     161 groente.rauw
+-1.596 +- 0.281       87.1 +-36.3       96 Zinc.PLUS.ZincSupp
+-1.699 +- 0.457       87.3 +-47         18 SPT
+-1.588 +- 0.26        87.6 +-36.57      24 Dietitian
+-1.541 +- 0.254       88.1 +-27.9      149 gevuld.brood
+-1.551 +- 0.21        92.1 +-21.31      13 Sx_FoodAllergy
+-1.686 +- 0.64        92.3 +-33.3       97 Iron.PLUS.IronSupp
+-1.669 +- 0.393       93.9 +-39.53      75 Alcohol
+-1.602 +- 0.209       93.9 +-28.82      44 Conjunctivitis
+-1.575 +- 0.215       94.1 +-23.63      73 DHA
+-1.726 +- 0.592       95.1 +-38.92     125 fris.lim.sportdrank
+-1.686 +- 0.349       95.4 +-38.98     122 soep.zonder.peulvrucht
+-2.139 +- 1.316       96.7 +-48.14     100 EPA.PLUS.EPASupp
+-1.605 +- 0.24        97.5 +-23.5       94 VitD.PLUS.VitDSupp
+-1.626 +- 0.227       98.8 +-23.96      65 Saturatedfat
+-1.768 +- 0.377       99.4 +-42.36      29 Erytheem
+-1.649 +- 0.252      100.4 +-27.14      71 ALA
+-1.674 +- 0.335      100.6 +-29.09     146 wit.brood
+-1.652 +- 0.243      102   +-24.06      72 EPA
+-1.762 +- 0.404      102.7 +-37.86      19 CatSenspeanut
+-1.663 +- 0.252      102.9 +-24.07     143 leverpr.orgaanvl
+-1.699 +- 0.298      103.1 +-28.38      66 MonoUnsaturatedfat
+-1.819 +- 0.551      104.4 +-40        142 vleeswaren
+-1.733 +- 0.344      104.5 +-33.25     109 restgroep
+-1.724 +- 0.295      105.8 +-31.02     102 drinken
+-1.693 +- 0.247      106   +-22.43     152 vers.fruit
+-1.877 +- 0.732      106.8 +-37.92     156 cake.gr.koek
+-1.756 +- 0.335      107.2 +-30.65      41 Respiratoirereact
+-1.91  +- 0.743      108.6 +-37.86     139 gehakt
+-1.748 +- 0.323      108.8 +-28.49     137 mag.vis
+-2.129 +- 0.815      109.5 +-55.99      14 Familyhistoryatopy
+-1.794 +- 0.397      110.2 +-30.95     105 noten.snacks
+-1.848 +- 0.649      110.2 +-31.48     159 volk.graan
+-1.893 +- 0.436      110.2 +-41.52     115 zuivel.choco.dr
+-1.844 +- 0.456      110.6 +-34.57     133 marg.frituurvet
+-1.936 +- 0.605      112   +-38.09     150 diversen
+-1.775 +- 0.282      112.4 +-23.78      22 Ageofonsetallergydiagnosis
+-1.785 +- 0.322      112.6 +-23.71      85 VitB1
+-2.176 +- 0.868      113.1 +-52.24     157 ontbijtkoek.koekreep
+-1.797 +- 0.285      114.3 +-24.31       9 StartatopySx
+-1.941 +- 0.68       114.7 +-36.34       6 Siblings
+-1.989 +- 0.7        115.5 +-38.87     130 zoet.beleg
+-1.879 +- 0.356      117.7 +-30.31      28 Jeuk
+-1.911 +- 0.37       118.9 +-29.1      123 koffie.thee
+-2.093 +- 0.847      120.5 +-33.77     134 olijfolie
+-1.904 +- 0.311      120.8 +-24.22      23 Ageofonsetfoodallerdiagnosis
+-1.981 +- 0.442      121.6 +-31.48      21 Symptomseveritypeanut
+-1.968 +- 0.363      121.8 +-32.5      104 melkprod
+-1.92  +- 0.349      122.1 +-25.57      20 Peanutallergysymtpoms
+-1.94  +- 0.338      123.1 +-25.18     118 gefer.zuivel.hv.v
+-1.975 +- 0.28       123.9 +-31.39     136 saus.dres.kruidmeng
+-2.061 +- 0.484      124.3 +-37.75     145 volk.brood
+-2.081 +- 0.655      124.9 +-33.15     147 rest.brood
+-2.017 +- 0.339      125.8 +-31.09     107 vet.olie
+-1.951 +- 0.292      125.8 +-21.87     108 vleeswaren.gevog
+-2.066 +- 0.463      126.1 +-34.06     141 vlees
+-2.032 +- 0.433      126.3 +-28.31     116 ijs.milkshake
+-2.099 +- 0.644      127.9 +-29.45       5 ABrecently
+-2.099 +- 0.442      131.6 +-25.05     140 kip.gevogelte
+-2.174 +- 0.496      133   +-29.21      10 SxHayfever
+-2.135 +- 0.375      134   +-23.29      62 Mono.Disaccharides
+-2.281 +- 0.7        136.3 +-26.71     127 bon.choco.candy
+-2.238 +- 0.655      137.3 +-19.24       7 Pets
+-2.211 +- 0.361      138.9 +-18.47      25 Dietitiansinceonsetsympt
+-2.385 +- 0.571      139.1 +-32.49      17 arah2
+-2.361 +- 0.426      141.2 +-32.57      48 Hoesten
+-2.283 +- 0.325      142.1 +-20.07     126 water
+-2.474 +- 0.513      147.3 +-21.67     138 vet.vis
+

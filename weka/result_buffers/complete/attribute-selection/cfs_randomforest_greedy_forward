@@ -1,0 +1,78 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.AttributeSelectedClassifier -E "weka.attributeSelection.CfsSubsetEval -P 1 -E 1" -S "weka.attributeSelection.GreedyStepwise -T -1.7976931348623157E308 -N -1 -num-slots 1" -W weka.classifiers.trees.RandomForest -- -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31
+Instances:    65
+Attributes:   161
+              [list of attributes omitted]
+Test mode:    65-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+AttributeSelectedClassifier:
+
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Greedy Stepwise (forwards).
+	Start set: no attributes
+	Merit of best subset found:    0.677
+
+Attribute Subset Evaluator (supervised, Class (numeric): 26 ThresholdCumupeanutprotein):
+	CFS Subset Evaluator
+	Including locally predictive attributes
+
+Selected attributes: 8,12,13,27,33,35,45,63,73,113,135 : 11
+                     Daycare
+                     Sx_Eczema
+                     Sx_FoodAllergy
+                     Huidreacties
+                     Gastrointestinalereact
+                     Jeukmondkeel
+                     Loopneus
+                     Polysaccharides
+                     DHA
+                     kruid.ongemend
+                     om6.olie
+
+
+Header of reduced data:
+@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Remove-V-R8,12-13,27,33,35,45,63,73,113,135,26'
+
+@attribute Daycare numeric
+@attribute Sx_Eczema numeric
+@attribute Sx_FoodAllergy numeric
+@attribute Huidreacties numeric
+@attribute Gastrointestinalereact numeric
+@attribute Jeukmondkeel numeric
+@attribute Loopneus numeric
+@attribute Polysaccharides numeric
+@attribute DHA numeric
+@attribute kruid.ongemend numeric
+@attribute om6.olie numeric
+@attribute ThresholdCumupeanutprotein numeric
+
+@data
+
+
+Classifier Model
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1 -do-not-check-capabilities
+
+Time taken to build model: 0.02 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.6632
+Mean absolute error                      1.1761
+Root mean squared error                  1.8244
+Relative absolute error                 57.1676 %
+Root relative squared error             73.903  %
+Total Number of Instances               65     
+

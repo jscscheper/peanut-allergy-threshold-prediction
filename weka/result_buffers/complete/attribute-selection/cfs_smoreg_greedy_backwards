@@ -1,0 +1,185 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.AttributeSelectedClassifier -E "weka.attributeSelection.CfsSubsetEval -P 1 -E 1" -S "weka.attributeSelection.GreedyStepwise -B -T -1.7976931348623157E308 -N -1 -num-slots 1" -W weka.classifiers.functions.SMOreg -- -C 1.0 -N 0 -I "weka.classifiers.functions.supportVector.RegSMOImproved -T 0.001 -V -P 1.0E-12 -L 0.001 -W 1" -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007"
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31
+Instances:    65
+Attributes:   161
+              [list of attributes omitted]
+Test mode:    65-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+AttributeSelectedClassifier:
+
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Greedy Stepwise (backwards).
+	Start set: all attributes
+	Merit of best subset found:    0.517
+
+Attribute Subset Evaluator (supervised, Class (numeric): 26 ThresholdCumupeanutprotein):
+	CFS Subset Evaluator
+	Including locally predictive attributes
+
+Selected attributes: 7,8,12,13,16,27,29,30,31,33,35,36,37,38,41,42,43,44,45,48,61,63,66,69,72,73,78,81,90,106,113,115,119,132,133,135,138,139,142,143,144,156 : 42
+                     Pets
+                     Daycare
+                     Sx_Eczema
+                     Sx_FoodAllergy
+                     sIgE
+                     Huidreacties
+                     Erytheem
+                     Urticaria
+                     Zwelling
+                     Gastrointestinalereact
+                     Jeukmondkeel
+                     Buikpijn
+                     Misselijkheid
+                     Spugen
+                     Respiratoirereact
+                     Neusobstructie
+                     Niezen
+                     Conjunctivitis
+                     Loopneus
+                     Hoesten
+                     Carbohydrates
+                     Polysaccharides
+                     MonoUnsaturatedfat
+                     Omega3
+                     EPA
+                     DHA
+                     Iron
+                     Selenium
+                     VitB12
+                     zoetigheden
+                     kruid.ongemend
+                     zuivel.choco.dr
+                     noten.zaden
+                     halverine
+                     marg.frituurvet
+                     om6.olie
+                     vet.vis
+                     gehakt
+                     vleeswaren
+                     leverpr.orgaanvl
+                     beschuit
+                     cake.gr.koek
+
+
+Header of reduced data:
+@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Remove-V-R7-8,12-13,16,27,29-31,33,35-38,41-45,48,61,63,66,69,72-73,78,81,90,106,113,115,119,132-133,135,138-139,142-144,156,26'
+
+@attribute Pets numeric
+@attribute Daycare numeric
+@attribute Sx_Eczema numeric
+@attribute Sx_FoodAllergy numeric
+@attribute sIgE numeric
+@attribute Huidreacties numeric
+@attribute Erytheem numeric
+@attribute Urticaria numeric
+@attribute Zwelling numeric
+@attribute Gastrointestinalereact numeric
+@attribute Jeukmondkeel numeric
+@attribute Buikpijn numeric
+@attribute Misselijkheid numeric
+@attribute Spugen numeric
+@attribute Respiratoirereact numeric
+@attribute Neusobstructie numeric
+@attribute Niezen numeric
+@attribute Conjunctivitis numeric
+@attribute Loopneus numeric
+@attribute Hoesten numeric
+@attribute Carbohydrates numeric
+@attribute Polysaccharides numeric
+@attribute MonoUnsaturatedfat numeric
+@attribute Omega3 numeric
+@attribute EPA numeric
+@attribute DHA numeric
+@attribute Iron numeric
+@attribute Selenium numeric
+@attribute VitB12 numeric
+@attribute zoetigheden numeric
+@attribute kruid.ongemend numeric
+@attribute zuivel.choco.dr numeric
+@attribute noten.zaden numeric
+@attribute halverine numeric
+@attribute marg.frituurvet numeric
+@attribute om6.olie numeric
+@attribute vet.vis numeric
+@attribute gehakt numeric
+@attribute vleeswaren numeric
+@attribute leverpr.orgaanvl numeric
+@attribute beschuit numeric
+@attribute cake.gr.koek numeric
+@attribute ThresholdCumupeanutprotein numeric
+
+@data
+
+
+Classifier Model
+SMOreg
+
+weights (not support vectors):
+ +       0.0312 * (normalized) Pets
+ +       0.2855 * (normalized) Daycare
+ -       0.0546 * (normalized) Sx_Eczema
+ -       0.0492 * (normalized) Sx_FoodAllergy
+ +       0.0867 * (normalized) sIgE
+ -       0.0543 * (normalized) Huidreacties
+ -       0.1761 * (normalized) Erytheem
+ -       0.2619 * (normalized) Urticaria
+ +       0.1339 * (normalized) Zwelling
+ -       0.4654 * (normalized) Gastrointestinalereact
+ -       0.3919 * (normalized) Jeukmondkeel
+ +       0.1906 * (normalized) Buikpijn
+ -       0.0898 * (normalized) Misselijkheid
+ -       0.0453 * (normalized) Spugen
+ +       0.1137 * (normalized) Respiratoirereact
+ -       0.0068 * (normalized) Neusobstructie
+ -       0.0868 * (normalized) Niezen
+ +       0.2466 * (normalized) Conjunctivitis
+ -       0.4816 * (normalized) Loopneus
+ +       0.1583 * (normalized) Hoesten
+ -       0.1713 * (normalized) Carbohydrates
+ +       0.2505 * (normalized) Polysaccharides
+ -       0.1925 * (normalized) MonoUnsaturatedfat
+ -       0.1418 * (normalized) Omega3
+ -       0.0189 * (normalized) EPA
+ -       0.0239 * (normalized) DHA
+ +       0.0641 * (normalized) Iron
+ -       0.2331 * (normalized) Selenium
+ +       0.0503 * (normalized) VitB12
+ +       0.0078 * (normalized) zoetigheden
+ +       0.015  * (normalized) kruid.ongemend
+ -       0.135  * (normalized) zuivel.choco.dr
+ -       0.0984 * (normalized) noten.zaden
+ -       0.1652 * (normalized) halverine
+ +       0.0943 * (normalized) marg.frituurvet
+ -       0.5035 * (normalized) om6.olie
+ +       0.1409 * (normalized) vet.vis
+ -       0.0697 * (normalized) gehakt
+ +       0.008  * (normalized) vleeswaren
+ -       0.0752 * (normalized) leverpr.orgaanvl
+ +       0.1654 * (normalized) beschuit
+ +       0.0908 * (normalized) cake.gr.koek
+ +       0.8481
+
+
+
+Number of kernel evaluations: 2145 (99.36% cached)
+
+Time taken to build model: 0.47 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.5342
+Mean absolute error                      1.6205
+Root mean squared error                  2.303 
+Relative absolute error                 78.7699 %
+Root relative squared error             93.2891 %
+Total Number of Instances               65     
+
