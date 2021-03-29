@@ -1,0 +1,137 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.AttributeSelectedClassifier -E "weka.attributeSelection.CorrelationAttributeEval " -S "weka.attributeSelection.Ranker -T -1.7976931348623157E308 -N -1" -W weka.classifiers.functions.GaussianProcesses -- -L 1.0 -N 0 -K "weka.classifiers.functions.supportVector.PolyKernel -E 1.0 -C 250007" -S 1
+Relation:     final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Reorder-R1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,26-weka.filters.unsupervised.attribute.Remove-R10-11,13,31,33,39,45-46,48,53-56,58-weka.filters.unsupervised.attribute.Remove-R21,26,67,83,88,141-weka.filters.unsupervised.attribute.Remove-R80,105,126-weka.filters.unsupervised.attribute.Remove-R16,37,41-42,55-56,68,95,102,109-weka.filters.unsupervised.attribute.Remove-R2,54,95,98,110,113,116-weka.filters.unsupervised.attribute.Remove-R5,11,33,49,57,70,87-weka.filters.unsupervised.attribute.Remove-R2,10,54,69,84,88,95-weka.filters.unsupervised.attribute.Remove-R15,52,55,58,65-66,88,95,103-weka.filters.unsupervised.attribute.Remove-R19,23,30-31,41,54,61,68,70,79,87,95-weka.filters.unsupervised.attribute.Remove-R25,41,52-54,56,58,82-weka.filters.unsupervised.attribute.Remove-R24,39,50-weka.filters.unsupervised.attribute.Remove-R8,11,23,38,55,74-weka.filters.unsupervised.attribute.Remove-R8,16,33,41,63-64-weka.filters.unsupervised.attribute.Remove-R14,17-18,23,31,35,45,53-weka.filters.unsupervised.attribute.Remove-R1,17,36-weka.filters.unsupervised.attribute.Remove-R2,7,28,50-weka.filters.unsupervised.attribute.Remove-R11,20-21-weka.filters.unsupervised.attribute.Remove-R13,18,21,32,38-weka.filters.unsupervised.attribute.Remove-R17,27,33-weka.filters.unsupervised.attribute.Remove-R3,35-weka.filters.unsupervised.attribute.Remove-R18,27-weka.filters.unsupervised.attribute.Remove-R8,27-weka.filters.unsupervised.attribute.Remove-R7,28-weka.filters.unsupervised.attribute.Remove-R8,21-weka.filters.unsupervised.attribute.Remove-R4-5
+Instances:    32
+Attributes:   25
+              ABfirst3yrs
+              Pets
+              StartatopySx
+              Ageofonsetallergydiagnosis
+              Jeuk
+              Loopneus
+              Carbohydrates
+              Polysaccharides
+              Fat
+              Saturatedfat
+              Zinc
+              RAE
+              RAE.PLUS.RAESupp
+              Zinc.PLUS.ZincSupp
+              aard.gekookt
+              kaas.kwark
+              zuivel.choco.dr
+              bon.choco.candy
+              halverine
+              om6.olie
+              leverpr.orgaanvl
+              beschuit
+              appelmoes.fruitcon
+              groente.bereid
+              ThresholdCumupeanutprotein
+Test mode:    32-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+AttributeSelectedClassifier:
+
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Attribute ranking.
+
+Attribute Evaluator (supervised, Class (numeric): 25 ThresholdCumupeanutprotein):
+	Correlation Ranking Filter
+Ranked attributes:
+ 0.417    7 Carbohydrates
+ 0.351   22 beschuit
+ 0.343   12 RAE
+ 0.317   15 aard.gekookt
+ 0.308   23 appelmoes.fruitcon
+ 0.301   13 RAE.PLUS.RAESupp
+ 0.29    21 leverpr.orgaanvl
+ 0.287   16 kaas.kwark
+ 0.278    5 Jeuk
+ 0.268    8 Polysaccharides
+-0.272   18 bon.choco.candy
+-0.288   11 Zinc
+-0.288   14 Zinc.PLUS.ZincSupp
+-0.291   24 groente.bereid
+-0.292    2 Pets
+-0.296    3 StartatopySx
+-0.317    4 Ageofonsetallergydiagnosis
+-0.318   17 zuivel.choco.dr
+-0.328    6 Loopneus
+-0.348    1 ABfirst3yrs
+-0.36    10 Saturatedfat
+-0.365   20 om6.olie
+-0.373    9 Fat
+-0.374   19 halverine
+
+Selected attributes: 7,22,12,15,23,13,21,16,5,8,18,11,14,24,2,3,4,17,6,1,10,20,9,19 : 24
+
+
+Header of reduced data:
+@relation 'final_dataset-weka.filters.unsupervised.attribute.Remove-R1-weka.filters.unsupervised.attribute.StringToNominal-Rfirst-last-weka.filters.unsupervised.attribute.Remove-R168-weka.filters.unsupervised.attribute.NumericTransform-R30-Cjava.lang.Math-Mlog-weka.filters.unsupervised.attribute.Remove-R29-weka.filters.unsupervised.attribute.Remove-R26-28,30-31-weka.filters.unsupervised.attribute.Reorder-R1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,26-weka.filters.unsupervised.attribute.Remove-R10-11,13,31,33,39,45-46,48,53-56,58-weka.filters.unsupervised.attribute.Remove-R21,26,67,83,88,141-weka.filters.unsupervised.attribute.Remove-R80,105,126-weka.filters.unsupervised.attribute.Remove-R16,37,41-42,55-56,68,95,102,109-weka.filters.unsupervised.attribute.Remove-R2,54,95,98,110,113,116-weka.filters.unsupervised.attribute.Remove-R5,11,33,49,57,70,87-weka.filters.unsupervised.attribute.Remove-R2,10,54,69,84,88,95-weka.filters.unsupervised.attribute.Remove-R15,52,55,58,65-66,88,95,103-weka.filters.unsupervised.attribute.Remove-R19,23,30-31,41,54,61,68,70,79,87,95-weka.filters.unsupervised.attribute.Remove-R25,41,52-54,56,58,82-weka.filters.unsupervised.attribute.Remove-R24,39,50-weka.filters.unsupervised.attribute.Remove-R8,11,23,38,55,74-weka.filters.unsupervised.attribute.Remove-R8,16,33,41,63-64-weka.filters.unsupervised.attribute.Remove-R14,17-18,23,31,35,45,53-weka.filters.unsupervised.attribute.Remove-R1,17,36-weka.filters.unsupervised.attribute.Remove-R2,7,28,50-weka.filters.unsupervised.attribute.Remove-R11,20-21-weka.filters.unsupervised.attribute.Remove-R13,18,21,32,38-weka.filters.unsupervised.attribute.Remove-R17,27,33-weka.filters.unsupervised.attribute.Remove-R3,35-weka.filters.unsupervised.attribute.Remove-R18,27-weka.filters.unsupervised.attribute.Remove-R8,27-weka.filters.unsupervised.attribute.Remove-R7,28-weka.filters.unsupervised.attribute.Remove-R8,21-weka.filters.unsupervised.attribute.Remove-R4-5-weka.filters.unsupervised.attribute.Remove-V-R7,22,12,15,23,13,21,16,5,8,18,11,14,24,2-4,17,6,1,10,20,9,19,25'
+
+@attribute ABfirst3yrs numeric
+@attribute Pets numeric
+@attribute StartatopySx numeric
+@attribute Ageofonsetallergydiagnosis numeric
+@attribute Jeuk numeric
+@attribute Loopneus numeric
+@attribute Carbohydrates numeric
+@attribute Polysaccharides numeric
+@attribute Fat numeric
+@attribute Saturatedfat numeric
+@attribute Zinc numeric
+@attribute RAE numeric
+@attribute RAE.PLUS.RAESupp numeric
+@attribute Zinc.PLUS.ZincSupp numeric
+@attribute aard.gekookt numeric
+@attribute kaas.kwark numeric
+@attribute zuivel.choco.dr numeric
+@attribute bon.choco.candy numeric
+@attribute halverine numeric
+@attribute om6.olie numeric
+@attribute leverpr.orgaanvl numeric
+@attribute beschuit numeric
+@attribute appelmoes.fruitcon numeric
+@attribute groente.bereid numeric
+@attribute ThresholdCumupeanutprotein numeric
+
+@data
+
+
+Classifier Model
+Gaussian Processes
+
+Kernel used:
+  Linear Kernel: K(x,y) = <x,y>
+
+All values shown based on: Normalize training data
+
+Average Target Value : 0.6139136589022469
+Inverted Covariance Matrix:
+    Lowest Value = -0.23765603774226338
+    Highest Value = 0.8360046075200842
+Inverted Covariance Matrix * Target-value Vector:
+    Lowest Value = -0.2811275739790638
+    Highest Value = 0.2544058397417603
+ 
+
+
+Time taken to build model: 0 seconds
+
+=== Cross-validation ===
+=== Summary ===
+
+Correlation coefficient                  0.8167
+Mean absolute error                      0.9381
+Root mean squared error                  1.2129
+Relative absolute error                 54.3492 %
+Root relative squared error             57.4449 %
+Total Number of Instances               32     
+
