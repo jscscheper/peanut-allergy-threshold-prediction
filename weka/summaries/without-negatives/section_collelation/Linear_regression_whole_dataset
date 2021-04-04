@@ -150,7 +150,7 @@ Header of reduced data:
 
 @attribute Gender {male,female}
 @attribute ABfirst3yrs numeric
-@attribute Pets numeric
+@attribute Pets numericM5P combines a conventional decision tree with the possibility of linear regression functions at the nodes.
 @attribute Daycare numeric
 @attribute StartatopySx numeric
 @attribute Sx_Asthma numeric
@@ -258,7 +258,8 @@ ThresholdCumupeanutprotein =
      -0.019  * snoep +
      -0.1006 * halverine +
       0.0385 * marg.frituurvet +
-     -0.1122 * om6.olie +
+     -0.1122 * o
+Mean absolute error                      1.8771m6.olie +
       0.0086 * gehakt +
      -0.0043 * kip.gevogelte +
       0.0211 * leverpr.orgaanvl +

@@ -145,3 +145,15 @@ kable(whole.dataset.no.dose.cross,
   booktabs = T) %>%
   kable_styling(latex_options = "scale_down")
 ```
+
+# Performance with 32 cross validation and more numeric columns (nominal before)
+
+After analyzing the results and discussing these with each other, we found that because of the low amount of instances, cross-validation of 32 folds might increase the performances of the algorithms. Also some columns (mostly reactions of the patients) where still nominal while they actually represent a numeric class. In the results below these nominal attributes are transformed to numeric.
+
+Linear regression, SMOreg and Gaussian Processes perform much better after removing attributes.
+Algorithms which perform better but not great after the attribute selection: RandomForrest, M5P, REPTree, M5P Rules, 
+
+```{r}
+
+```
+
