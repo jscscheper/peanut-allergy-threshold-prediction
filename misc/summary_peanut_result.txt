@@ -1,0 +1,150 @@
+    Idnummer     StoolsampleBuf  SalivasampleBuf     Location         Gender           Age          AgegroupVCP       Delivery     Breastfeeding    ABfirst3yrs      ABrecently    
+ Min.   :1.100   Min.   :  0.0   Min.   :  0.00   Min.   :1.000   Min.   :1.000   Min.   :  7.00   Min.   :0.000   Min.   :1.000   Min.   :0.000   Min.   :0.000   Min.   :0.0000  
+ 1st Qu.:1.600   1st Qu.:  0.0   1st Qu.:  0.00   1st Qu.:1.000   1st Qu.:1.000   1st Qu.: 31.00   1st Qu.:1.000   1st Qu.:1.000   1st Qu.:0.500   1st Qu.:0.000   1st Qu.:0.0000  
+ Median :3.170   Median :  1.0   Median :  0.00   Median :3.000   Median :1.000   Median : 56.00   Median :1.000   Median :1.000   Median :4.000   Median :1.000   Median :0.0000  
+ Mean   :2.798   Mean   : 37.5   Mean   : 34.32   Mean   :2.492   Mean   :1.308   Mean   : 68.37   Mean   :1.531   Mean   :1.129   Mean   :4.091   Mean   :2.397   Mean   :0.2344  
+ 3rd Qu.:3.500   3rd Qu.:  1.0   3rd Qu.:  1.00   3rd Qu.:3.000   3rd Qu.:2.000   3rd Qu.: 98.00   3rd Qu.:2.000   3rd Qu.:1.000   3rd Qu.:7.500   3rd Qu.:6.000   3rd Qu.:0.0000  
+    Siblings           Pets           Daycare          AtopicSx  StartatopySx      SxHayfever       Sx_Asthma        Sx_Eczema      Sx_FoodAllergy   Familyhistoryatopy
+ Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :1   Min.   : 1.000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.000     
+ 1st Qu.:1.0000   1st Qu.:0.0000   1st Qu.:1.0000   1st Qu.:1   1st Qu.: 1.500   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:1.0000   1st Qu.:1.0000   1st Qu.:1.000     
+ Median :1.0000   Median :0.0000   Median :1.0000   Median :1   Median : 3.000   Median :0.0000   Median :0.0000   Median :1.0000   Median :1.0000   Median :2.000     
+ Mean   :0.7846   Mean   :0.4923   Mean   :0.9077   Mean   :1   Mean   : 5.857   Mean   :0.3594   Mean   :0.2923   Mean   :0.9077   Mean   :0.9692   Mean   :2.169     
+ 3rd Qu.:1.0000   3rd Qu.:0.0000   3rd Qu.:1.0000   3rd Qu.:1   3rd Qu.: 6.000   3rd Qu.:1.0000   3rd Qu.:1.0000   3rd Qu.:1.0000   3rd Qu.:1.0000   3rd Qu.:4.000     
+ Eliminationallergy      sIgE              arah2             SPT          CatSenspeanut Peanutallergysymtpoms Symptomseveritypeanut Ageofonsetallergydiagnosis
+ Min.   :1.000      Min.   :  0.3500   Min.   :  0.00   Min.   : 0.5530   Min.   :1     Min.   :0.000         Min.   :0.0000        Min.   : 1.000            
+ 1st Qu.:2.000      1st Qu.:  0.7325   1st Qu.:  1.06   1st Qu.: 0.8167   1st Qu.:2     1st Qu.:0.000         1st Qu.:0.0000        1st Qu.: 1.750            
+ Median :2.000      Median :  1.7350   Median : 32.50   Median : 1.2000   Median :2     Median :0.000         Median :0.0000        Median : 3.500            
+ Mean   :2.362      Mean   :  9.5218   Mean   :463.54   Mean   : 2.1824   Mean   :2     Mean   :1.726         Mean   :0.6735        Mean   : 6.133            
+ 3rd Qu.:3.000      3rd Qu.:  6.6250   3rd Qu.:999.00   3rd Qu.: 1.9636   3rd Qu.:2     3rd Qu.:1.750         3rd Qu.:1.0000        3rd Qu.: 6.000            
+ Ageofonsetfoodallerdiagnosis   Dietitian      Dietitiansinceonsetsympt OpenFCoutcome   DBPCFCoutcome     OutcomeFC     Thresholddose   ThresholdCumupeanutprotein Dosisherhaald   
+ Min.   : 1.00                Min.   :0.0000   Min.   : 0.00            Min.   :1.000   Min.   :1.000   Min.   :1.000   Min.   :2.000   Min.   :    4              Min.   :0.0000  
+ 1st Qu.: 9.00                1st Qu.:0.0000   1st Qu.: 3.50            1st Qu.:1.000   1st Qu.:1.000   1st Qu.:1.000   1st Qu.:5.000   1st Qu.:  468              1st Qu.:0.0000  
+ Median :12.00                Median :1.0000   Median : 9.00            Median :1.000   Median :2.000   Median :1.000   Median :6.000   Median :15000              Median :0.0000  
+ Mean   :22.77                Mean   :0.6769   Mean   :21.49            Mean   :1.442   Mean   :1.636   Mean   :1.492   Mean   :5.594   Mean   : 8098              Mean   :0.8965  
+ 3rd Qu.:33.00                3rd Qu.:1.0000   3rd Qu.:31.50            3rd Qu.:2.000   3rd Qu.:2.000   3rd Qu.:2.000   3rd Qu.:7.000   3rd Qu.:15000              3rd Qu.:0.0000  
+ DosisOpgegeten   Huidreacties        Jeuk           Erytheem        Urticaria         Zwelling      Overigehuidreact Gastrointestinalereact Zwellingtonggehemelte  Jeukmondkeel   
+ Min.   :1.000   Min.   :0.000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0        Min.   :0.0000         Min.   :0             Min.   :0.0000  
+ 1st Qu.:1.000   1st Qu.:0.000   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0        1st Qu.:0.0000         1st Qu.:0             1st Qu.:0.0000  
+ Median :1.000   Median :1.000   Median :0.0000   Median :0.0000   Median :0.0000   Median :0.0000   Median :0        Median :1.0000         Median :0             Median :0.0000  
+ Mean   :1.103   Mean   :0.875   Mean   :0.3125   Mean   :0.4062   Mean   :0.5312   Mean   :0.3438   Mean   :0        Mean   :0.9062         Mean   :0             Mean   :0.5312  
+ 3rd Qu.:1.000   3rd Qu.:1.250   3rd Qu.:0.0000   3rd Qu.:1.0000   3rd Qu.:1.0000   3rd Qu.:0.2500   3rd Qu.:0        3rd Qu.:1.0000         3rd Qu.:0             3rd Qu.:1.0000  
+    Buikpijn      Misselijkheid        Spugen          Diarree        Overigemaagdarmreact Respiratoirereact Neusobstructie       Niezen       Conjunctivitis      Loopneus     
+ Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.00000   Min.   :0            Min.   :0.0000    Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000  
+ 1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.00000   1st Qu.:0            1st Qu.:0.0000    1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.0000  
+ Median :0.0000   Median :0.0000   Median :0.0000   Median :0.00000   Median :0            Median :0.0000    Median :0.0000   Median :0.0000   Median :0.0000   Median :0.0000  
+ Mean   :0.5625   Mean   :0.1875   Mean   :0.2812   Mean   :0.03125   Mean   :0            Mean   :0.6562    Mean   :0.1562   Mean   :0.4242   Mean   :0.1562   Mean   :0.2121  
+ 3rd Qu.:1.0000   3rd Qu.:0.0000   3rd Qu.:0.0000   3rd Qu.:0.00000   3rd Qu.:0            3rd Qu.:1.0000    3rd Qu.:0.0000   3rd Qu.:0.0000   3rd Qu.:0.0000   3rd Qu.:0.0000  
+  Zwellingkeel Stridorheesheid    Hoesten       Moelijkslikken  Benauwdheid       Astmaaanval     Overigerespiratoirereact Cardiovascreact    Tachycardie   Slapworden   Hypotensie
+ Min.   :0     Min.   :0       Min.   :0.0000   Min.   :0      Min.   :0.00000   Min.   :0.0000   Min.   :0.0000           Min.   :0.00000   Min.   :0    Min.   :0    Min.   :0   
+ 1st Qu.:0     1st Qu.:0       1st Qu.:0.0000   1st Qu.:0      1st Qu.:0.00000   1st Qu.:0.0000   1st Qu.:0.0000           1st Qu.:0.00000   1st Qu.:0    1st Qu.:0    1st Qu.:0   
+ Median :0     Median :0       Median :0.0000   Median :0      Median :0.00000   Median :0.0000   Median :0.0000           Median :0.00000   Median :0    Median :0    Median :0   
+ Mean   :0     Mean   :0       Mean   :0.1562   Mean   :0      Mean   :0.09375   Mean   :0.0625   Mean   :0.0625           Mean   :0.03125   Mean   :0    Mean   :0    Mean   :0   
+ 3rd Qu.:0     3rd Qu.:0       3rd Qu.:0.0000   3rd Qu.:0      3rd Qu.:0.00000   3rd Qu.:0.0000   3rd Qu.:0.0000           3rd Qu.:0.00000   3rd Qu.:0    3rd Qu.:0    3rd Qu.:0   
+ Verminderdbewustzijn Acutegedragsverandering Overigecardiovasckl    VAR00006   Protein.1000kCal Carbohydrates.1000kCal Mono.Disaccharides.1000kCal Polysaccharides.1000kCal
+ Min.   :0            Min.   :0.00000         Min.   :0           Min.   : NA   Min.   :18.95    Min.   : 85.42         Min.   : 38.78              Min.   : 11.66          
+ 1st Qu.:0            1st Qu.:0.00000         1st Qu.:0           1st Qu.: NA   1st Qu.:28.85    1st Qu.:121.82         1st Qu.: 52.38              1st Qu.: 61.89          
+ Median :0            Median :0.00000         Median :0           Median : NA   Median :33.16    Median :133.52         Median : 64.90              Median : 69.23          
+ Mean   :0            Mean   :0.06061         Mean   :0           Mean   :NaN   Mean   :34.04    Mean   :133.41         Mean   : 64.64              Mean   : 68.53          
+ 3rd Qu.:0            3rd Qu.:0.00000         3rd Qu.:0           3rd Qu.: NA   3rd Qu.:39.45    3rd Qu.:144.33         3rd Qu.: 74.64              3rd Qu.: 76.20          
+  Fat.1000kCal   Saturatedfat.1000kCal MonoUnsaturatedfat.1000kCal Polyunsaturatedfat.1000kCal Linoleicacid.1000kCal Omega3.1000kCal  Omega6.1000kCal  omega6.omega3.ratio.1000kCal
+ Min.   :19.64   Min.   : 5.214        Min.   : 5.091              Min.   : 2.909              Min.   : 1.458        Min.   :0.0000   Min.   : 1.458   Min.   : 1.333              
+ 1st Qu.:30.05   1st Qu.:10.091        1st Qu.: 9.950              1st Qu.: 4.798              1st Qu.: 3.769        1st Qu.:0.5886   1st Qu.: 3.784   1st Qu.: 4.992              
+ Median :34.02   Median :12.337        Median :11.141              Median : 5.343              Median : 4.484        Median :0.7474   Median : 4.570   Median : 6.000              
+ Mean   :34.06   Mean   :12.710        Mean   :12.081              Mean   : 6.191              Mean   : 5.043        Mean   :0.8026   Mean   : 5.070   Mean   : 6.273              
+ 3rd Qu.:37.63   3rd Qu.:15.075        3rd Qu.:13.245              3rd Qu.: 7.544              3rd Qu.: 6.098        3rd Qu.:0.9434   3rd Qu.: 6.098   3rd Qu.: 7.044              
+  ALA.1000kCal     EPA.1000kCal       DHA.1000kCal      Dietaryfiber.1000kCal Alcohol.1000kCal  Calcium.1000kCal Phosphorus.1000kCal Iron.1000kCal    Magnesium.1000kCal
+ Min.   :0.0000   Min.   :0.000000   Min.   :0.000000   Min.   : 4.373        Min.   :0.00000   Min.   : 92.17   Min.   : 265.3      Min.   : 2.321   Min.   : 62.68    
+ 1st Qu.:0.5405   1st Qu.:0.006579   1st Qu.:0.000000   1st Qu.: 9.230        1st Qu.:0.00000   1st Qu.:319.49   1st Qu.: 536.8      1st Qu.: 4.407   1st Qu.:128.83    
+ Median :0.7273   Median :0.013004   Median :0.008467   Median :11.307        Median :0.00000   Median :406.25   Median : 639.4      Median : 5.405   Median :146.23    
+ Mean   :0.6948   Mean   :0.056449   Mean   :0.082894   Mean   :11.782        Mean   :0.06034   Mean   :428.53   Mean   : 635.4      Mean   : 5.645   Mean   :156.45    
+ 3rd Qu.:0.8666   3rd Qu.:0.062333   3rd Qu.:0.071238   3rd Qu.:13.592        3rd Qu.:0.00000   3rd Qu.:553.01   3rd Qu.: 713.9      3rd Qu.: 6.265   3rd Qu.:178.04    
+ Zinc.1000kCal   Selenium.1000kCal Koper.1000kCal   Iodine.1000kCal   RAE.1000kCal     VitB1.1000kCal   VitB2.1000kCal   VitB3.1000kCal   VitB6.1000kCal   VitB11.1000kCal 
+ Min.   :2.023   Min.   : 6.32     Min.   :0.3027   Min.   : 32.11   Min.   :  33.53   Min.   :0.2137   Min.   :0.2918   Min.   : 2.849   Min.   :0.2915   Min.   : 54.31  
+ 1st Qu.:3.658   1st Qu.:14.37     1st Qu.:0.5818   1st Qu.: 73.79   1st Qu.: 180.41   1st Qu.:0.3636   1st Qu.:0.4730   1st Qu.: 5.452   1st Qu.:0.5201   1st Qu.: 93.79  
+ Median :4.617   Median :19.28     Median :0.6375   Median : 85.52   Median : 286.45   Median :0.4572   Median :0.6233   Median : 6.265   Median :0.6612   Median :114.07  
+ Mean   :4.561   Mean   :19.71     Mean   :0.6502   Mean   : 89.66   Mean   : 383.07   Mean   :0.4645   Mean   :0.6531   Mean   : 6.876   Mean   :0.6769   Mean   :114.58  
+ 3rd Qu.:5.267   3rd Qu.:24.29     3rd Qu.:0.7152   3rd Qu.: 99.20   3rd Qu.: 467.27   3rd Qu.:0.5305   3rd Qu.:0.8382   3rd Qu.: 7.781   3rd Qu.:0.8014   3rd Qu.:136.89  
+ VitB12.1000kCal VitC.1000kCal     VitD.1000kCal     VitE.1000kCal       VAR00001   VitD.PLUS.VitDSupp.1000kCal RAE.PLUS.RAESupp.1000kCal Zinc.PLUS.ZincSupp.1000kCal
+ Min.   :0.000   Min.   :  5.045   Min.   : 0.0000   Min.   : 2.627   Min.   : NA   Min.   : 0.240              Min.   :  33.53           Min.   :2.720              
+ 1st Qu.:1.256   1st Qu.: 33.795   1st Qu.: 0.8333   1st Qu.: 3.809   1st Qu.: NA   1st Qu.: 1.277              1st Qu.: 179.24           1st Qu.:3.743              
+ Median :1.646   Median : 50.182   Median : 1.2836   Median : 4.726   Median : NA   Median : 4.143              Median : 285.20           Median :4.680              
+ Mean   :1.798   Mean   : 51.877   Mean   : 1.9946   Mean   : 4.956   Mean   :NaN   Mean   : 6.292              Mean   : 379.77           Mean   :4.971              
+ 3rd Qu.:2.221   3rd Qu.: 62.189   3rd Qu.: 1.9931   3rd Qu.: 5.848   3rd Qu.: NA   3rd Qu.: 9.422              3rd Qu.: 459.75           3rd Qu.:5.928              
+ Iron.PLUS.IronSupp.1000kCal Omega3.PLUS.Omega3Supp.1000kCal Omega6.PLUS.Omega6Supp.1000kCal EPA.PLUS.EPASupp.1000kCal DHA.PLUS.DHASupp.1000kCal    VAR00063    fishleanFFQ    
+ Min.   : 2.320              Min.   :  0.0000                Min.   :  1.460                 Min.   :  0.000           Min.   : 0.000            Min.   : NA   Min.   :0.6021  
+ 1st Qu.: 4.558              1st Qu.:  0.5775                1st Qu.:  3.770                 1st Qu.:  0.010           1st Qu.: 0.000            1st Qu.: NA   1st Qu.:2.1584  
+ Median : 5.855              Median :  0.7600                Median :  4.635                 Median :  0.010           Median : 0.010            Median : NA   Median :2.6588  
+ Mean   : 7.268              Mean   : 18.1824                Mean   :  9.024                 Mean   :  2.562           Mean   : 1.143            Mean   :NaN   Mean   :2.4635  
+ 3rd Qu.: 6.897              3rd Qu.:  1.0475                3rd Qu.:  6.303                 3rd Qu.:  0.060           3rd Qu.: 0.070            3rd Qu.: NA   3rd Qu.:3.1596  
+ fishmediumfatFFQ   fishfatFFQ         seafood          VAR00015   drinken.1000kCal groenten.1000kCal melk.en.melkproducten.1000kCal noten.zaden.snacks.1000kCal
+ Min.   :0.0000   Min.   :0.01867   Min.   :0.0000   Min.   : NA   Min.   :  0.00   Min.   : 0.000    Min.   : 0.000                 Min.   : 0.000             
+ 1st Qu.:0.0000   1st Qu.:0.11170   1st Qu.:0.1801   1st Qu.: NA   1st Qu.:  0.00   1st Qu.: 0.000    1st Qu.: 0.000                 1st Qu.: 0.000             
+ Median :0.0000   Median :0.14876   Median :0.2901   Median : NA   Median :  0.00   Median : 0.000    Median : 0.000                 Median : 0.000             
+ Mean   :0.4545   Mean   :0.17921   Mean   :0.4568   Mean   :NaN   Mean   : 22.58   Mean   : 3.226    Mean   : 8.389                 Mean   : 2.269             
+ 3rd Qu.:1.0000   3rd Qu.:0.19505   3rd Qu.:0.4673   3rd Qu.: NA   3rd Qu.:  0.00   3rd Qu.: 0.000    3rd Qu.: 0.000                 3rd Qu.: 1.268             
+ suiker.snoep.zoet.beleg.en.zoete.sauzen.1000kCal vetten.olien.en.hartige.sauzen.1000kCal vlees.vleeswaren.en.gevogelte.1000kCal restgroep.1000kCal
+ Min.   : 0.000                                   Min.   : 0.000                          Min.   : 0.000                         Min.   :  0.000   
+ 1st Qu.: 0.000                                   1st Qu.: 0.000                          1st Qu.: 0.000                         1st Qu.:  0.000   
+ Median : 0.000                                   Median : 0.000                          Median : 0.000                         Median :  2.828   
+ Mean   : 2.705                                   Mean   : 2.047                          Mean   : 4.663                         Mean   : 14.364   
+ 3rd Qu.: 2.167                                   3rd Qu.: 3.400                          3rd Qu.: 6.317                         3rd Qu.: 11.523   
+ gekookte.aardappelen.en.puree.1000kCal frites.en.gebakken.of.bewerkte.aardappelgerechten.1000kCal kaas.halfvolle.en.volle.kwark.1000kCal kruiden.en.specerijen.ongemend.1000kCal
+ Min.   : 0.00                          Min.   : 0.000                                             Min.   : 0.000                         Min.   :0.0000                         
+ 1st Qu.: 0.00                          1st Qu.: 0.000                                             1st Qu.: 0.000                         1st Qu.:0.0000                         
+ Median : 0.00                          Median : 0.000                                             Median : 4.507                         Median :0.0000                         
+ Mean   :14.72                          Mean   : 9.905                                             Mean   : 8.337                         Mean   :0.2050                         
+ 3rd Qu.:26.01                          3rd Qu.:16.468                                             3rd Qu.:12.132                         3rd Qu.:0.1633                         
+ verse.melk.en.melkdranken.halfvol.en.vol.1000kCal zuiveldrank.en.chocolademelk.1000kCal ijs.en.milkshake.1000kCal gefermenteerde.zuivel.excl.karnemelkse.pap.1000kCal
+ Min.   :   0.00                                   Min.   :  0.00                        Min.   : 0.000            Min.   :  0.00                                     
+ 1st Qu.:   0.00                                   1st Qu.:  0.00                        1st Qu.: 0.000            1st Qu.:  0.00                                     
+ Median :  17.41                                   Median :  0.00                        Median : 0.000            Median :  0.00                                     
+ Mean   :  89.30                                   Mean   : 10.55                        Mean   : 6.281            Mean   : 14.39                                     
+ 3rd Qu.: 128.21                                   3rd Qu.:  0.00                        3rd Qu.: 0.000            3rd Qu.:  0.00                                     
+ halfvolle.en.volle.gefermenteerde.zuivel.1000kCal noten.en.zaden.1000kCal chips.en.zoutjes.1000kCal peulvruchten.en.hummus.1000kCal soep.zonder.peulvruchten.1000kCal
+ Min.   :  0.00                                    Min.   : 0.0000         Min.   : 0.000            Min.   : 0.000                  Min.   : 0.000                   
+ 1st Qu.:  0.00                                    1st Qu.: 0.0000         1st Qu.: 0.000            1st Qu.: 0.000                  1st Qu.: 0.000                   
+ Median :  0.00                                    Median : 0.0000         Median : 0.000            Median : 0.000                  Median : 0.000                   
+ Mean   : 16.06                                    Mean   : 0.8829         Mean   : 1.234            Mean   : 2.268                  Mean   : 9.854                   
+ 3rd Qu.: 14.86                                    3rd Qu.: 0.0000         3rd Qu.: 0.000            3rd Qu.: 0.000                  3rd Qu.: 0.000                   
+ koffie.thee.1000kCal vruchten.en.groentensap.verhit.1000kCal frisdrank.limonade.en.sportdrank.1000kCal water.1000kCal   bonbons.chocolade.candybars.1000kCal snoep.1000kCal  
+ Min.   :  0.00       Min.   :  0.00                          Min.   :  0.00                            Min.   :   0.0   Min.   : 0.000                       Min.   : 0.000  
+ 1st Qu.:  0.00       1st Qu.:  0.00                          1st Qu.:  0.00                            1st Qu.: 127.6   1st Qu.: 0.000                       1st Qu.: 0.000  
+ Median :  0.00       Median :  0.00                          Median : 13.85                            Median : 231.9   Median : 0.000                       Median : 0.000  
+ Mean   : 40.87       Mean   : 24.51                          Mean   : 60.85                            Mean   : 283.8   Mean   : 2.408                       Mean   : 2.343  
+ 3rd Qu.: 58.52       3rd Qu.: 25.75                          3rd Qu.: 74.70                            3rd Qu.: 377.0   3rd Qu.: 2.927                       3rd Qu.: 2.742  
+ suiker.1000kCal  zoet.beleg.1000kCal boter.1000kCal   halvarine.1000kCal margarine.bak.en.braad.vloeibaar.frituurvet.1000kCal olijfolie.1000kCal omega.6.rijke.olie.1000kCal
+ Min.   : 0.000   Min.   : 0.000      Min.   : 0.000   Min.   : 0.00      Min.   : 0.0000                                      Min.   : 0.0000    Min.   : 0.0000            
+ 1st Qu.: 0.000   1st Qu.: 2.745      1st Qu.: 0.000   1st Qu.: 0.00      1st Qu.: 0.0000                                      1st Qu.: 0.0000    1st Qu.: 0.0000            
+ Median : 0.000   Median : 9.091      Median : 0.000   Median : 0.00      Median : 0.0000                                      Median : 0.3937    Median : 0.0000            
+ Mean   : 1.731   Mean   : 8.737      Mean   : 2.151   Mean   : 1.19      Mean   : 0.7892                                      Mean   : 1.6566    Mean   : 0.4953            
+ 3rd Qu.: 1.376   3rd Qu.:12.577      3rd Qu.: 2.422   3rd Qu.: 0.00      3rd Qu.: 0.4541                                      3rd Qu.: 2.3385    3rd Qu.: 0.0000            
+ saus.jus.dressing.kruidenmengsel.1000kCal magere.vis.1000kCal vette.vis.1000kCal gehakt.1000kCal  kip.en.gevogelte.1000kCal vlees.1000kCal  vleeswaren.1000kCal
+ Min.   : 0.0000                           Min.   : 0.000      Min.   : 0.000     Min.   : 0.000   Min.   :  0.000           Min.   : 0.00   Min.   : 0.000     
+ 1st Qu.: 0.0000                           1st Qu.: 0.000      1st Qu.: 0.000     1st Qu.: 0.000   1st Qu.:  0.000           1st Qu.: 0.00   1st Qu.: 0.000     
+ Median : 0.0000                           Median : 0.000      Median : 0.000     Median : 0.000   Median :  0.000           Median : 0.00   Median : 2.487     
+ Mean   : 2.7817                           Mean   : 1.926      Mean   : 5.155     Mean   : 4.985   Mean   :  9.345           Mean   : 7.35   Mean   : 6.767     
+ 3rd Qu.: 0.9892                           3rd Qu.: 0.000      3rd Qu.: 5.305     3rd Qu.: 8.203   3rd Qu.:  9.335           3rd Qu.:12.54   3rd Qu.: 8.501     
+ leverproducten.orgaanvlees.1000kCal beschuit.knackebrod.crackers.ed.1000kCal volkorenbrood.1000kCal wit.brood.1000kCal bruin.meergranen.rest.brood.1000kCal croissants.1000kCal
+ Min.   : 0.000                      Min.   : 0.000                           Min.   : 0.00          Min.   : 0.000     Min.   : 0.000                       Min.   : 0.000     
+ 1st Qu.: 0.000                      1st Qu.: 0.000                           1st Qu.: 0.00          1st Qu.: 0.000     1st Qu.: 0.000                       1st Qu.: 0.000     
+ Median : 0.000                      Median : 0.000                           Median :21.27          Median : 8.231     Median : 0.000                       Median : 0.000     
+ Mean   : 1.625                      Mean   : 2.303                           Mean   :27.51          Mean   :16.458     Mean   :10.704                       Mean   : 2.942     
+ 3rd Qu.: 0.000                      3rd Qu.: 2.820                           3rd Qu.:49.90          3rd Qu.:30.441     3rd Qu.: 8.638                       3rd Qu.: 0.000     
+ brood.met.rozijnen.of.andere.vulling.1000kCal diversen.1000kCal eieren.1000kCal  vers.fruit.1000kCal appelmoes.en.fruitconserven.1000kCal gedroogd.fruit.1000kCal
+ Min.   :  0.000                               Min.   : 0.0000   Min.   : 0.000   Min.   :  0.00      Min.   : 0.00                        Min.   : 0.000         
+ 1st Qu.:  0.000                               1st Qu.: 0.0000   1st Qu.: 0.000   1st Qu.: 62.32      1st Qu.: 0.00                        1st Qu.: 0.000         
+ Median :  0.000                               Median : 0.0000   Median : 0.000   Median :107.96      Median : 0.00                        Median : 0.000         
+ Mean   :  5.886                               Mean   : 0.6035   Mean   : 5.085   Mean   :108.17      Mean   : 3.81                        Mean   : 2.304         
+ 3rd Qu.:  0.000                               3rd Qu.: 0.0000   3rd Qu.: 1.316   3rd Qu.:144.03      3rd Qu.: 0.00                        3rd Qu.: 3.636         
+ kleine.koekjes.en.biscuits.1000kCal cake.en.grote.koeken.1000kCal ontbijtkoek.en.koekrepen.1000kCal ontbijtgranen.zonder.havermout.1000kCal volk.granen.en.bindmiddel.1000kCal
+ Min.   : 0.000                      Min.   : 0.000                Min.   :  0.000                   Min.   : 0.000                          Min.   :  0.00                    
+ 1st Qu.: 0.000                      1st Qu.: 0.000                1st Qu.:  0.000                   1st Qu.: 0.000                          1st Qu.: 11.19                    
+ Median : 3.137                      Median : 0.000                Median :  0.000                   Median : 0.000                          Median : 27.94                    
+ Mean   : 5.116                      Mean   : 4.054                Mean   :  4.896                   Mean   : 6.116                          Mean   : 29.64                    
+ 3rd Qu.: 7.568                      3rd Qu.: 6.871                3rd Qu.:  0.000                   3rd Qu.:10.417                          3rd Qu.: 42.57                    
+ bereide.groente.1000kCal rauwe.groente.olijven.1000kCal
+ Min.   :  0.00           Min.   :  0.00                
+ 1st Qu.: 11.13           1st Qu.:  0.00                
+ Median : 33.15           Median : 12.26                
+ Mean   : 40.46           Mean   : 24.89                
+ 3rd Qu.: 57.39           3rd Qu.: 41.75        
