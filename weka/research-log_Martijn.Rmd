@@ -182,9 +182,23 @@ kable(twentyone.attributes,
 
 Removing two more attributes, leaving a total of 21, for most algorithms doesn't improve the performance any further. However, this is not the case for SMOreg. Notice it went up from a correlation coefficient of 0.78 in the table with 25 attributes to 0.82 in our latest table above. Also the error measures have decreased, but they are still higher in comparison with GaussianProcesses, which yielded a slightly lower performaced with 21 attributes compared to 25 attributes.  
 
-# TO DO:
+# CfsSubsetEval whole dataset 
 
-## CfsSubsetEval whole dataset 
+## Forward 
+
+Because forward and backward CfsSubsetEval returned the exact same subsets of attributes, only one table is shown in this part. If we look at the table, we can see that SMOreg yields the highest correlation coefficient accompanied with the lowest error measures so far for the positive provocations. The MultilayerPerceptron also returns a better performance compared to the 21 and 25 attribute datasets. Besides the aforementioned algorithms, the remaining algorithms again are not delivering a good result. The following question may rise: What if we tweak the paramenters of the CfsSubsetEval, does it yield even better results? This might be worth looking into in the next part of the project.
+
+```{r}
+CfsSubsetEval.fw.bw <- read.csv("summaries/without-negatives/CfsSubsetEval/CfsSubsetEval_forward_backward.csv", sep = ";")
+CfsSubsetEval.fw.bw<- CfsSubsetEval.fw.bw[order(CfsSubsetEval.fw.bw[,2], decreasing = TRUE),]
+row.names(CfsSubsetEval.fw.bw) <- NULL
+
+kable(CfsSubsetEval.fw.bw,
+  caption = "Base performance of a dataset yielded with the help of CfsSubsetEval (forward and backward) on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
 
 # Horizontal barplots showing a decrease in the error rate of the algorithms after attribute selection
 
