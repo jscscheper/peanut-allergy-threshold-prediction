@@ -1,12 +1,11 @@
 ---
-title: "Sprint 2 research log"
+title: "Attribute Selection Research Log"
 author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
 date: "`r Sys.Date()`"
 output:
   pdf_document:
     fig_caption: yes
   word_document: default
-header-includes: \usepackage{placeins}
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
@@ -14,7 +13,7 @@ knitr::opts_chunk$set(message=FALSE, warning=FALSE)
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
-knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
+knitr::include_graphics('../misc/woman-saying-no-to-peanuts.jpg')
 ```
 
 \newpage
@@ -23,21 +22,19 @@ knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
 
 \newpage
 # Description
-In this research log, we - Dennis and Martijn - will present and discuss results gathered from machine learning algorithms. The main purpose of this log is to give more insight into why and how we made choices regarding which algorithms we have chosen, why certain attributes/features were removed, and more. We try to be as detailed as possible so our research can be reproduced as well. Martijn explored a version of the dataset with only positive provocations, whereas Dennis researched on the initial dataset - both positive and negative provocations included.
+In this research log, we will present and discuss results gathered from machine learning algorithms. The main purpose of this log is to give more insight into why and how we made choices regarding which algorithms we have chosen, why certain attributes/features were removed, and more. We try to be as detailed as possible so our research can be reproduced as well. Martijn explored a version of the dataset with only positive provocations, whereas Dennis researched on the initial dataset, consisting of both positive and negative provocations.
 
 # Final, cleaned dataset and next steps
-This log has been established since the start of Sprint 2. The goal of Sprint 1 was to construct an Exploratory Data Analysis (EDA) to give insight into the data structure, distribution, and correlation. We also filled up missing values and removed many attributes that were redundant and did not contribute to our research goals. We now have a cleaner dataset as a result of this process. Some attributes still contain NA values but most have been filled up. The number of attributes is still relatively high (168) compared to the number of instances (65). This imbalance can cause problems regarding the performance and potential of overfitting to our model. Therefore, we are going to look at the base performance of algorithms per subgroup. This means that we will take a look at the food intake and patient characteristics separately. Besides, we take a more in-depth review of every attribute in the peanut dataset. Having too many attributes can also harm the outcome and performance of our model.
+This log has been established since the start of Sprint 2. The goal of Sprint 1 was to construct an Exploratory Data Analysis (EDA) to give insight into the data structure, distribution, and correlation. We also filled up missing values and removed many attributes that were redundant and did not contribute to our research goals. We now have a cleaner dataset as a result of this process. Some attributes still contain NA values but most have been filled up. The number of attributes is still relatively high (160) compared to the number of instances (65). This imbalance can cause problems regarding the performance and potential of overfitting to our model. Therefore, we are going to look at the base performance of algorithms per subgroup. This means that we will take a look at the food intake and patient characteristics separately. Besides, we take a more in-depth review of every attribute in the peanut dataset. Having too many attributes can also harm the outcome and performance of our model.
 
-Our initial research goal was to research a relationship between patient characteristics, the makeup of a patient's microbiome, and their food intake on the response threshold. Since the microbiome data is a separate dataset with only results from 35 patients - with just 15 being positive provocations - the research for this is going to be scheduled to a later date. The arbitrary number set for negative provocations is much higher than for positive provocations. 15.000 to be exact, whereas most positive provocations range between 4 and 4000 mg peanut protein. The inclusion of almost half of our data points being 15.000 mg peanut protein can have serious effects on the outcome of our model. Therefore, we are also looking what the effects of the inclusion and exclusion of negative provocations are on the performance of algorithms.
+Our initial research goal was to research a relationship between patient characteristics, the makeup of a patient's microbiome, and their food intake on the response threshold. Since the microbiome data is a separate dataset with only results from 35 patients - with just 15 being positive provocations - the research on this segment is going to be scheduled to a later date. The arbitrary number set for negative provocations is much higher than for positive provocations. 15.000 to be exact, whereas most positive provocations range between 4 and 4000 mg peanut protein. The inclusion of almost half of our data points being 15.000 mg peanut protein can have serious effects on the outcome of our model. Therefore, we are also looking what the effects of the inclusion and exclusion of negative provocations are on the performance of algorithms.
 
-Since the response threshold is a numeric attribute, the most logical model type would be a regression. However, if the results of regression do not suit our research goals, we still have other options; such as classification between negative and positive provocations or predicting the class of the response threshold, which is included in the ThresholdDosis attribute and ranges from 1 to 8. Although the negative provocations in this attribute have not been filled in. The ThresholdDosis can be predicted through classification or regression, but the latter one has the benefit of the doubt.
+[...] Regressie en ibk en log transformed
 
-We frequently mention the "base performance" of algorithms. With this we mean the standard configuration of parameters of all algorithms as they are calibrated in Weka. We do not explore any optimization techniques of the performance of algorithms in this research log. This can be a goal of another Sprint period. It is essential to explore the base performance of a certain set of algorithms first.
+We frequently mention the "base performance" of algorithms. With this we mean the standard configuration of parameters of all algorithms as they are calibrated in Weka. We do not explore any optimization techniques of the performance of algorithms in this research log. This can be a goal of another Sprint period. It is essential to explore the base performance of a certain set of algorithms first. 
 
 \newpage
 # Predicting negative and positive provocations
-
-
 In this section, we will take a look at the base performance on predicting which type of provocation a patient endures. This is not necessarily the main goal, as that is predicting the response threshold. However, understanding the differences between provocation types can help with making a choice surrounding the involvement of the negatives. The negative provocations contain a large number of missing values and have arbitrary valuations in some attributes. In addition, negatives have no cause for our research goals, as that is predicting the height of the response threshold. Negatives do not contribute to that goal and can harm the performance of our model. However, they can function as a control group. Deciding on whether to take these instances along is essential.  
 
 \newpage
@@ -48,6 +45,7 @@ We first take a look at the food intake subgroup, just as we did in previous sec
 library(ggplot2)
 library(dplyr)
 library(gridExtra)
+library(kableExtra)
 
 prov.food.intake <- read.csv("summaries/complete/provocation-foodintake.csv", sep = ";")
 
@@ -179,6 +177,91 @@ We now observe tables 5 and 6, which depict the training and cross-validated res
 
 Candidates for a final model are something that is still up for debate. Something worth mentioning is that we still have the ThresholdDosis attribute included in all of these datasets. This attribute is correlated with the class variable as it consists of valuations that represent a range of values in the Thresholdcumupeanutprotein. For example, a value of 4 mg peanut would fall into the 1 category in the ThresholdDosis attribute. This correlation can have an unintentional effect on the outcome of a prediction made by an algorithm. Therefore, we are going to discuss all subgroups again with the exclusion of this and similar attributes.
 
+## Base performance on positive provocations - food intake (martijn)
+In this section, we start with exploring base performance of algorithms on the food intake subgroup. To get a picture of the set of algorithms that are a good fit, we tried as many algorithms as possible. These algorithms include: DecisionStump, GaussianProcesses, IBk, LinearRegression, M5, M5P, MultiLayerPerceptron, RandomForest, RandomTree, REPTree, SMOreg and, to determine a baseline performance as a benchmark for other models, ZeroR. We preformed all algorithms with base settings and on both the training set and cross-validation. For summarizing the results gathered from all algorithms involved, we observed the correlation coefficient, the mean absolute error, the root mean squared error, the realtive absolute error and the root relative squared error. As we only have 65 instances, the run time is not really an issue; most algorithms have a run time below 10 seconds, whereas some may be in reach of 120 seconds per fold.
+
+```{r}
+library(kableExtra)
+library(dplyr)
+
+food.intake.training <- read.csv("summaries/without-negatives/food-intake-training.csv", sep = ";")
+food.intake.cross <- read.csv("summaries/without-negatives/food-intake-cross.csv", sep = ";")
+food.intake.training <- food.intake.training[order(food.intake.training[,2], decreasing = TRUE),]
+food.intake.cross <- food.intake.cross[order(food.intake.cross[,2], decreasing = TRUE),]
+row.names(food.intake.training) <- NULL
+row.names(food.intake.cross) <- NULL
+
+kable(food.intake.training,
+  caption = "Base performance of food intake on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+First let us take a look at table 1, which holds the results of the training dataset. Notice a high correlation coefficient for the algorithms RandomTree until MultilayerPerceptron. The high performance of these algorithms can be explained focusing on the amount of attributes instances of the dataset. There are way more attributes than instances; causing a high correlation for these datasets. Table 2, however, depicts the cross-validation performance of the same algorithms but showing lower performance for each model and even negative correlation coefficients. The error measures in this table are high for each model. For this research the model we would like to use is Linear regression. As one can see it performs badly using the food intake data (Correlation coefficient of -0.2062), cross-validated. Hopefully using attribute selecting in the next section exploring multiple models, the values improve and a trustworthy model predicting the ThresholdCumuprotein more precise.
+
+```{r}
+kable(food.intake.cross,
+  caption = "Base performance of food intake on
+  predicting ThresholdCumupeanutprotein, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Next, the same process is performed again, only now not the food intake data but the patient characteristics data is used to fit the models we earlier saw in table 1 and 2. The trend we found analyzing table 1 and 2 is also present when analyzing table 3 and 4. Table 3 shows the training which performs very well on the patient characteristics data. The cross-validated data in table 4 performs worse than the trained data, but performs better comparing it to the cross-validated data of the food-intake data in table 2. Linear regression, the model we aim for to use during this project, has a correlation coefficient of 0.6883, but also yields an relative absolute error of approximately 80%. 
+
+```{r}
+patient.char.training <- read.csv("summaries/without-negatives/patient-char-training.csv", sep = ";")
+patient.char.cross <- read.csv("summaries/without-negatives/patient-char-cross.csv", sep = ";")
+patient.char.training <- patient.char.training[order(patient.char.training[,2], decreasing = TRUE),]
+patient.char.cross <- patient.char.cross[order(patient.char.cross[,2], decreasing = TRUE),]
+row.names(patient.char.training) <- NULL
+row.names(patient.char.cross) <- NULL
+
+kable(patient.char.training,
+  caption = "Base performance of patient characteristics on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+```{r}
+kable(patient.char.cross,
+  caption = "Base performance of patient characteristics on
+  predicting ThresholdCumupeanutprotein, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Besides analyzing the food-intake data and the patient characteristics, it is also useful to yield the performance of the different algorithms as we have seen before on the patient characteristics and the food-intake data. This is depicted in table 5 and 6. As one might expected, using the training data the performance of most algorithms is good. Table 5 shows good results until ZeroR, with a correlation coefficient of 0.6770. Table 6 which yields the output of the cross-validated data shows two average performing algorithms, M5Rules and M5P. Linear regression performs porely, having a correlation coefficient of 0.1545.     
+
+```{r}
+whole.dataset.training <- read.csv("summaries/without-negatives/whole-dataset-training.csv", sep = ";")
+whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";")
+whole.dataset.training <- whole.dataset.training[order(whole.dataset.training[,2], decreasing = TRUE),]
+whole.dataset.cross <- whole.dataset.cross[order(whole.dataset.cross[,2], decreasing = TRUE),]
+row.names(whole.dataset.training) <- NULL
+row.names(whole.dataset.cross) <- NULL
+
+
+kable(whole.dataset.training,
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein, training",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+```{r}
+kable(whole.dataset.cross,
+  caption = "Base performance of whole dataset on
+  predicting ThresholdCumupeanutprotein, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Taking the performances of the tables above in account, the question which algorithm to chose is still a quit tricky one. What can be concluded is that there are certain models which perform very poorly throughout each dataset used. These are the MultilayerPerceptron, REPTree, ZeroR and RandomTree. According to the positive provocation instances it is wise to drop these models before starting the attribute selection using multiple models. 
+
+
 \newpage
 # Performance without correlated attributes
 In this section, we are going to look at the performance of the algorithms without the attributes ThresholdDosis, DosisHerhaald, OpenFCoutcome, DBPCFCoutcome, OutcomeFC and Dosisopgegeten. As we have discussed before, this attribute has a great correlation and in some way, depicts the same information as ThresholdCumupeanutprotein. This can help the algorithm to make a good prediction, only based on this single attribute. This can be dangerous for the validity of the performance of the algorithms. Without the inclusion of this attribute, the results can be more trustworthy, as algorithms need to base their predictions on other attributes than one that is strongly correlated with the class variable. We perform cross-validation with 65 runs, which can be referred to as the leave-one-out method. Since the training dataset predicts everything perfectly, we are not performing these again.
@@ -233,6 +316,38 @@ kable(whole.dataset.thres,
 ```
 
 We now observe table 12. Here, the performance of the whole dataset is depicted. The performance compared to the inclusion of the attribute ThresholdDosis, and the other highly correlated attributes is worse, just as we saw in the patient characteristics subgroup. However, with the inclusion of the patient characteristics, the overall performance is better than on the food intake subgroup alone. We see a reoccurring trend in which algorithms have the worst and best results. LinearRegression has now   a 0,54 correlation coefficient. The best-performing algorithm is DecisionTable with a correlation coefficient of 0,58, followed by M5Rules with a score of 0,53. The error rates are higher than in comparison with the patient characteristics subgroup, but still performs better than the food intake subgroup alone. Most of the error rates stay below 90%, which is still a high error rate. An attribute selection may improve these rates.
+
+
+# Performance without ThresholdDosis (martijn)
+In this section, we are going to look at the performance of the algorithms without the attribute ThresholdDosis. As we have discussed before, this attribute has a great correlation and in some way, depicts the same information as ThresholdCumupeanutprotein. This can help the algorithm to make a good prediction, only based on this single attribute. This can be dangerous for the validity of the performance of the algorithms. Without the inclusion of this attribute, the results can be more trustworthy, as algorithms need to base their predictions on other attributes than one that is strongly correlated with the class variable.
+
+As discussed, we are excluding the RandomTree, MultilayerPerceptron, and REPTree from the set of algorithms we are going to look at. For the results without the ThresholdDosis we will again took into the performance of the algorithms when cross-validating. The ThresholdDosis is not present in the food-intake dataset, therefore only the patient characteristics dataset and the whole dataset are shown below.
+
+```{r}
+patient.char.no.dose.cross <- read.csv("summaries/without-negatives/without-thresholddosis/patient-char-cross.csv", sep = ";")
+patient.char.no.dose.cross <- patient.char.no.dose.cross[order(patient.char.no.dose.cross[,2], decreasing = TRUE),]
+row.names(patient.char.no.dose.cross) <- NULL
+
+kable(patient.char.no.dose.cross,
+  caption = "Base performance of the patient characteristics on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+
+```
+Analyzing table 7 we see a dramatic decrease in the performance of the algorithms. As mentioned before, the ThresholdDosis removed from the dataset and the ThresholdCumupeanutprotein value depict the same information, only different scaled. Because both attributes correlate great with respect to each other, logically the performance decreases when removing the ThresholdDosis. A similar trend can be observed in table 8, where the whole dataset, again without the ThresholdDosis can ben seen. The main focus after the poor results of the base performance of the algorithms will be attribute selection. Removing certain attributes from the dataset might improve the performance of the algorithms and as we especially hope the performance of linear regression, which we still aim te use. 
+
+```{r}
+whole.dataset.no.dose.cross <- read.csv("summaries/without-negatives/without-thresholddosis/whole-dataset-cross.csv", sep = ";")
+whole.dataset.no.dose.cross <- whole.dataset.no.dose.cross[order(whole.dataset.no.dose.cross[,2], decreasing = TRUE),]
+row.names(whole.dataset.no.dose.cross) <- NULL
+
+kable(whole.dataset.no.dose.cross,
+  caption = "Base performance of the whole dataset on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
 
 \newpage
 # Attribute selection
@@ -307,6 +422,42 @@ grid.arrange(twenty.eight.plot)
 
 The table [number] depicts the outcomes of performances of all involved algorithms on a set of 28 attributes. As we compare these outcomes to that of 34 attributes, we see that some algorithms' performance have enhanced but some have faltered. For instance, the MultilayerPerceptron had a relative absolute error rate of 58,85% on 34 attributes and now scores 68,39%; a significant rise in error rate. RandomForest performed slightly better than before, having a correlation coefficient of 0,75 instead of 0,73. But this is not a significant rise in performance. If we would remove more attributes, which is something we did, we see a further decrease in performance of almost every algorithm. That is why we decided to stop here and explore other evaluator to find a potentially reduced combination of attributes that performed better. Thus far, 28 attributes seems to be the best combination. In figure [number] we once more see the range in which attributes are removed, which lay between the red lines. Only one red line has moved in comparison with 34 attributes, from -0.20 to -0.25 correlation with the class variable.
 
+# Atrribute selection using CorrelationEval (martijn)
+
+To improve the results from the table above, which yields bad performances for most algorithms, the CorrelationAttributeEval section of Weka is used selecting attributes correlating the most with the class attribute. The table below shows the the improvement of the algorithms after removing a considerable amount of attributes.
+
+## 25 attributes 
+
+```{r}
+twentyfive.attributes <- read.csv("summaries/without-negatives/top_2_datasets/25_attributes.csv", sep = ";")
+twentyfive.attributes <- twentyfive.attributes[order(twentyfive.attributes[,2], decreasing = TRUE),]
+row.names(twentyfive.attributes) <- NULL
+
+kable(twentyfive.attributes,
+  caption = "Base performance of a dataset after attribute selection using the CorrelationAttributeEvel option in Weka on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Scaling down the dataset to 25 attributes improves the performance of the algorithms by quit a margin. GaussianProcesses performs best when considering the correlation coefficient and the relative absolute error. Decreasing the amount of attributes yields a promising result when looking at the performance of the algorithms. A top four algorithms can be interpreted form the table: GaussianProcesses, SMOreg, LinearRegression and MultilayerPerceptron. The outlier is this set is the MultilayerPerceptron because it yields error measures which are around twice as large as the other three algorithms in the top four. For further research it might be interesting to find out what the reason is this high error rate is. 
+
+# 21 attributes
+
+```{r}
+twentyone.attributes <- read.csv("summaries/without-negatives/top_2_datasets/21_attributes.csv", sep = ";")
+twentyone.attributes <- twentyone.attributes[order(twentyone.attributes[,2], decreasing = TRUE),]
+row.names(twentyone.attributes) <- NULL
+
+kable(twentyone.attributes,
+  caption = "Base performance of a dataset after attribute selection using the CorrelationAttributeEvel option in Weka on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Removing two more attributes, leaving a total of 21, for most algorithms doesn't improve the performance any further. However, this is not the case for SMOreg. Notice it went up from a correlation coefficient of 0.78 in the table with 25 attributes to 0.82 in our latest table above. Also the error measures have decreased, but they are still higher in comparison with GaussianProcesses, which yielded a slightly lower performaced with 21 attributes compared to 25 attributes.  
+
 \newpage
 ## CfsSubsetEval
 The CfsSubsetEval evaluates a subset attributes by their degree of redundancy between each attribute. Here, the height of correlation between the class variable while having low correlation between other attributes is preferred. For example, the ThresholdDosis attribute, which had a high correlation with the class variable but also with other attributes related to the test that determined the response threshold of a provocation. These attributes would be deemed unfavorable to keep. The direction of which the evaluator can be changed upon request. We tested with the forward and the backwards directions on the whole dataset. The backwards method seems to be more trustworthy as this direction ..., whereas the forward direction works quicker but less accurate. Nonetheless, we show both here selections here.
@@ -335,13 +486,70 @@ kable(cfs.results.backwards,
 
 We now observe table [number], where the results are based on 19 attributes retrieved from the CfsSubsetEval in the backwards direction. The performance of some algorithms have improved, whereas other scored worse if we compared both directions. However, neither of the two observations are significant in any case. For example, RandomForest has a higher correlation coefficient in the backwards direction (0,77) compared to the forward direction (0,74) but it's error rate slightly increased. However, since the difference in the number of attributes is ten less than with the forward direction, a more logical path would to base our final model on this selection as performance do not differ significantly.  
 
+# CfsSubsetEval whole dataset (martijn)
+
+## Forward 
+
+Because forward and backward CfsSubsetEval returned the exact same subsets of attributes, only one table is shown in this part. If we look at the table, we can see that SMOreg yields the highest correlation coefficient accompanied with the lowest error measures so far for the positive provocations. The MultilayerPerceptron also returns a better performance compared to the 21 and 25 attribute datasets. Besides the aforementioned algorithms, the remaining algorithms again are not delivering a good result. The following question may rise: What if we tweak the paramenters of the CfsSubsetEval, does it yield even better results? This might be worth looking into in the next part of the project.
+
+```{r}
+CfsSubsetEval.fw.bw <- read.csv("summaries/without-negatives/CfsSubsetEval/CfsSubsetEval_forward_backward.csv", sep = ";")
+CfsSubsetEval.fw.bw<- CfsSubsetEval.fw.bw[order(CfsSubsetEval.fw.bw[,2], decreasing = TRUE),]
+row.names(CfsSubsetEval.fw.bw) <- NULL
+
+kable(CfsSubsetEval.fw.bw,
+  caption = "Base performance of a dataset yielded with the help of CfsSubsetEval (forward and backward) on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+# Horizontal barplots showing a decrease in the error rate of the algorithms after attribute selection (martijn)
+
+```{r}
+library(ggplot2)
+
+# SMO, Gaussian and MLP
+positive <- c(1.82, 1.82, 5.53, 1.03, 0.94, 1.22)
+# RF, SMO, Gaussian
+both <- c(1,67, 2.45, 2.04, 0.77, 0.70, 0.68)
+positive_error <- data.frame(Algorithm=c("SMOreg", "GaussianProcessess", "MultilayerPerceptron"),
+                  Selection=rep(c("Prior", "After"), each=3),
+                  Error=positive)
+both_error <- data.frame(Algorithm=c("RandomForest", "SMOreg", "GaussianProcesses"),
+                             Selection=rep(c("Prior", "After"), each=3),
+                             Error=positive)
+
+plot.positives <- ggplot(positive_error, aes(factor(Algorithm), Error, fill = Selection)) + 
+  geom_bar(stat="identity", position = "dodge") + 
+  scale_fill_brewer(palette = "Set1") +
+  ylab("Mean absolute error") +
+  xlab("Algorithm") +
+  ggtitle("Comparing the mean abolute error prior and after attribute selection") +
+  labs(fill = "Attribute selection") + 
+  coord_flip()
+
+plot.both <- ggplot(both_error, aes(factor(Algorithm), Error, fill = Selection)) + 
+  geom_bar(stat="identity", position = "dodge") + 
+  scale_fill_brewer(palette = "Set1") +
+  ylab("Mean absolute error") +
+  xlab("Algorithm") + 
+  ggtitle("Comparing the mean abolute error prior and after attribute selection") +
+  labs(fill = "Attribute selection") + 
+  coord_flip()
+
+final.plot <- ggpubr::ggarrange(plot.positives, plot.both + rremove("x.text"), 
+              labels = c("A", "B"), ncol=1)
+final.plot
+```
+
 \newpage
 ##  New and reduced datasets
 Now that we have seen a reduced dataset, we are going to chose which algorithms can be used to predict the ThresholdCumupeanutprotein attribute. We haven't thus far specified which type of machine learning we want to apply, we are going to discuss that now. We have algorithms that do classification, think of the M5P tree, regression and clustering. Since our class attribute is a numeric attribute, the most obvious choice would be regression, and that is exactly the type we are going to implement now. This means we need reduce the amount of choices we have in our selection of algorithms. All in all, we are parting ways with DecisionStump, DecisionTable and IBk. The latter one is a clustering algorithm, whereas the rest can do regression but in limited form. A special case is RandomForest and other trees. This algorithm can be used for classification and regression. \cite{RandomForest} [incomplete]
 
 ```{r Load in the metrics of the reduced dataset, positives and negatives}
-final.dataset.training <- read.csv("summaries/final_training.csv", sep = ";")
-final.dataset.cross <- cfs.results.backwards
+#final.dataset.training <- read.csv("summaries/final_training.csv", sep = ";")
+#final.dataset.cross <- cfs.results.backwards
 ```
 
 ## New goals
