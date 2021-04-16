@@ -1,0 +1,31 @@
+---
+title: "Intermediate Report Predicting Response Threshold of Peanut Provocations"
+author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+date: "`r Sys.Date()`"
+output: 
+  pdf_document:
+    fig_caption: yes
+---
+
+```{r setup, include=FALSE, warning=FALSE, message=FALSE}
+knitr::opts_chunk$set(message=FALSE, warning=FALSE)
+```
+
+```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
+knitr::include_graphics('../weka/misc/woman-saying-no-to-peanuts.jpg')
+```
+
+\newpage
+\renewcommand{\contentsname}{Table of content}
+\tableofcontents
+
+\newpage
+# Introduction
+
+# Materials and Methods
+
+# Prelimary Results
+
+# Discussion
+
+# Future Outlook/Prospects
