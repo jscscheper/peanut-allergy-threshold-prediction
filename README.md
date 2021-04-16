@@ -10,16 +10,23 @@ Clinical data was retrieved from the client and used as test and training data r
 
 - [plyr (1.8.6)][plyr]
 - [dplyr (1.0.2)][dplyr]
-- [tidyr (1.1.2)](https://tidyr.tidyverse.org/)
-- [tidyverse (1.3.0)](https://www.tidyverse.org/)
-- [grid (3.6.2)](https://www.rdocumentation.org/packages/grid/versions/3.6.2) and [gridExtra (2.3)](https://cran.r-project.org/web/packages/gridExtra/index.html)
-- [kableExtra (1.3.1)](https://cran.r-project.org/web/packages/kableExtra/index.html)
-- [hexbin (1.29)](https://www.rdocumentation.org/packages/hexbin/versions/1.29.0/topics/hexbin)
-- [naniar (0.6.0)](https://cran.r-project.org/web/packages/naniar/index.html)
-- [caret (6.0-86)](http://topepo.github.io/caret/index.html)
-- [pals (1.6)](https://cran.r-project.org/web/packages/pals/vignettes/pals_examples.html)
-- [ggplot2 (3.3.2)](https://ggplot2.tidyverse.org/) and [ggbiplot (0.55)](https://www.rdocumentation.org/packages/ggbiplot/versions/0.55)
-- [ggpubr (0.4.0)](http://www.sthda.com/english/articles/24-ggpubr-publication-ready-plots/)
+- [car (3.0-10)][car]
+- [labelled (2.8.0)][labelled]
+- [tidyverse (1.3.0)][tidyverse]
+- [visdat (0.5.3)][visdat]
+- [haven (2.4.0)][haven]
+- [grid (3.6.2)][grid] and [gridExtra (2.3)][gridExtra]
+- [kableExtra (1.3.1)][kableExtra]
+- [naniar (0.6.0)][naniar]
+- [caret (6.0-86)][caret]
+- [pals (1.6)][pals]
+- [ggplot2 (3.3.2)][ggplot2] and [ggbiplot (0.55)][ggbiplot]
+- [ggpubr (0.4.0)][ggpubr]
+- [readxl (	1.3.1)][readxl]
+- [reshape2 (1.4.4)][reshape2]
+- [scatterplot3d (0.3-41)][scatterplot]
+- [waffle (0.7.0)][waffle]
+- [scales (1.1.1)][scales]
 
 # Layout
 In the root of the repository is a progress report located that sums up the findings, which problems came across, and new goals regarding our research. Subdirectories contain logs that go into detail how research was conducted, why certain choices were made with, for example, attribute selection, and more. The log is focused around being reproducible. The subdirectories are setup as follows:
@@ -34,7 +41,22 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [weka]: https://www.cs.waikato.ac.nz/ml/weka/
 [plyr]: https://www.rdocumentation.org/packages/plyr/versions/1.8.6
 [dplyr]: https://dplyr.tidyverse.org/
-[]
-[]
-[]
-[]
+[car]: https://cran.r-project.org/web/packages/car/index.html
+[labelled]: https://cran.r-project.org/web/packages/labelled/index.html
+[tidyverse]: https://www.tidyverse.org/
+[visdat]: https://cran.r-project.org/web/packages/visdat/index.html
+[grid]: https://www.rdocumentation.org/packages/grid/versions/3.6.2)
+[gridExtra]: https://cran.r-project.org/web/packages/gridExtra/index.html
+[haven]: https://haven.tidyverse.org/
+[kableExtra]: https://cran.r-project.org/web/packages/kableExtra/index.html
+[naniar]: https://cran.r-project.org/web/packages/naniar/index.html
+[caret]: http://topepo.github.io/caret/index.html
+[pals]: https://cran.r-project.org/web/packages/pals/vignettes/pals_examples.html
+[ggplot2]: https://ggplot2.tidyverse.org/
+[ggbiplot]: https://www.rdocumentation.org/packages/ggbiplot/versions/0.55
+[ggpubr]: http://www.sthda.com/english/articles/24-ggpubr-publication-ready-plots/
+[readxl]: https://readxl.tidyverse.org/
+[reshape2]: https://www.rdocumentation.org/packages/reshape2/versions/1.4.4
+[scatterplot]: https://cran.r-project.org/web/packages/scatterplot3d/scatterplot3d.pdf
+[waffle]: https://cran.r-project.org/web/packages/waffle/waffle.pdf
+[scales]: https://cran.r-project.org/web/packages/scales/index.html
