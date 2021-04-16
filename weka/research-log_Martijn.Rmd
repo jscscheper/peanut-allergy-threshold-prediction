@@ -146,14 +146,82 @@ kable(whole.dataset.no.dose.cross,
   kable_styling(latex_options = "scale_down")
 ```
 
-# Performance with 32 cross validation and more numeric columns (nominal before)
+# Atrribute selection using CorrelationEval
 
-After analyzing the results and discussing these with each other, we found that because of the low amount of instances, cross-validation of 32 folds might increase the performances of the algorithms. Also some columns (mostly reactions of the patients) where still nominal while they actually represent a numeric class. In the results below these nominal attributes are transformed to numeric.
+To improve the results from the table above, which yields bad performances for most algorithms, the CorrelationAttributeEval section of Weka is used selecting attributes correlating the most with the class attribute. The table below shows the the improvement of the algorithms after removing a considerable amount of attributes.
 
-Linear regression, SMOreg and Gaussian Processes perform much better after removing attributes.
-Algorithms which perform better but not great after the attribute selection: RandomForrest, M5P, REPTree, M5P Rules, 
+## 25 attributes 
 
 ```{r}
+twentyfive.attributes <- read.csv("summaries/without-negatives/top_2_datasets/25_attributes.csv", sep = ";")
+twentyfive.attributes <- twentyfive.attributes[order(twentyfive.attributes[,2], decreasing = TRUE),]
+row.names(twentyfive.attributes) <- NULL
 
+kable(twentyfive.attributes,
+  caption = "Base performance of a dataset after attribute selection using the CorrelationAttributeEvel option in Weka on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Scaling down the dataset to 25 attributes improves the performance of the algorithms by quit a margin. GaussianProcesses performs best when considering the correlation coefficient and the relative absolute error. Decreasing the amount of attributes yields a promising result when looking at the performance of the algorithms. A top four algorithms can be interpreted form the table: GaussianProcesses, SMOreg, LinearRegression and MultilayerPerceptron. The outlier is this set is the MultilayerPerceptron because it yields error measures which are around twice as large as the other three algorithms in the top four. For further research it might be interesting to find out what the reason is this high error rate is. 
+
+# 21 attributes
+
+```{r}
+twentyone.attributes <- read.csv("summaries/without-negatives/top_2_datasets/21_attributes.csv", sep = ";")
+twentyone.attributes <- twentyone.attributes[order(twentyone.attributes[,2], decreasing = TRUE),]
+row.names(twentyone.attributes) <- NULL
+
+kable(twentyone.attributes,
+  caption = "Base performance of a dataset after attribute selection using the CorrelationAttributeEvel option in Weka on
+  predicting ThresholdCumupeanutprotein without the ThresholdDosis, cross-validated",
+  booktabs = T) %>%
+  kable_styling(latex_options = "scale_down")
+```
+
+Removing two more attributes, leaving a total of 21, for most algorithms doesn't improve the performance any further. However, this is not the case for SMOreg. Notice it went up from a correlation coefficient of 0.78 in the table with 25 attributes to 0.82 in our latest table above. Also the error measures have decreased, but they are still higher in comparison with GaussianProcesses, which yielded a slightly lower performaced with 21 attributes compared to 25 attributes.  
+
+# TO DO:
+
+## CfsSubsetEval whole dataset 
+
+# Horizontal barplots showing a decrease in the error rate of the algorithms after attribute selection
+
+```{r}
+library(ggplot2)
+
+# SMO, Gaussian and MLP
+positive <- c(1.82, 1.82, 5.53, 1.03, 0.94, 1.22)
+# RF, SMO, Gaussian
+both <- c(1,67, 2.45, 2.04, 0.77, 0.70, 0.68)
+positive_error <- data.frame(Algorithm=c("SMOreg", "GaussianProcessess", "MultilayerPerceptron"),
+                  Selection=rep(c("Prior", "After"), each=3),
+                  Error=positive)
+both_error <- data.frame(Algorithm=c("RandomForest", "SMOreg", "GaussianProcesses"),
+                             Selection=rep(c("Prior", "After"), each=3),
+                             Error=positive)
+
+plot.positives <- ggplot(positive_error, aes(factor(Algorithm), Error, fill = Selection)) + 
+  geom_bar(stat="identity", position = "dodge") + 
+  scale_fill_brewer(palette = "Set1") +
+  ylab("Mean absolute error") +
+  xlab("Algorithm") +
+  ggtitle("Comparing the mean abolute error prior and after attribute selection") +
+  labs(fill = "Attribute selection") + 
+  coord_flip()
+
+plot.both <- ggplot(both_error, aes(factor(Algorithm), Error, fill = Selection)) + 
+  geom_bar(stat="identity", position = "dodge") + 
+  scale_fill_brewer(palette = "Set1") +
+  ylab("Mean absolute error") +
+  xlab("Algorithm") + 
+  ggtitle("Comparing the mean abolute error prior and after attribute selection") +
+  labs(fill = "Attribute selection") + 
+  coord_flip()
+
+final.plot <- ggpubr::ggarrange(plot.positives, plot.both + rremove("x.text"), 
+              labels = c("A", "B"), ncol=1)
+final.plot
 ```
 
