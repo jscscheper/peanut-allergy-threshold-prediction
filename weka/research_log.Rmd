@@ -393,7 +393,7 @@ base.plot <- ggplot(corr.results, aes(x=Number, y=Score, color=group)) +
   scale_color_manual(values = color.codes)
 ```
 
-```{r Plot the base plot with the correlation scores - both types}
+```{r Plot the base plot with the correlation scores - both types, fig.cap="\\label{fig:figs}"}
 grid.arrange(base.plot)
 ```
 
@@ -416,7 +416,7 @@ thirty.four.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for thirty five attributes left - both types}
+```{r Plot the base plot with the cut off thresholds for thirty five attributes left - both types, fig.cap="\\label{fig:figs}"}
 grid.arrange(thirty.four.plot)
 ```
 
@@ -439,7 +439,7 @@ twenty.eight.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for twenty eight attributes left - both types}
+```{r Plot the base plot with the cut off thresholds for twenty eight attributes left - both types, fig.cap="\\label{fig:figs}"}
 grid.arrange(twenty.eight.plot)
 ```
 
@@ -464,7 +464,7 @@ base.plot <- ggplot(corr.results, aes(x=Number, y=Score, color=group)) +
   scale_color_manual(values = color.codes)
 ```
 
-```{r Plot the base plot with the correlation scores - positives only}
+```{r Plot the base plot with the correlation scores - positives only, fig.cap="\\label{fig:figs}"}
 grid.arrange(base.plot)
 ```
 
@@ -490,7 +490,7 @@ twenty.five.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only}
+```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only, fig.cap="\\label{fig:figs}"}
 grid.arrange(twenty.five.plot)
 ```
 
@@ -514,7 +514,7 @@ twenty.one.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only}
+```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only, fig.cap="\\label{fig:figs}"}
 grid.arrange(twenty.one.plot)
 ```
 
