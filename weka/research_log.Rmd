@@ -655,13 +655,14 @@ kable(final.dataset.cross.positives,
 The final set of attributes and their performance on a training and cross-validated set are depicted in tables 32 and 33, respectively. This set is made up of 21 attributes. As we can see, the training still performs better with lower error rates than observed in the cross-validated results. For instance, the relative absolute error rate for GaussianProcesses, our best-performing algorithm, is 37.73% in the training and set at 55.18% in the cross-validated outcome. Almost all algorithms perform a lot better on the training set. This might be a sign that there is still overfitting taking place. The overall error rates are also substantially higher than see in the dataset consisting of both provocation types.
 
 ```{r A before-and-after for only positive provocations, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection.", echo=TRUE}
+
 new_dataset <- whole.dataset.no.dose.cross %>%
   inner_join(final.dataset.cross.positives, by=c("Algorithm")) %>%
   select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
   gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
   select(-Root.mean.squared.error.x) %>%
   arrange(Algorithm) %>%
-  mutate(selection=rep(c("Before", "After"), times=9))
+  mutate(selection=rep(c("Before", "After"), times=10))
 
 ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
   geom_bar(stat='identity', position='dodge') +
@@ -672,6 +673,8 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
   labs(fill = "Attribute selection") + 
   coord_flip() +
   theme(axis.text.x = element_text(angle = 45))
+whole.dataset.no.dose.cross$Root.mean.squared.error
+final.dataset.cross.positives$Root.mean.squared.error
 ```
 
 We now observe a before-and-after based on attribute selection in figure 8. The number of attributes is 160 for 'after', depicted in red, and 21 for 'before', shown in blue. The metrics used is the root mean squared error. Across the board, the performance has significantly improved when comparing the before and afters of attribute selection. When we need to make a choice regarding our final algorithm, we would most likely go with GaussianProcesses or SMOreg, as these exhibit the lowest error rates. These differ from the top-performers seen in the dataset consisting of both provocation types.
