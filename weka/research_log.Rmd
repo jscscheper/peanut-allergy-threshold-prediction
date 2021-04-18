@@ -614,7 +614,8 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
-  coord_flip()
+  coord_flip() +
+  theme(axis.text.x = element_text(angle = 45))
 ```
 
 We now observe a before-and-after based on attribute selection in figure 7. The number of attributes is 160 for 'after', depicted in red, and 19 for 'before', shown in blue. The metrics used is the root mean squared error. Across the board, the performance has significantly improved when comparing the before and afters of attribute selection. When we need to make a choice regarding our final algorithm, we would most likely go with RandomForest or SMOreg, as these exhibit the lowest error rates.
@@ -669,7 +670,8 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
-  coord_flip()
+  coord_flip() +
+  theme(axis.text.x = element_text(angle = 45))
 ```
 
 We now observe a before-and-after based on attribute selection in figure 8. The number of attributes is 160 for 'after', depicted in red, and 21 for 'before', shown in blue. The metrics used is the root mean squared error. Across the board, the performance has significantly improved when comparing the before and afters of attribute selection. When we need to make a choice regarding our final algorithm, we would most likely go with GaussianProcesses or SMOreg, as these exhibit the lowest error rates. These differ from the top-performers seen in the dataset consisting of both provocation types.
