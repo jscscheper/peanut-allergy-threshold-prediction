@@ -239,7 +239,7 @@ In this section, we once again perform the processes but this time on the whole 
 ```{r Load in the results from the base line on the whole datasset - positives only}
 whole.dataset.training <- read.csv("summaries/without-negatives/whole-dataset-training.csv", sep = ";") %>%
   .[order(.[,2], decreasing = TRUE),]
-whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-thres-cross.csv", sep = ";") %>%
+whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";") %>%
   .[order(.[,2], decreasing = TRUE),]
 
 kable(whole.dataset.training,
@@ -358,7 +358,7 @@ As we analyze table 20, we see a dramatic decrease in the performance of the alg
 In this section, we are looking at the whole dataset and how the performance changed with the exclusion of all excluded, highly correlated attributes. As we saw before, the dataset as a whole performs better on predicting ThresholdCumupeanutprotein than on the food intake subgroup, but worse than the patient characteristics subgroup. Nonetheless, we expect a drop in overall performance. We also run with 32 (leave-one-out) for cross-validation.
 
 ```{r oad in the results from the baseline on the whole dataset with the new dataset - positives only}
-whole.dataset.no.dose.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";") %>%
+whole.dataset.no.dose.cross <- read.csv("summaries/without-negatives/whole-dataset-thres-cross.csv", sep = ";") %>%
   .[order(.[,2], decreasing = TRUE),]
 
 kable(whole.dataset.no.dose.cross,
@@ -655,7 +655,7 @@ kable(final.dataset.cross.positives,
 The final set of attributes and their performance on a training and cross-validated set are depicted in tables 32 and 33, respectively. This set is made up of 21 attributes. As we can see, the training still performs better with lower error rates than observed in the cross-validated results. For instance, the relative absolute error rate for GaussianProcesses, our best-performing algorithm, is 37.73% in the training and set at 55.18% in the cross-validated outcome. Almost all algorithms perform a lot better on the training set. This might be a sign that there is still overfitting taking place. The overall error rates are also substantially higher than see in the dataset consisting of both provocation types.
 
 ```{r A before-and-after for only positive provocations, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection.", echo=TRUE}
-new_dataset <- whole.dataset.cross %>%
+new_dataset <- whole.dataset.no.dose.cross %>%
   inner_join(final.dataset.cross.positives, by=c("Algorithm")) %>%
   select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
   gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
