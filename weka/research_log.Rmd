@@ -236,7 +236,7 @@ In this section, we once again perform the processes but this time on the whole 
 ```{r Load in the results from the base line on the whole datasset - positives only}
 whole.dataset.training <- read.csv("summaries/without-negatives/whole-dataset-training.csv", sep = ";") %>%
   .[order(.[,2], decreasing = TRUE),]
-whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";") %>%
+whole.dataset.cross <- read.csv("summaries/without-negatives/whole-dataset-thres-cross.csv", sep = ";") %>%
   .[order(.[,2], decreasing = TRUE),]
 
 kable(whole.dataset.training,
@@ -355,7 +355,7 @@ As we analyze table 20, we see a dramatic decrease in the performance of the alg
 In this section, we are looking at the whole dataset and how the performance changed with the exclusion of all excluded, highly correlated attributes. As we saw before, the dataset as a whole performs better on predicting ThresholdCumupeanutprotein than on the food intake subgroup, but worse than the patient characteristics subgroup. Nonetheless, we expect a drop in overall performance. We also run with 32 (leave-one-out) for cross-validation.
 
 ```{r oad in the results from the baseline on the whole dataset with the new dataset - positives only}
-whole.dataset.no.dose.cross <- read.csv("summaries/without-negatives/whole-dataset-thres-cross.csv", sep = ";") %>%
+whole.dataset.no.dose.cross <- read.csv("summaries/without-negatives/whole-dataset-cross.csv", sep = ";") %>%
   .[order(.[,2], decreasing = TRUE),]
 
 kable(whole.dataset.no.dose.cross,
@@ -486,8 +486,8 @@ kable(twentyfive.attributes,
 twenty.five.plot <- base.plot +
     labs(title = "Attribute selection based on correlation (Pearson's)",
        y = "Correlation score [Pearson's]", x = "Attribute [number]") +
-  geom_line(aes(y = -0.25, color = "red")) +
-  geom_line(aes(y = 0.15, color = "red"))
+  geom_line(aes(y = -0.2, color = "red")) +
+  geom_line(aes(y = 0.2, color = "red"))
 ```
 
 ```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only}
@@ -510,8 +510,8 @@ kable(twentyone.attributes,
 twenty.one.plot <- base.plot +
     labs(title = "Attribute selection based on correlation (Pearson's)",
        y = "Correlation score [Pearson's]", x = "Attribute [number]") +
-  geom_line(aes(y = -0.25, color = "red")) +
-  geom_line(aes(y = 0.15, color = "red"))
+  geom_line(aes(y = -0.288, color = "red")) +
+  geom_line(aes(y = 0.28, color = "red"))
 ```
 
 ```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only}
@@ -628,42 +628,40 @@ kable(colnames(nineteen.attributes),
   kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
-[]
-
 ## Positive provocations
 
 ```{r Load in the metrics of the reduced dataset, positives only}
-#final.dataset.training.positives <- read.csv() %>%
-#  .[order(.[,2], decreasing = TRUE),]
-#final.dataset.cross.positives <- read.csv() %>%
-#  .[order(.[,2], decreasing = TRUE),]
+final.dataset.training.positives <- read.csv("summaries/without-negatives/attribute_selection/CorrelationEval/21_attributes_training.csv", sep = ";") %>%
+  .[order(.[,2], decreasing = TRUE),]
+final.dataset.cross.positives <- read.csv("summaries/without-negatives/attribute_selection/CorrelationEval/21_attributes.csv", sep = ";") %>%
+  .[order(.[,2], decreasing = TRUE),]
 
-#kable(final.dataset.training.positives,
-#  caption = "Final dataset of only the positive
-#  provocations, training",
-#  booktabs = T, row.names = F) %>%
-#  column_spec(1, width = "4cm") %>%
-#  kable_styling(latex_options = c("scale_down", "hold_position"))
+kable(final.dataset.training.positives,
+  caption = "Final dataset of only the positive
+  provocations, training",
+  booktabs = T, row.names = F) %>%
+  column_spec(1, width = "4cm") %>%
+  kable_styling(latex_options = c("scale_down", "hold_position"))
 
-#kable(final.dataset.cross.positives,
-#  caption = "Final dataset of only the positive
-#  provocations, cross-validated",
-#  booktabs = T, row.names = F) %>%
-#  column_spec(1, width = "4cm") %>%
-#  kable_styling(latex_options = c("scale_down", "hold_position"))
+kable(final.dataset.cross.positives,
+  caption = "Final dataset of only the positive
+  provocations, cross-validated",
+  booktabs = T, row.names = F) %>%
+  column_spec(1, width = "4cm") %>%
+  kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
-[]
+Table [] and [] show the final results for the dataset which contains only the positive provocations. The results of the algorithms are cross validated as well as trained on a resulting dataset of 21 attributes. In Figure [] below the performances are compared before and after attribute selection. 
 
 ```{r}
 # [plotten met prior and after]
-new_dataset <- [naam] %>%
-  inner_join([naam], by=c("Algorithm")) %>%
+new_dataset <- whole.dataset.cross %>%
+  inner_join(final.dataset.cross.positives, by=c("Algorithm")) %>%
   select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
   gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
   select(-Root.mean.squared.error.x) %>%
   arrange(Algorithm) %>%
-  mutate(selection=rep(c("Before", "After"), times=9))
+  mutate(selection=rep(c("Before", "After"), times=10))
 
 ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
   geom_bar(stat='identity', position='dodge') +
@@ -677,8 +675,19 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
 
 
 ```{r}
-corr.results.positives <- corr.results.positives %>%
-  mutate(filter(!(Score %in% c([index]:[index]))))
+#corr.results.positives <- corr.results.positive %>%
+#  (Score %in% c(-0.2:0.2))
+final.attributes.positive.cor <- subset(corr.results.positive, corr.results.positive$Score > 0.28)
+final.attributes.negative.cor <- subset(corr.results.positive, corr.results.positive$Score < -0.288)
+final.attributes <- rbind(final.attributes.negative.cor, final.attributes.positive.cor)
+final.attributes <- final.attributes[-c(13),]
+
+kable(final.attributes,
+  caption = "Final attributes of only the positive
+  provocations",
+  booktabs = T, row.names = F) %>%
+  column_spec(1, width = "4cm") %>%
+  kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
 
