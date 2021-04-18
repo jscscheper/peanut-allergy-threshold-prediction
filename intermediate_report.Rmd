@@ -108,7 +108,6 @@ The reason for overfitting can be linked back to the original data structure. Be
 The final attributes sets observed in both datasets were quite different but some food intakes were both fat-related. This might be interesting to report back on to our client. Working with Weka was time-consuming and not efficient, namely, the attribute selection was much manual work. Therefore, we are going to switch to Python as this is more efficient and contains more options concerning, for example, data augmentation. The final decision about taking the negative provocations to the next stage is something we want to discuss with our client.
 
 \newpage
-# References
 \begin{thebibliography}{9}
 \bibitem{peanut-increase} Mueller, Geoffrey A et al. “The molecular basis of peanut allergy.” Current allergy and asthma reports vol. 14,5 (2014): 429. \url{doi:10.1007/s11882-014-0429-5}
 \bibitem{theories-rise-allergies} Benedé, Sara et al. “The rise of food allergy: Environmental factors and emerging treatments.” EBioMedicine vol. 7 (2016): 27-34. doi:10.1016/j.ebiom.2016.04.012
