@@ -393,7 +393,7 @@ base.plot <- ggplot(corr.results, aes(x=Number, y=Score, color=group)) +
   scale_color_manual(values = color.codes)
 ```
 
-```{r Plot the base plot with the correlation scores - both types, fig.cap="\\label{fig:figs}"}
+```{r Plot the base plot with the correlation scores - both types}
 grid.arrange(base.plot)
 ```
 
@@ -416,7 +416,7 @@ thirty.four.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for thirty five attributes left - both types, fig.cap="\\label{fig:figs}"}
+```{r Plot the base plot with the cut off thresholds for thirty five attributes left - both types}
 grid.arrange(thirty.four.plot)
 ```
 
@@ -439,7 +439,7 @@ twenty.eight.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for twenty eight attributes left - both types, fig.cap="\\label{fig:figs}"}
+```{r Plot the base plot with the cut off thresholds for twenty eight attributes left - both types}
 grid.arrange(twenty.eight.plot)
 ```
 
@@ -450,21 +450,21 @@ The table 23 depicts the outcomes of performances of all involved algorithms on 
 To improve the results from the table above, which yields bad performances for most algorithms, the CorrelationAttributeEval section of Weka is used to select attributes correlating the most with the class attribute. The table below shows the improvement of the algorithms after removing a considerable amount of attributes.
 
 ```{r Load in the results from the attribute selection based on CorrelationAttributeEval - positives only}
-corr.results <- read.csv("summaries/without-negatives/attribute_selection/attribute_selection_corr.csv", sep = ";") %>%
+corr.results.positive <- read.csv("summaries/without-negatives/attribute_selection/attribute_selection_corr.csv", sep = ";") %>%
   # Make a distinction between both subgroups
   mutate(group = case_when(Number %in% seq(1, 57) ~ 'patient.characteristics',
                            TRUE ~ 'food.intake'))
 
 # Base plot
 color.codes <- c("patient.characteristics" = "green", "food.intake" = "blue", "red")
-base.plot <- ggplot(corr.results, aes(x=Number, y=Score, color=group)) + 
+base.plot <- ggplot(corr.results.positive, aes(x=Number, y=Score, color=group)) + 
   geom_point() +
   labs(title="Attributes scaled on their correlation score to the class variable, positives only", 
        color="Subgroup") +
   scale_color_manual(values = color.codes)
 ```
 
-```{r Plot the base plot with the correlation scores - positives only, fig.cap="\\label{fig:figs}"}
+```{r Plot the base plot with the correlation scores - positives only}
 grid.arrange(base.plot)
 ```
 
@@ -490,7 +490,7 @@ twenty.five.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only, fig.cap="\\label{fig:figs}"}
+```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only}
 grid.arrange(twenty.five.plot)
 ```
 
@@ -514,7 +514,7 @@ twenty.one.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only, fig.cap="\\label{fig:figs}"}
+```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only}
 grid.arrange(twenty.one.plot)
 ```
 
@@ -569,7 +569,7 @@ Because forward and backward CfsSubsetEval returned the same subsets of attribut
 
 \newpage
 #  Final results
-[nog invullen]
+Since we discussed a multitude of different sets of algorithms and the outcomes they produced, we wanted to take a final, deeper look at the structure and makeup of the best-performing sets for both the negatives and positives and positives only. We start off with a before-and-after of the dataset shown in the section Change of Plans together with the best possible set of attributes we found. After that, we take a closer look at the attributes that makeup the final set on which the final model will be based on. Finally, we will discuss some future prospects on how to further enhance the performance of our model.
 
 ## Negative and positive provocations
 
@@ -593,19 +593,47 @@ kable(final.dataset.cross,
   kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
+The final set of attributes and their performance on a training and cross-validated set are depicted in tables [number] and [number], respectively. This set is made up of 19 attributes. 
 []
 
 ```{r}
-# [plotten met prior and after]
+new_dataset <- whole.dataset.thres %>%
+  inner_join(final.dataset.cross, by=c("Algorithm")) %>%
+  select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
+  gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
+  select(-Root.mean.squared.error.x) %>%
+  arrange(Algorithm) %>%
+  mutate(selection=rep(c("Before", "After"), times=9))
+
+ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
+  geom_bar(stat='identity', position='dodge') +
+  scale_fill_brewer(palette = "Set1") +
+  ylab("Mean absolute error") +
+  xlab("Algorithm") +
+  ggtitle("Comparing the mean abolute error prior and after attribute selection") +
+  labs(fill = "Attribute selection") + 
+  coord_flip()
+```
+
+[]
+
+```{r}
+library(rJava)
+library(RWeka)
+setwd("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/complete/")
+nineteen.attributes <- read.arff("reduced_more_dataset.arff")
+kable(colnames(nineteen.attributes),
+  caption = "Final set of attributes of both provocation types",
+  booktabs = T, row.names = F) %>%
+  kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
 []
 
 ## Positive provocations
-[]
 
 ```{r Load in the metrics of the reduced dataset, positives only}
-#inal.dataset.training.positives <- read.csv() %>%
+#final.dataset.training.positives <- read.csv() %>%
 #  .[order(.[,2], decreasing = TRUE),]
 #final.dataset.cross.positives <- read.csv() %>%
 #  .[order(.[,2], decreasing = TRUE),]
@@ -629,41 +657,30 @@ kable(final.dataset.cross,
 
 ```{r}
 # [plotten met prior and after]
-library(ggplot2)
+new_dataset <- [naam] %>%
+  inner_join([naam], by=c("Algorithm")) %>%
+  select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
+  gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
+  select(-Root.mean.squared.error.x) %>%
+  arrange(Algorithm) %>%
+  mutate(selection=rep(c("Before", "After"), times=9))
 
-# SMO, Gaussian and MLP
-positive <- c(1.82, 1.82, 5.53, 1.03, 0.94, 1.22)
-# RF, SMO, Gaussian
-both <- c(1,67, 2.45, 2.04, 0.77, 0.70, 0.68)
-positive_error <- data.frame(Algorithm=c("SMOreg", "GaussianProcessess", "MultilayerPerceptron"),
-                  Selection=rep(c("Prior", "After"), each=3),
-                  Error=positive)
-both_error <- data.frame(Algorithm=c("RandomForest", "SMOreg", "GaussianProcesses"),
-                             Selection=rep(c("Prior", "After"), each=3),
-                             Error=positive)
-
-plot.positives <- ggplot(positive_error, aes(factor(Algorithm), Error, fill = Selection)) + 
-  geom_bar(stat="identity", position = "dodge") + 
+ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
+  geom_bar(stat='identity', position='dodge') +
   scale_fill_brewer(palette = "Set1") +
   ylab("Mean absolute error") +
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
   coord_flip()
-
-plot.both <- ggplot(both_error, aes(factor(Algorithm), Error, fill = Selection)) + 
-  geom_bar(stat="identity", position = "dodge") + 
-  scale_fill_brewer(palette = "Set1") +
-  ylab("Mean absolute error") +
-  xlab("Algorithm") + 
-  ggtitle("Comparing the mean abolute error prior and after attribute selection") +
-  labs(fill = "Attribute selection") + 
-  coord_flip()
-
-final.plot <- ggpubr::ggarrange(plot.positives, plot.both + remove("x.text"), 
-              labels = c("A", "B"), ncol=1)
-final.plot
 ```
+
+
+```{r}
+corr.results.positives <- corr.results.positives %>%
+  mutate(filter(!(Score %in% c([index]:[index]))))
+```
+
 
 \newpage
 ## Future prospects
