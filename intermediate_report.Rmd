@@ -6,14 +6,22 @@ output:
   pdf_document:
     fig_caption: yes
 ---
+\fontfamily{arial}
+\fontsize{12}{15}
+\selectfont
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
 knitr::opts_chunk$set(message=FALSE, warning=FALSE)
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
-knitr::include_graphics('../misc/woman-saying-no-to-peanuts.jpg')
+knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
 ```
+
+# Abbreviations
+|Full Name                                    |Abbreviation|
+|---------------------------------------------|------------|
+|Exploratory Data Analysis                    |EDA         |
 
 \newpage
 \renewcommand{\contentsname}{Table of content}
@@ -21,11 +29,51 @@ knitr::include_graphics('../misc/woman-saying-no-to-peanuts.jpg')
 
 \newpage
 # Introduction
+Peanut allergens can trigger a dangerous allergic reaction in an ever-increasing number of people each year. \cite{ncbi} This increase is seen across the developed world and is not limited to peanut allergy only. Factors contributing to this rise may include the Western way of living, pollution, dietary changes, and less exposure to microbes. However, science does not state a single explanation but bases this phenomenon on many theories. \cite{research-gate} As of recently, machine learning techniques have been part of revolutionary discoveries across the medical world. \cite{ncbi-II} Machine learning can discover trustworthy patrons in massive amounts of clinical and genomic data, which has the potential to enhance diagnostics and treatment; going so far as making personalized treatment a possibility. \cite{y} The potential that machine learning has to offer can be extended to a deeper understanding of the development of allergies related to peanuts. [not finished]
 
+## Goal
+Based on the information presented above, we like to formulate a research question to work on in this project. Our research question is:
+Is it possible, using machine learning techniques to predict the height of a response threshold to peanut protein?
+
+\newpage
 # Materials and Methods
+A clinical dataset consisting of 183 attributes, containing patient characteristics and food intake of 65 patients, was utilized to determine contributing factors to developing peanut allergy. The number of patients with an allergy to peanuts ('positive provocations') added up to 32 instances, whereas the rest had no history of suffering from a peanut allergy ('negative provocations'). Positive provocations had a range of possible response threshold, ranging from 4 to 4.000 mg peanut protein. Since negative provocations do not exhibit a reaction, an arbitrary number of 15.000 mg peanut protein was filled in. In addition, a second dataset comprising microbiome data of the same patients was retrieved. However, data was not available for all patients; just 35 of the 65 patients had their microbiome recorded. For that reason, extensive research on this dataset has been postponed to a later stage.
 
+The retrieved data was analyzed in Rstudio (version 4.0.2). The focus was on cleaning the data from missing values, removing attributes that would not contribute to our research goals, adjusting the structure of valuable attributes, and getting a better picture of the data structure. We used many external packages to explore our data. For example, the libraries 'plyr' (version 1.8.6) and 'dplyr' (version 1.0.2) were used extensively to mutate data, remove redundancies, and explore the correlation between attributes. Visualizations were made with the package 'ggplot2' (version 3.3.2). Other external packages used had a smaller function; for example, 'caret' (version 6.0-86) was used to remove near-zero variance attributes. All transformations regarding the data structure are thoroughly explained and choices made are argued in the supplied Exploratory Data Analysis (EDA), which can be found [here](https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/).\cite{Theme11}
+
+After cleaning the data, our focus turned to explore selecting machine learning algorithms that could predict the height of a response threshold. We used the open-source machine learning software Weka (version 3.8) to accomplish this. Weka is a work environment in which, i.e., performing (internal) steps in data mining, pre-processing data, and building a predictive model can be achieved. To negate and measure the effects of the inclusion of negative provocations, the dataset was split into two, with one containing both provocation types and the other only positives. A log-10 transformation was performed on the response threshold to reduce the range between different valuations. Algorithms were run on a training set and cross-validation with the leave-one-out method to measure potential overfitting. Besides exploring algorithms, the number of attributes compared to the number of instances created an imbalance, which causes overfitting in the outcomes of algorithms. To reduce the number of attributes significantly, attribute selection based on the outcomes generated by the evaluators CfsSubsetEval and CorrelationAttributeEval was performed. CfsSubsetEval was utilized in forwarding and backward direction, which gave a BestFit set of attributes, whereas CorrelationAttributeEval generated a ranking based on Pearson correlation coefficient. Attributes with a correlation around zero in contrast to the class variable were removed.
+
+\newpage
 # Prelimary Results
 
+
+```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
+knitr::include_graphics('figures/before-and-after-both-types.pdf')
+```
+
+```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
+knitr::include_graphics('figures/before-and-after-positives.pdf')
+```
+
+```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
+knitr::include_graphics('figures/training-and-cross-both-types.pdf')
+```
+
+```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
+knitr::include_graphics('figures/training-and-cross-positives.pdf')
+```
+
+```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
+knitr::include_graphics('figures/final-set-attributes-both-types.pdf')
+```
+
+```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
+knitr::include_graphics('figures/final-set-attributes-positives.pdf')
+```
+
+\newpage
 # Discussion
 
-# Future Outlook/Prospects
+
+# Conclusion and Future Outlook
+
