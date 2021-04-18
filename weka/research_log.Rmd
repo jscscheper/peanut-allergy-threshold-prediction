@@ -612,7 +612,8 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
-  coord_flip()
+  coord_flip() +
+  theme(axis.text.x = element_text(angle = 45))
 ```
 
 []
@@ -670,7 +671,8 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
-  coord_flip()
+  coord_flip() +
+  theme(axis.text.x = element_text(angle = 45))
 ```
 
 
