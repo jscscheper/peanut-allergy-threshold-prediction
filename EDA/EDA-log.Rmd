@@ -94,8 +94,7 @@ kable(codebook.big, format = "latex",
       caption = "Codebook of the Big Dataset 
       with information about attributes/features", 
       booktabs = T, longtable = T) %>%
-   kable_styling(latex_options = c("repeat_header", "scale_down"),
-                 repeat_header_continued = "\\textit{(Continued on Next Page...)}") %>%
+   kable_styling(latex_options = c("scale_down")) %>%
   column_spec(1, width = "4cm") %>%
   column_spec(2, width = "3cm") %>%
   column_spec(3, width = "3cm") %>%
@@ -237,9 +236,7 @@ table.missing.values <- data.frame(
 kable(table.missing.values, booktabs = T, format = "latex", longtable = T,
       caption = "Features that are missing values, and in what percentage") %>%
   column_spec(1, bold = T) %>%
-  kable_styling(latex_options = c("scale_down", "repeat_header"),
-              repeat_header_continued = 
-                "\\textit{(Continued on Next Page...)}")
+  kable_styling(latex_options = c("scale_down"))
 ```
 
 \newpage
@@ -581,11 +578,7 @@ As we observe figure 23, we can assume that all patients, even negative provocat
 \newpage
 ```{r Comparing fishlean feature with the ThresholdComupeanutprotein value , fig.cap = "\\label{fig:figs}Showing a perfect correlation between the fishlean variable and the ThresholdCumpeanutprotein value. Found by our peer Yaprak. After making this graph for our selves we indeed found the same perfect correlation between these values.", warning=FALSE}
 
-peanut.data["ThresholdCumupeanutprotein"] <- log(peanut.data["ThresholdCumupeanutprotein"])
-ggscatter(peanut.data, x ="fishlean", y = "ThresholdCumupeanutprotein", 
-          cor.coef = TRUE, cor.method = "spearman") +
-  labs(x = "Attribute fishlean [1000 kCal, mean per 3 days]", y = "Class variable ThresholdCumupeanutprotein [mg]",
-       title = "Comparison between fishlean and the class variable, ThresholdCumupeanutprotein")
+plot(log10(peanut.data$ThresholdCumupeanutprotein) ~ peanut.data$fishlean, pch = 19, cex=2, col = "lightblue", type="b", main="Fishlean attribute showing a perfect correlation with the threshold dosis", xlab="Amount of fishlean per day (grams)", ylab="Threshold dosis (log10)")
 ```
 
 [24) uitleg]
