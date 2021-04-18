@@ -576,12 +576,14 @@ grid.arrange(eliminallergy)
 As we observe figure 23, we can assume that all patients, even negative provocations, avoid at least one food because of allergy. Most patients avoid two kinds of food, totaling more than 46%. Some patients even avoid up to six sorts of food, almost topping 11 percent. No patients avoid more than six types of food.
 
 \newpage
-```{r Comparing fishlean feature with the ThresholdComupeanutprotein value , fig.cap = "\\label{fig:figs}Showing a perfect correlation between the fishlean variable and the ThresholdCumpeanutprotein value. Found by our peer Yaprak. After making this graph for our selves we indeed found the same perfect correlation between these values.", warning=FALSE}
-
-plot(log10(peanut.data$ThresholdCumupeanutprotein) ~ peanut.data$fishlean, pch = 19, cex=2, col = "lightblue", type="b", main="Fishlean attribute showing a perfect correlation with the threshold dosis", xlab="Amount of fishlean per day (grams)", ylab="Threshold dosis (log10)")
+```{r Comparing fishlean feature with the ThresholdComupeanutprotein value , fig.cap = "\\label{fig:figs}Showing a perfect correlation between the fishlean variable and the ThresholdCumpeanutprotein value.", warning=FALSE}
+plot(log10(peanut.data$ThresholdCumupeanutprotein) ~ peanut.data$fishlean, 
+     pch = 19, cex=2, col = "lightblue", type="b", 
+     main="Fishlean attribute showing a perfect correlation with the threshold dosis", 
+     xlab="Amount of fishlean per day (grams)", ylab="Threshold dosis (log10)")
 ```
 
-[24) uitleg]
+Figure 24 depicts a perfect correlation between the amount of lean fish consumed and the class variable. Implying that consuming more lean fish results in a higher response threshold to peanut protein. This might be the result of a human error, which it indeed was after consulting the client.
 
 \newpage
 ## Correlation

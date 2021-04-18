@@ -46,6 +46,9 @@ library(ggplot2)
 library(dplyr)
 library(gridExtra)
 library(kableExtra)
+library(tidyr)
+library(rJava)
+library(RWeka)
 
 prov.food.intake <- read.csv("summaries/complete/provocation-foodintake.csv", sep = ";")
 
@@ -393,7 +396,7 @@ base.plot <- ggplot(corr.results, aes(x=Number, y=Score, color=group)) +
   scale_color_manual(values = color.codes)
 ```
 
-```{r Plot the base plot with the correlation scores - both types}
+```{r Plot the base plot with the correlation scores - both types, fig.cap="\\label{fig:figs}Base plot of all attributes (both provocation types) based on their correlation towards the class variable. A distinction is made for the chosen subgroups: food intake is depicted in blue and the patient characteristics in green."}
 grid.arrange(base.plot)
 ```
 
@@ -416,7 +419,7 @@ thirty.four.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for thirty five attributes left - both types}
+```{r Plot the base plot with the cut off thresholds for thirty five attributes left - both types, fig.cap="\\label{fig:figs}Graph of all attributes (both provocation types) based on their correlation towards the class variable. A distinction is made for the chosen subgroups: food intake is depicted in blue and the patient characteristics in green. The red lines represent the cut off points for attribute selection. Everything within the range of the two red line are removed."}
 grid.arrange(thirty.four.plot)
 ```
 
@@ -439,7 +442,7 @@ twenty.eight.plot <- base.plot +
   geom_line(aes(y = 0.15, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for twenty eight attributes left - both types}
+```{r Plot the base plot with the cut off thresholds for twenty eight attributes left - both types, fig.cap="\\label{fig:figs}Graph of all attributes (both provocation types) based on their correlation towards the class variable. A distinction is made for the chosen subgroups: food intake is depicted in blue and the patient characteristics in green. The red lines represent the cut off points for attribute selection. Everything within the range of the two red line are removed."}
 grid.arrange(twenty.eight.plot)
 ```
 
@@ -464,7 +467,7 @@ base.plot <- ggplot(corr.results.positive, aes(x=Number, y=Score, color=group)) 
   scale_color_manual(values = color.codes)
 ```
 
-```{r Plot the base plot with the correlation scores - positives only}
+```{r Plot the base plot with the correlation scores - positives only, fig.cap="\\label{fig:figs}Base plot of all attributes (positives only) based on their correlation towards the class variable. A distinction is made for the chosen subgroups: food intake is depicted in blue and the patient characteristics in green."}
 grid.arrange(base.plot)
 ```
 
@@ -490,7 +493,7 @@ twenty.five.plot <- base.plot +
   geom_line(aes(y = 0.2, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only}
+```{r Plot the base plot with the cut off thresholds with twenty five attributes left - positives only, fig.cap="\\label{fig:figs}Graph of all attributes (positives only) based on their correlation towards the class variable. A distinction is made for the chosen subgroups: food intake is depicted in blue and the patient characteristics in green. The red lines represent the cut off points for attribute selection. Everything within the range of the two red line are removed."}
 grid.arrange(twenty.five.plot)
 ```
 
@@ -514,7 +517,7 @@ twenty.one.plot <- base.plot +
   geom_line(aes(y = 0.28, color = "red"))
 ```
 
-```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only}
+```{r Plot the base plot with the cut off thresholds for twenty one attributes left - positives only, fig.cap="\\label{fig:figs}Graph of all attributes (positives only) based on their correlation towards the class variable. A distinction is made for the chosen subgroups: food intake is depicted in blue and the patient characteristics in green. The red lines represent the cut off points for attribute selection. Everything within the range of the two red line are removed."}
 grid.arrange(twenty.one.plot)
 ```
 
@@ -593,10 +596,9 @@ kable(final.dataset.cross,
   kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
-The final set of attributes and their performance on a training and cross-validated set are depicted in tables [number] and [number], respectively. This set is made up of 19 attributes. 
-[]
+The final set of attributes and their performance on a training and cross-validated set are depicted in tables 29 and 30, respectively. This set is made up of 19 attributes. As we can see, the training still performs better with lower error rates than observed in the cross-validated results. For instance, the relative absolute error rate for RandomForest, our best-performing algorithm, is 17,81% in the training and set at 46,29% in the cross-validated outcome. Almost all algorithms perform a lot better on the training set. This might be a sign that there is still overfitting taking place.
 
-```{r}
+```{r A before-and-after for both types, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection.", echo=TRUE}
 new_dataset <- whole.dataset.thres %>%
   inner_join(final.dataset.cross, by=c("Algorithm")) %>%
   select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
@@ -608,26 +610,24 @@ new_dataset <- whole.dataset.thres %>%
 ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
   geom_bar(stat='identity', position='dodge') +
   scale_fill_brewer(palette = "Set1") +
-  ylab("Mean absolute error") +
+  ylab("root mean squared error") +
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
   coord_flip()
 ```
 
-[]
+We now observe a before-and-after based on attribute selection in figure 7. The number of attributes is 160 for 'after', depicted in red, and 19 for 'before', shown in blue. The metrics used is the root mean squared error. Across the board, the performance has significantly improved when comparing the before and afters of attribute selection. When we need to make a choice regarding our final algorithm, we would most likely go with RandomForest or SMOreg, as these exhibit the lowest error rates.
 
-```{r}
-library(rJava)
-library(RWeka)
+```{r Final set of attributes for both types}
 setwd("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/complete/")
 nineteen.attributes <- read.arff("reduced_more_dataset.arff")
-kable(colnames(nineteen.attributes),
-  caption = "Final set of attributes of both provocation types",
-  booktabs = T, row.names = F) %>%
-  kable_styling(latex_options = c("scale_down", "hold_position"))
+colnames(nineteen.attributes)
 ```
 
+The 19 attributes that are left in our dataset are depicted in table 31. As the results show, the shear number of attributes belonging to either subgroup is quite evenly distributed. These attributes come from the backward direction of the CfsSubsetEval evaluator.
+
+\newpage
 ## Positive provocations
 
 ```{r Load in the metrics of the reduced dataset, positives only}
@@ -651,32 +651,30 @@ kable(final.dataset.cross.positives,
   kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
-Table [] and [] show the final results for the dataset which contains only the positive provocations. The results of the algorithms are cross validated as well as trained on a resulting dataset of 21 attributes. In Figure [] below the performances are compared before and after attribute selection. 
+The final set of attributes and their performance on a training and cross-validated set are depicted in tables 32 and 33, respectively. This set is made up of 21 attributes. As we can see, the training still performs better with lower error rates than observed in the cross-validated results. For instance, the relative absolute error rate for GaussianProcesses, our best-performing algorithm, is 37.73% in the training and set at 55.18% in the cross-validated outcome. Almost all algorithms perform a lot better on the training set. This might be a sign that there is still overfitting taking place. The overall error rates are also substantially higher than see in the dataset consisting of both provocation types.
 
-```{r}
-# [plotten met prior and after]
+```{r A before-and-after for only positive provocations, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection.", echo=TRUE}
 new_dataset <- whole.dataset.cross %>%
   inner_join(final.dataset.cross.positives, by=c("Algorithm")) %>%
   select(Algorithm, c(Root.mean.squared.error.x, Root.mean.squared.error.y)) %>%
   gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
   select(-Root.mean.squared.error.x) %>%
   arrange(Algorithm) %>%
-  mutate(selection=rep(c("Before", "After"), times=10))
+  mutate(selection=rep(c("Before", "After"), times=9))
 
 ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
   geom_bar(stat='identity', position='dodge') +
   scale_fill_brewer(palette = "Set1") +
-  ylab("Mean absolute error") +
+  ylab("Root mean squared error") +
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
   coord_flip()
 ```
 
+We now observe a before-and-after based on attribute selection in figure 8. The number of attributes is 160 for 'after', depicted in red, and 21 for 'before', shown in blue. The metrics used is the root mean squared error. Across the board, the performance has significantly improved when comparing the before and afters of attribute selection. When we need to make a choice regarding our final algorithm, we would most likely go with GaussianProcesses or SMOreg, as these exhibit the lowest error rates. These differ from the top-performers seen in the dataset consisting of both provocation types.
 
-```{r}
-#corr.results.positives <- corr.results.positive %>%
-#  (Score %in% c(-0.2:0.2))
+```{r Final set of attributes - positives}
 final.attributes.positive.cor <- subset(corr.results.positive, corr.results.positive$Score > 0.28)
 final.attributes.negative.cor <- subset(corr.results.positive, corr.results.positive$Score < -0.288)
 final.attributes <- rbind(final.attributes.negative.cor, final.attributes.positive.cor)
@@ -690,10 +688,13 @@ kable(final.attributes,
   kable_styling(latex_options = c("scale_down", "hold_position"))
 ```
 
+Last but not least, we show the final set of attributes for the positive provocations dataset in table 34. These add up to a total of 21 attributes. These attributes come from the CorrelationAttributeEval with a correlation score above 0.28 and below -0.288.
 
 \newpage
 ## Future prospects
-[nog invullen]
+Both datasets saw their performance significantly increase after attribute selection was finalized. However, comparing a cross-validated set to a training set consisting of the same attributes show that overfitting is still present. The performance is no longer perfect, as we saw in the first base performances before we changed our plan of action. However, the error rates we observed still give an indication of overfitting. Therefore, we want to combat the overfitting in a different way as attribute selection did not fully took away the problem. Another option we have is a process called data augmentation, where we tweak existing data points to generate new ones. Or in other words, we generate new data based on instances we have but not having to include extra patients. This is not a guaranteed to work, as these instances resemble the old ones with a few tweaks. A better solution would be to have more actual patient data. 
+
+Then there is also the question of which dataset is going to be the final one, as we now have a dataset for both types and one consisting of only positive provocations. The latter one performs worse in comparison, but aligns more closely to the research goals we discussed with the client. We want to bring this to a discussion with our client to come to a final solution in our next meeting.
 
 \newpage
 # References
