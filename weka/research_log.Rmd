@@ -610,7 +610,7 @@ new_dataset <- whole.dataset.thres %>%
 ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
   geom_bar(stat='identity', position='dodge') +
   scale_fill_brewer(palette = "Set1") +
-  ylab("root mean squared error") +
+  ylab("Root mean squared error") +
   xlab("Algorithm") +
   ggtitle("Comparing the mean abolute error prior and after attribute selection") +
   labs(fill = "Attribute selection") + 
@@ -662,7 +662,7 @@ new_dataset <- whole.dataset.no.dose.cross %>%
   gather(Root.mean.squared.error.x, Root.mean.squared.error.y, - Algorithm) %>%
   select(-Root.mean.squared.error.x) %>%
   arrange(Algorithm) %>%
-  mutate(selection=rep(c("Before", "After"), times=10))
+  mutate(selection=rep(c("Before", "After"), times=9))
 
 ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection)) +
   geom_bar(stat='identity', position='dodge') +
