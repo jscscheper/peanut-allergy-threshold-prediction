@@ -1,27 +1,24 @@
 ---
-title: "Intermediate Report Predicting Response Threshold of Peanut Provocations"
+title: "Intermediate Report - Predicting Response Threshold of Peanut Provocations"
 author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
 date: "`r Sys.Date()`"
 output: 
-  pdf_document:
+  pdf_document: 
     fig_caption: yes
+    keep_tex: yes
+header-includes: \usepackage{float}
 ---
 \fontfamily{arial}
-\fontsize{12}{15}
+\fontsize{10}{12}
 \selectfont
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
-knitr::opts_chunk$set(message=FALSE, warning=FALSE)
+knitr::opts_chunk$set(message=FALSE, warning=FALSE, fig.align='center', echo=FALSE)
 ```
 
-```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
+```{r, echo=FALSE, out.width='100%', out.height='110%'}
 knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
 ```
-
-# Abbreviations
-|Full Name                                    |Abbreviation|
-|---------------------------------------------|------------|
-|Exploratory Data Analysis                    |EDA         |
 
 \newpage
 \renewcommand{\contentsname}{Table of content}
@@ -29,10 +26,10 @@ knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
 
 \newpage
 # Introduction
-Peanut allergens can trigger a dangerous allergic reaction in an ever-increasing number of people each year. \cite{ncbi} This increase is seen across the developed world and is not limited to peanut allergy only. Factors contributing to this rise may include the Western way of living, pollution, dietary changes, and less exposure to microbes. However, science does not state a single explanation but bases this phenomenon on many theories. \cite{research-gate} As of recently, machine learning techniques have been part of revolutionary discoveries across the medical world. \cite{ncbi-II} Machine learning can discover trustworthy patrons in massive amounts of clinical and genomic data, which has the potential to enhance diagnostics and treatment; going so far as making personalized treatment a possibility. \cite{y} The potential that machine learning has to offer can be extended to a deeper understanding of the development of allergies related to peanuts.
+Peanut allergens can trigger a dangerous allergic reaction in an ever-increasing number of people each year. \cite{peanut-increase} This increase is seen across the developed world and is not limited to peanut allergy only. Factors contributing to this rise may include the Western way of living, pollution, dietary changes, and less exposure to microbes. However, science does not state a single explanation but bases this phenomenon on many theories. \cite{theories-rise-allergies} As of recently, machine learning techniques have been part of revolutionary discoveries across the medical world. \cite{role-ML-1} Machine learning can discover trustworthy patrons in massive amounts of clinical and genomic data, which has the potential to enhance diagnostics and treatment; going so far as making personalized treatment a possibility. \cite{role-ML-2} The potential that machine learning has to offer can be extended to a deeper understanding of the development of allergies related to peanuts.
 
-Originating from the information presented above, we can state the following research question: Is possible, using machine learning, to predict the height of a response threshold to peanut protein? As mentioned before, there are many theories which hypothesise the origin of peanut allergies. Therefore this study works with data describing food intake patterns as well as personal traits and characteristics. Using machine learning on the aforementioned data, the aim of this research is to find a subset of attributes which can predict the response threshold to peanut protein.  
-
+## Goal
+Originating from the information presented above, we can state the following research question, which has been agreed to with our client: Is possible, using machine learning, to predict the height of a response threshold to peanut protein? As mentioned before, there are many theories that hypothesize the origin of peanut allergies. Therefore this study works with data describing food intake patterns as well as personal traits and characteristics. Using machine learning on the aforementioned data, the aim of this research is to find a subset of attributes that can predict the response threshold to peanut protein.  
 \newpage
 # Materials and Methods
 A clinical dataset consisting of 183 attributes, containing patient characteristics and food intake of 65 patients, was utilized to determine contributing factors to developing peanut allergy. The number of patients with an allergy to peanuts ('positive provocations') added up to 32 instances, whereas the rest had no history of suffering from a peanut allergy ('negative provocations'). Positive provocations had a range of possible response threshold, ranging from 4 to 4.000 mg peanut protein. Since negative provocations do not exhibit a reaction, an arbitrary number of 15.000 mg peanut protein was filled in. In addition, a second dataset comprising microbiome data of the same patients was retrieved. However, data was not available for all patients; just 35 of the 65 patients had their microbiome recorded. For that reason, extensive research on this dataset has been postponed to a later stage.
@@ -41,53 +38,80 @@ The retrieved data was analyzed in Rstudio (version 4.0.2). The focus was on cle
 
 After cleaning the data, our focus turned to explore selecting machine learning algorithms that could predict the height of a response threshold. We used the open-source machine learning software Weka (version 3.8) to accomplish this. Weka is a work environment in which, i.e., performing (internal) steps in data mining, pre-processing data, and building a predictive model can be achieved. To negate and measure the effects of the inclusion of negative provocations, the dataset was split into two, with one containing both provocation types and the other only positives. Distinction was made between the subgroups patient characteristics and food intake to determine their influence and individual performance on predicting the class variable. A log-10 transformation was performed on the response threshold to reduce the range between different valuations. Algorithms were run on a training set and cross-validation with the leave-one-out method to measure potential overfitting. Besides exploring algorithms, the number of attributes compared to the number of instances created an imbalance, which causes overfitting in the outcomes of algorithms. To reduce the number of attributes significantly, attribute selection based on the outcomes generated by the evaluators CfsSubsetEval and CorrelationAttributeEval was performed. CfsSubsetEval was utilized in the forward and backward direction, which gave a BestFit set of attributes, whereas CorrelationAttributeEval generated a ranking based on Pearson correlation coefficient. Attributes with a correlation around zero in contrast to the class variable were removed.
 
+A flow chart is depicted in figure 1, which depicting the process described in detail above.
+
+```{r, fig.cap="\\label{fig:figs} A flowchart describing the whole pipeline in which the initial dataset is pre-processed in the EDA depicted blue, and the attribute selection shown in orange.", out.width="90%"}
+knitr::include_graphics('misc/figures/flowchart.PNG')
+```
+
 \newpage
 # Prelimary Results
 
-## Negative and positive provocations
-After removing attributes which a low Pearson correlation coefficient compared to the class variable, the performances of the algorithms used on the dataset containing both provocation types and the datset with only the positive provocations are compared below. These comparisons are found in figure 1 and figure two for both provocation types and the positive provocation, respectively. Figure 3 and figure 4 helps us understand potential overfitting depicting the resulting datasets trained and cross-validated. The attributes left for each dataset are shown in table  1 and 2. 
+## Negative and Positive Provocations
 
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-knitr::include_graphics('figures_report/Performance_both_before_after.pdf')
+```{r, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection.", echo=FALSE, out.width="65%"}
+knitr::include_graphics('misc/figures/Both_before_after.png')
 ```
 
-Figure 1 visualizes the performance of several machine learning algorithms before and after removing attributes for the dataset containing both provocation types. On the horizontal axis a selection of algorithms is found, on the x axis depicts the measurement of performance: the mean absolute error. Ideally the mean absolute error is as low as possible (ideally zero). The blue bars represent the performance of each algorithm before any attributes were removed, the red bar after the removal of attributes. Before attribute selection the dataset contained 170 attributes and after the selection 19 attributes. Resulting from the removal of in total 151 attributes, all algorithms, besides ZeroR, show improvement in performance. Impressive decrease of the mean absolute error is found using the SMOreg, RandomForest, LinearRegression and GaussianProcesses algorithms. SMOreg for example shows that the mean absolute error is approximately halved. 
+Figure 2 visualizes the performance of several machine learning algorithms before and after removing attributes for the dataset containing both provocation types. On the horizontal axis a selection of algorithms is found, on the x axis depicts the measurement of the performance, which is the root mean squared error. Ideally, the root squared absolute error is as low as possible. The blue bars represent the performance of each algorithm before any attributes were removed, the red bar after the removal of attributes. Before attribute selection the dataset contained 160 attributes and after the selection 19 attributes. Resulting from the removal of in total 141 attributes, all algorithms, besides ZeroR, show improvement in performance. An impressive decrease in the root mean squared error is found using the SMOreg, RandomForest, LinearRegression and GaussianProcesses algorithms. SMOreg for example shows that the root mean squared error is approximately halved. 
 
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-
-```
-
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-knitr::include_graphics('misc/figures/final_both_cross.PNG')
-```
-
-```{r}
+```{r, fig.cap="\\label{fig:figs} Prediciting the ThresholdCumupeanutprotein (response threshold) on a training set.", echo=FALSE}
 knitr::include_graphics('misc/figures/final_both_training.PNG')
 ```
 
-## Positive provocations
-
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-knitr::include_graphics('figures_report/Performance_positives_before_after.pdf')
-```
-
-For the dataset containing the positive provocations, a same figure is made depicting the difference in performance using different algorithms before and after attribute selection. This can be found in figure 2. Again, the algorithms used are listed in the y axis and the measurement of performance, the mean absolute error, is listed in the x axis. A similar trend found in figure one can be seen in this figure. 
-
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-knitr::include_graphics('misc/figures/final_positive_cross.PNG')
-```
-
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-knitr::include_graphics('misc/figures/final_positive_training.PNG')
-```
-
-```{r, fig.cap="\\label{fig:figs}", echo=FALSE}
-knitr::include_graphics('misc/figures/attribute-set_pos.PNG')
+```{r, fig.cap="\\label{fig:figs} Prediciting the ThresholdCumupeanutprotein (response threshold) on a cross-validated set.", echo=FALSE}
+knitr::include_graphics('misc/figures/final_both_cross.PNG')
 ```
 
 \newpage
-# Discussion
+The outcomes of the training and cross-validated set are depicted in figures 3 and 4. The algorithms are sorted on the correlation coefficient in both tables. As both tables are compared to each other, we observe that the training set exhibits overall lower error rates than the cross-validated set. When putting the results side-by-side, there is a high potential for overfitting. For instance, the MultilayerPerceptron has a relative absolute error of 2,19% on the training set. However, the MultilayerPerceptron scores on the same set of attributes, but now cross-validated, a relative absolute error of 67,48%. This is the most extreme difference between both tables but not the only example. These differences can persuade the presence of overfitting.
 
+```{r, fig.cap="\\label{fig:figs} The final set of attributes for both provocation types.", echo=FALSE, out.height="30%", out.width="30%"}
+knitr::include_graphics('misc/figures/attribute-set_both.PNG')
+```
 
-# Conclusion and Future Outlook
+Figure 5 shows the final set after attribute selection, which totals 19 attributes. The attributes are present in both subgroups - the patient characteristics and food intake. However, more attributes originated from the patient characteristics subgroup; these total up 11 attributes, where 10 of those were located in the symptoms group. The remaining attributes, eight to be exact, originated from the food intake subgroup. Numerous food intake attributes are fat-related, such as the attributes "om6.olie", "vet.vis", and "halverine".
 
+\newpage
+## Positive Provocations
+
+```{r, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection.", echo=FALSE, out.width="65%"}
+knitr::include_graphics('misc/figures/Positive_before_after.png')
+```
+
+For the dataset containing the positive provocations, the same figure is made depicting the difference in performance using various algorithms before and after attribute selection. This can be found in figure 7. Again, the algorithms used are listed in the y axis and the measurement of performance, the root mean squared error, is listed on the x-axis. After the attribute selection, the dataset only contains 21 attributes, compared to the 160 started with. A similar trend found in figure one can be seen in this figure, namely the increase of the performance after the attribute selection (in other words a smaller red bar compared with the blue bar). The outlier in this figure is the MultilayerPerceptron performance before the attribute selection. Before selecting attributes it starts just under an error of 6, only to drop to approximately 3.2 after removing 139 attributes. LinearRegression is the only algorithms that does not show the trend of improvement. It gains a higher root mean squared error when comparing both bars, showing it is not able to fit a correct model for this amount of data.
+
+```{r, fig.cap="\\label{fig:figs} Prediciting the ThresholdCumupeanutprotein (response threshold) on a training set.", echo=FALSE}
+knitr::include_graphics('misc/figures/final_positive_cross.PNG')
+```
+
+```{r, fig.cap="\\label{fig:figs} Prediciting the ThresholdCumupeanutprotein (response threshold) on a cross-validated set.", echo=FALSE}
+knitr::include_graphics('misc/figures/final_positive_training.PNG')
+```
+
+\newpage
+Figures 8 and 9 exhibits the outcome of the trained and cross-validated set, respectively. The signs of overfitting observed comparing figures 2 and 3 are present in these figures as well. The error rates, when observing the trained set, are showing overall lower values compared to figure 3 which depicts the cross-validated set. This might be since the number of attributes (19) is still high compared to the number of instances (32). Figures 6 and 7 exhibits the outcome of the trained and cross-validated set, respectively. The signs of overfitting observed comparing figures 2 and 3 are present in these figures as well. The error rates, when observing the trained set, are showing overall lower values compared to figure 3 which depicts the cross-validated set. This might be because the amount of attributes (19) is still high compared to the number of instances (32).
+
+```{r, fig.cap="\\label{fig:figs} The final set of attributes for the dataset containing the positive provocation.", echo=FALSE, out.width="50%", out.height="70%"}
+knitr::include_graphics('misc/figures/attribute-set_pos.PNG')
+```
+
+The final figure analyzed is figure 10 which contains the 21 attributes that are left after the attribute selection. All the attributes with a correlation coefficient above 0.28 are select as well as the attribute with a correlation coefficient under -0.28. The most common group is the food intake compared to the number of patient characteristics depicted in this figure. What strikes is the amount of food intake items that are fat-related, such as the attributes saturated fat, fat, halvarine, and omega6 oil. Only six of the 21 attributes left are patient characteristics.
+
+\newpage
+# Discussion and Outlook
+The differences in metrics observed between the training and cross-validated sets for both datasets have the potential to be a sign of overfitting. The occurrence seen with the MultilayerPerceptron in the dataset covering both provocation types is one of the most extreme cases. Here, the MultilayerPerceptron scored a 2,19% relative absolute error rate on the training set, whereas a much higher score of 67,48% was observed in the leave-one-out cross-validated set. The same can be said about the MultilayerPerceptron performed on positive provocations only. Exhibiting a 4,66% relative absolute error rate of 4,66% on the training set and 128,09% on the cross-validated set. These examples are about the same algorithm. However, multiple - if not all - algorithms show large differences in error rates between both the training and cross-validated set. This is observed in both datasets. As stated before, these differences are stating that there is some degree of overfitting presence. Attribute selection helped to reduce the amount of overfitting - as in almost every case the training set was predicted perfectly - but it was not removed in its entirety.
+
+The reason for overfitting can be linked back to the original data structure. Before attribute selection and the removal of attributes in the EDA, the project started with 183 attributes compared to 65 instances. This imbalance caused the training set to predict each response threshold perfectly, whereas the cross-validated set had outcomes with error rates far above 100%. Even with less considerable attributes, the difference between training and the cross-validated set is considerable. As the amount of attributes has already been reduced and did not solve the problem of overfitting, another option is to extend the number of instances by a process called data augmentation. With data augmentation, new instances are generated that resemble the original ones. It has the potential to reduce the effect of overfitting but is it not a guarantee, as new instances are not that different.
+
+The final attributes sets observed in both datasets were quite different but some food intakes were both fat-related. This might be interesting to report back on to our client. Working with Weka was time-consuming and not efficient, namely, the attribute selection was much manual work. Therefore, we are going to switch to Python as this is more efficient and contains more options concerning, for example, data augmentation. The final decision about taking the negative provocations to the next stage is something we want to discuss with our client.
+
+\newpage
+# References
+\begin{thebibliography}{9}
+\bibitem{peanut-increase} Mueller, Geoffrey A et al. “The molecular basis of peanut allergy.” Current allergy and asthma reports vol. 14,5 (2014): 429. \url{doi:10.1007/s11882-014-0429-5}
+\bibitem{theories-rise-allergies} Benedé, Sara et al. “The rise of food allergy: Environmental factors and emerging treatments.” EBioMedicine vol. 7 (2016): 27-34. doi:10.1016/j.ebiom.2016.04.012
+\bibitem{role-ML-1} Bohr, Adam, and Kaveh Memarzadeh. “The rise of artificial intelligence in healthcare applications.” Artificial Intelligence in Healthcare (2020): 25–60. doi:10.1016/B978-0-12-818438-7.00002-2
+\bibitem{role-ML-2} Ahuja, Abhimanyu S. “The impact of artificial intelligence in medicine on the future role of the physician.” PeerJ vol. 7 e7702. 4 Oct. 2019, \url{doi:10.7717/peerj.7702}
+\bibitem{Theme11} Scheper, D.; Werff van der, M.: "Predicting Response Threshold of Peanut Provocations."  18 Apr. 2021, \url{https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/}
+\end{thebibliography}
