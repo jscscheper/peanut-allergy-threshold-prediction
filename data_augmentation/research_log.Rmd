@@ -16,16 +16,22 @@ knitr::include_graphics('../misc/child-with-peanuts.jpg')
 ```
 
 \newpage
+\renewcommand{\contentsname}{Table of content}
+\tableofcontents
+
+\newpage
 # Log for Sprint 3
-In the previous Sprint period, we observed some overfitting in the models constructed for both in attributes reduced datasets (positives only and both provocation types). To combat the detected overfitting, which may be cased by the low amount of instances. There are 65, both negative and positive provocations, and 32 patients for the other dataset. One of the goal of this Sprint period is to perform a process called data augmentation to increase the amount of instances for both datasets. With data augmentation, new instances are generated based on the original ones. The project will be continued in Python, as Weka has its limitations, data augmentation being one of them. In addition, working with Weka was repetitive and involved a lot of clicking, which made it frustrating to work with. From now on, Python is now our to-go-to work environment. Data augmentation can be performed through many libraries in Python. We will present a few of them here and outline their pros and cons to get to final decision. Since Weka uses the ARFF format, these will be converted to a CSV format for an easier process.
+In the previous Sprint period, we observed some overfitting in the models constructed for both in attributes reduced datasets (positives only and both provocation types). Overfitting is caused by an imbalance between the amounts of attributes and instances. As there are 65, both negative and positive provocations, and 32 patients for the other dataset. One of the goals of this Sprint period is to perform a process called data augmentation to increase the number of instances for both datasets. With data augmentation, new instances are generated based on the original ones. The project will be continued in Python, as Weka has its limitations, data augmentation being one of them. Besides, working with Weka was repetitive and involved a lot of clicking, which made it frustrating to work with. From now on, Python is now our to-go-to work environment. Data augmentation can be performed through many libraries in Python. Not only will Python be used for data augmentation, but the continuation of this project. We will present a few of them here and outline their pros and cons to get to a final decision. Since Weka uses the ARFF format, these will be converted to a CSV format for an easier process.
 
-Other goals of this Sprint are to choose (if necessary) which dataset will be "final" so to speak, meaning that work has to be done on only one of the reduced datasets. This decision will be made in consideration with our client, mrs. Vlieg-Boerstra.
+Other goals of this Sprint are to choose (if necessary) which dataset will be "final" so to speak, meaning that work has to be done on only one of the reduced datasets. This decision will be made in consideration with our client, Mrs. Vlieg-Boerstra. Once we have consulted with the client, we will update this section on what our plans are regarding the future of both datasets.
 
-The microbiome data remained untouched during the period of Sprint 2. We have to see if we'd have the time to perform further research on this dataset this period, otherwise, it could be a goal in the next Sprint period.
+The microbiome data remained untouched during the period of Sprint 2. We have to see if we'd have the time to perform further research on this dataset this period, otherwise, it could be a goal in the next Sprint period. We already took a glance at the data structure and correlation of a merged dataset (peanut and microbiome datasets merged on matching ID numbers). After that, research regarding a merged dataset came to a halt as this dataset contains only 35 instances, 15 of them being positive provocations. The peanut dataset contained more information regarding our research goals, therefore it became somewhat forgotten. Future research would entail a more in-depth review of the data structure, merging the dataset with the reduced set of attributes of the peanut dataset, and performing some algorithms on the merged dataset. PCA is a process we'd like to perform in a later period, the microbiome data could be included here.
 
 \newpage
 # Data augmentation
-There are a large number of library options to perform data augmentation with. We are going to highlight a few of them and present their individual pros and cons to come to a final decision.
+Data augmentation is the process of artificially expanding the size of the training dataset by creating new, modified data based on existing instances. Data augmentation is not only used as a prevention for overfitting; it is also used for performance enhancement. Creating larger datasets is the norm in machine learning frameworks. \cite{} There are many Python libraries that support data augmentation. Namely, Tensorflow's Keras \cite{keras}, imbalanced-learn (version 0.8.0) (based on scikit-learn and scipy) \cite{imbalance-learn}, scikit-learn (version 0.24) \cite{sklearn}, Nlpaug (based on scikit-learn and scipy) \cite{Nlpaug} and DeltaPy (version 0.1.0) \cite{delta-py}. These libraries are just a few of the many more choices and recommendations we've come across. However, the named libraries seem to be the most prominent choices.
+
+Some of the libraries have extended purposes, such as Keras and sklearn, whereas others are more specialized in data augmentation. Keras or scikit-learn could also be useful to test an extended version of both datasets once data augmentation has been performed. Others might lack this functionality but there is always the choice to go back to Weka for testing purposes. Another choice is to do data augmentation on our own accord, since 
 
 \newpage
 # "Final" dataset
@@ -35,7 +41,11 @@ There are a large number of library options to perform data augmentation with. W
 
 \newpage
 # References
-
-
-
-
+\begin{thebibliography}{9}
+\bibitem{norm-larger-datasets} Junqué de Fortuny, Enric, David Martens, and Foster Provost. \textit{Predictive modeling with big data: is bigger really better?}, Big Data 1.4 (2013): 215-226.
+\bibitem{keras} TensorFlow's Keras: \url{https://www.tensorflow.org/}
+\bibitem{imbalance-learn} Imbalance Learn:  \url{https://imbalanced-learn.org/stable/}
+\bibitem{sklearn} scikit-learn: \url{https://scikit-learn.org/stable/index.html}
+\bibitem{Nlpaug} Nlpaug: \url{https://github.com/makcedward/nlpaug}
+\bibitem{delta-py} Snow, D; \textit{DeltaPy: A Framework for Tabular Data Augmentation in Python}, April 22, 2020, \url{http://dx.doi.org/10.2139/ssrn.3582219}
+\end{thebibliography}
