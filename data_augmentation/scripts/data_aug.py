@@ -25,9 +25,10 @@ def swap_attribute_vals(data):
 
 def shape_groups(data, *, groups=5):
     """
-    COULD BE MERGED WITH OTHER FUNCTION
+    Determine groups on the class variable. Negatives will be one,
+    big group, whereas positive provocations are subdued in an n
+    amount of groups (standard is 5).
     """
-    # Don't forget to remove
     data['ThresholdCumupeanutprotein'].describe()
     # Exclude negatives - if present
     distinct_types = data['ThresholdCumupeanutprotein'].eq(9.615805) == False
@@ -35,19 +36,32 @@ def shape_groups(data, *, groups=5):
     data['group'] = pd.qcut(data['ThresholdCumupeanutprotein'][distinct_types], q=groups)
     return data
 
-def generate_instances_gaus(data, *, instances=100):
+def generate_instances(data, *, instances=100):
     """
     Calculates the mean and standard deviation of all attributes,
-    creates new instances based on the gaussian method.
+    creates new instances based on the Gaussian method.
     """
     # Distinction between categorial and numeric
-    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
-    sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
-    # Remove group as we do not need it any longer
+    calculations = calculate_measurements(data)
+    mu, sd = calculations[0], calculations[1]
+    # Remove group as it served its purpose
     data = data.drop('group', 1)
     for i in range(instances):
+        # Pick a random group each time
+        n = random.randint(0, len(mu) - 1)
         # Add to a growing dataframe
-        data.loc[len(data)] = [random.gauss(mu[i][a], sd[i][a]) for a in range(len(mu[0]))]
+        data.loc[len(data)] = [random.gauss(mu[n][a], sd[n][a]) for a in range(len(mu[n]))]
+    return data
+
+def generate_instances_random(data, *, instances=100):
+    """
+    """
+    calculations = calculate_measurements(data)
+    mu, sd = calculations[0], calculations[1]
+    data = data.drop('group', 1)
+    for in in range(instances):
+        n = random.randint(0, len(mu) - 1)
+        data.loc[len(data)] = [func(mu[n][a], sd[n][a] for a in range(len(mu[n])]
     return data
 
 def main():
@@ -58,7 +72,7 @@ def main():
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     pos_only = pd.read_csv("~/Desktop/positives_only.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
-    # Determine groups (testing)
+    # Determine groups
     both_types = shape_groups(both_types)
     pos_only = shape_groups(pos_only)
     # Generate new instances
