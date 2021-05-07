@@ -1,3 +1,4 @@
+# Imports
 import pandas as pd
 import numpy as np
 import random
@@ -11,20 +12,16 @@ from sklearn.mixture import GaussianMixture as GMM
 # Functions
 def calculate_measurements(data):
     """
-    COULD BE MERGED WITH OTHER FUNCTION
+    Calculates mu and sd for each column
     """
-    for row in data.groupby(by='group'):
-        print("row: ", row)
-        for attribute in row:
-            print(attribute)
-    mu = [[np.mean(row[attribute]) for attribute in row] for row in data.groupby(by='group')]
-    sd = [[np.std(row[attribute]) for attribute in row] for row in data.groupby(by='group')]
+    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
+    sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
     return mu, sd
 
 def swap_attribute_vals(data):
     """
     """
-    pass
+    #df.reindex(['a','c','b'])
 
 def shape_groups(data, *, groups=5):
     """
@@ -32,8 +29,10 @@ def shape_groups(data, *, groups=5):
     """
     # Don't forget to remove
     data['ThresholdCumupeanutprotein'].describe()
-    data['group'] = pd.qcut(data['ThresholdCumupeanutprotein'], q=groups)
-    print(data)
+    # Exclude negatives - if present
+    distinct_types = data['ThresholdCumupeanutprotein'].eq(9.615805) == False
+    # (Still introduces NaN values for negatives!)
+    data['group'] = pd.qcut(data['ThresholdCumupeanutprotein'][distinct_types], q=groups)
     return data
 
 def generate_instances_gaus(data, *, instances=100):
@@ -42,24 +41,29 @@ def generate_instances_gaus(data, *, instances=100):
     creates new instances based on the gaussian method.
     """
     # Distinction between categorial and numeric
-    m = calculate_measurements(data)
-    new_instances = [[random.gauss(m[0][a], m[1][a]) + m[0][a] for a in range(len(m))] for i in range(instances)]
-    return data.append(new_instances)
+    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
+    sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
+    # Remove group as we do not need it any longer
+    data = data.drop('group', 1)
+    for i in range(instances):
+        # Add to a growing dataframe
+        data.loc[len(data)] = [random.gauss(mu[i][a], sd[i][a]) for a in range(len(mu[0]))]
+    return data
 
-# Read in files; replace ? to 0
 def main():
     """
     """
-    both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv")\
+    # Read in data
+    both_types = pd.read_csv("~/Desktop/both_types.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
-    pos_only = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv")\
+    pos_only = pd.read_csv("~/Desktop/positives_only.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
+    # Determine groups (testing)
+    both_types = shape_groups(both_types)
     pos_only = shape_groups(pos_only)
-    #swap_attribute_vals(pos_only)
-    print(generate_instances_gaus(pos_only, instances=5))
-    
-    # test_both = generate_instances(both_types, instances=10)
-    # test_posi = generate_instances(pos_only, instances=10)
+    # Generate new instances
+    new_pos = generate_instances_gaus(pos_only, instances=2)
+    new_both = generate_instances_gaus(both_types, instances=2)
     
     ## For future use:
     #arr_class = np.sort(test_posi.ThresholdCumupeanutprotein)
