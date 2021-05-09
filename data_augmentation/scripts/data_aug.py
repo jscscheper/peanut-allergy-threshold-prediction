@@ -28,8 +28,9 @@ def swap_attribute_vals(data, *, instances=100):
     """
     # Determine the share of each (unique) value
     ## Extend to per group! (negative and positive)
-    data = data.drop('group', 1)
-    perc_unique = [[data[col].unique(), data[col].value_counts()/len(data)] for col in data]
+    # If group exists, remove it from the dataframe
+    data = data.drop('group', axis=1, errors='ignore')
+    perc_unique = [(data[col].unique(), data[col].value_counts()/len(data)) for col in data if col != 'group']
     for i in range(instances):
         part = [random.choices(counts, weights=percentage) for counts, percentage in perc_unique]
         data.loc[len(data)] = [item for sub_list in part for item in sub_list]
@@ -42,7 +43,6 @@ def shape_groups(data, *, groups=5):
     big group, whereas positive provocations are subdued in an n
     amount of groups (standard is 5).
     """
-    # data['ThresholdCumupeanutprotein'].describe()
     # Exclude negatives - if present
     distinct_types = data['ThresholdCumupeanutprotein'].eq(9.615805) == False
     # (Still introduces NaN values for negatives!)
@@ -68,11 +68,11 @@ def generate_instances(data, *, instances=100):
     return data
 
 
-def generate_instances_random(data, *, func=random.gauss, instances=100):
+def generate_instances_alternative(data, *, func=random.gauss, instances=100):
     """
     Calculates the mean and standard deviation of all attributes,
-    creates new instances based on a given function, where
-    the Gaussian method is seen as standard.
+    creates new instances based on a given function;the Gaussian
+    method is seen as standard.
     """
     # Distinction between categorial and numeric
     calculations = calculate_measurements(data)
@@ -89,9 +89,14 @@ def generate_instances_random(data, *, func=random.gauss, instances=100):
 
 if __name__ == "__main__":
     # Test data; evaluation in other script
-    both_types = pd.read_csv("~/Desktop/both_types.csv")\
+    both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     groups = shape_groups(both_types)
-    new_instances = generate_instances_random(both_types, instances=10)
-    print("=== Existing and newly generated instances ===")
+    ## Combine?
+    new_numeric = generate_instances(groups.iloc[:, 11:], instances=10)
+    new_categorial = swap_attribute_vals(groups.iloc[:, : 11], instances=10)
+    # Merge both
+    new_instances = pd.concat([new_categorial, new_numeric], axis=1, ignore_index=True)
+    print("=== Existing ({}) and newly ({}) generated instances ===".format(
+        len(both_types), len(new_instances)-len(both_types)))
     print(new_instances)
