@@ -43,6 +43,8 @@ This section briefly shows the correlation value, p-value and R-squared value of
 ```{r}
 library(ggplot2)
 library(corrr)
+library(dplyr)
+library(kableExtra)
 
 data <- read.table('/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/final_dataset.csv', sep = ",", header = TRUE)
 food <- data[67:168]
@@ -57,10 +59,10 @@ dataframe.stats <- cbind(p.values, correlation.values, r.squared)
 colnames(dataframe.stats) <- c("P-value", "spearman correlation", "R-squared")
 dataframe.stats <- format(dataframe.stats, digits = 3)
 
-kable(dataframe.stats,
+kable(dataframe.stats, "latex", longtable=T,
   caption = "P-value, spearman correlation and the R-squared value for each attribute compared with the ThresholdCumuProtein value (class variable)",
-  booktabs = T, row.names = F) %>%
-  kable_styling(latex_options = c("scale_down", "hold_position"))
+  booktabs = T) %>%
+  kable_styling(latex_options="scale_down",, font_size = 7)
 ```
 
 Table 1 shows us the p-value, spearman correlation and the R-squared value, respectively. These values where calculated by our client as well, therefore these measurements above serve for comparison reasons.
