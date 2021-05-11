@@ -25,7 +25,7 @@ def add_noise(data, func, instances):
         # Pick a random group each time
         n = random.randint(0, len(mu) - 1)
         # Add to a growing dataframe
-        new_data.loc[len(new_data)] = [func(mu[n][a], sd[n][a]) for a in range(len(mu[n]))]
+        new_data.loc[len(new_data)] = [round(func(mu[n][a], sd[n][a]), ndigits=6) for a in range(len(mu[n]))]
     return new_data
 
 
@@ -85,23 +85,34 @@ def wrapper(data, index, func, instances, groups):
 
 def generate_instances(data, index, *, func=random.gauss, instances=100, groups=5):
     """
+    A function that generates new instances by directing and calling upon other functions.
+    Main focus is on treating dataframes
+    Parameters:
+        - data: a dataframe
+        - index: distinction between categorical and numeric data
+        (Optional)
+        - func: function that is used for generating new, numeric columns
+        - instances: the amount of new instances
+        - groups: amount of groups for splitting the class in
     """
     if index == 11:
-        # Split up
+        # Distribute instances over two function calls
         instances = round(instances/2)
+        # Split the data over positive and negative provocations
         mask = data['ThresholdCumupeanutprotein'] == 9.615805
-        data_neg, data_pos = wrapper(data[mask], index=index, func=func, instances=instances, groups=groups), wrapper(data[~mask], index=index, func=func, instances=instances, groups=groups)
+        data_neg = wrapper(data[mask], index=index, func=func, instances=instances, groups=groups)
+        data_pos = wrapper(data[~mask], index=index, func=func, instances=instances, groups=groups)
         data = pd.concat([data_neg, data_pos], axis=0)    
     else:
         data = wrapper(data, index=index, func=func, instances=instances, groups=groups)
     return data
 
 if __name__ == "__main__":
-    # Test data; evaluation in other script
+    # Test data on both types; evaluation in other script
     both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Run with standard settings and ten instances
     new_dataset = generate_instances(both_types, index=11, instances=10)
-    print("=== Existing ({}) and newly ({}) generated instances ===".format(
+    print("=== Existing ({} instances) and newly ({} instances) generated instances ===".format(
         len(both_types), len(new_dataset)-len(both_types)))
     print(new_dataset)
