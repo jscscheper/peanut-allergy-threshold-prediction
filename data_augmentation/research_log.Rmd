@@ -36,7 +36,7 @@ Some of the libraries have extended purposes, such as Keras and sklearn, whereas
 \newpage
 # "Final" dataset
 
-\newpage
+\newpageo
 # Correlation, p-value and R-squared
 This section briefly shows the correlation value, p-value and R-squared value of each attribute compared to the ThresholdCumuProteinValue (class value) attribute. This to compare the values with the results of our client.
 
@@ -81,7 +81,51 @@ positive.patient.IDs <- unique(microbiome.patients$ID[microbiome.patients$provoc
 
 ```
 
-The microbiome dataset contains a total of `r toString(length(patient.IDs))`, of which `r toString(length(positive.patient.IDs))` are positive. The original dataset contained the data of 32 patients with positive provocations. Because a technical error in the lab during the analysis of the microbiome data, half of the data is unfortunately lost. Below the spread of the microbiome data per sample type, phyla, intensity and fragment length is briefly analyzed. The next part will focuss on whether the TherholdCumuProtein attribute can be predicted better with the help of these new attributes mentioned before (only for the 16 positive patients in the merged dataset). 
+The microbiome dataset contains a total of `r toString(length(patient.IDs))`, of which `r toString(length(positive.patient.IDs))` are positive. The original dataset contained the data of 32 patients with positive provocations. Because a technical error in the lab during the analysis of the microbiome data, half of the data is unfortunately lost. Below the spread of the microbiome data per sample type, phyla, intensity and fragment length is briefly analyzed. The next part will focuss on whether the TherholdCumuProtein attribute can be predicted better with the help of these new attributes mentioned before (only for the 16 positive patients in the merged dataset).
+
+## Distribution attributes microbiome
+
+```{r}
+library(ggplot2)
+library(plotrix)
+library(RColorBrewer)
+
+microbiome <- microbiome.patients[c(1, 171:174)]
+#hist(microbiome$Fragment.length)
+#hist(log2(microbiome$Intensity))
+#hist(microbiome$Intensity)
+
+density.micro <- function(column) {
+  ggplot(aes(column)) +
+  geom_density(fill=" lightblue")
+}
+
+patients.IDs <- as.data.frame(summary(as.factor(microbiome$ID)))
+slices <- patients.IDs$`summary(as.factor(microbiome$ID))`
+lbls <- rownames(patients.IDs)
+pie(slices, labels = lbls, cex=0.7, )
+
+colors  <-
+
+microbiome %>%
+  ggplot(aes(log2(Fragment.length))) +
+    geom_density(fill="lightblue")
+microbiome %>%
+  ggplot(aes(log2(Intensity))) +
+    geom_density(fill="lightblue")
+microbiome %>%
+  ggplot(aes(Sample.type)) +
+    geom_bar(aes(fill=Sample.type)) +
+      theme_bw()
+microbiome %>%
+  ggplot(aes(as.factor(Phylum), fill=Phylum)) +
+    geom_bar(fill=brewer.pal(n = 3, name = "Set2")) +
+      theme_bw()
+```
+
+```{r}
+micro.per.patient <- data.frame(merge(aggregate(microbiome[2:3], list(microbiome$ID), mean), aggregate(microbiome[4:5], list(microbiome$ID), summary)), row.names = 1)
+```
 
 \newpage
 # References
