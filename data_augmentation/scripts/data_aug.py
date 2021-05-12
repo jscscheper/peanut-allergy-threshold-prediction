@@ -25,7 +25,8 @@ def add_noise(data, func, instances):
         # Pick a random group each time
         n = random.randint(0, len(mu) - 1)
         # Add to a growing dataframe
-        new_data.loc[len(new_data)] = [round(func(mu[n][a], sd[n][a]), ndigits=6) for a in range(len(mu[n]))]
+        part = [round(func(mu[n][a], sd[n][a]), ndigits=6).clip(min=0) for a in range(len(mu[n]))]
+        new_data.loc[len(new_data)] = part
     return new_data
 
 
