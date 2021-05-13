@@ -12,6 +12,9 @@ __type__ = "Module"
 import pandas as pd
 import numpy as np
 import random
+import warnings
+
+from pandas.core.common import SettingWithCopyWarning
 
 # Functions
 def add_noise(data, func, instances):
@@ -96,6 +99,7 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
         - instances: the amount of new instances
         - groups: amount of groups for splitting the class in
     """
+    warnings.simplefilter(action="ignore", category=SettingWithCopyWarning)
     if index == 11:
         # Distribute instances over two function calls
         instances = round(instances/2)
