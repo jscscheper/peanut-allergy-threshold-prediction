@@ -127,6 +127,43 @@ microbiome %>%
 micro.per.patient <- data.frame(merge(aggregate(microbiome[2:3], list(microbiome$ID), mean), aggregate(microbiome[4:5], list(microbiome$ID), summary)), row.names = 1)
 ```
 
+## Process instances
+
+```{r}
+boxplot(microbiome.data$Intensity)
+```
+
+```{r}
+norm_minmax <- function(x){
+  (x- min(x)) /(max(x)-min(x))
+}
+
+microbiome$Intensity <- norm_minmax(microbiome$Intensity)
+```
+
+```{r}
+library(dplyr)
+library(reshape)
+
+summarized.intensity <- microbiome %>%
+  group_by(ID, Phylum) %>%
+  summarise_at(vars(Intensity), funs(mean(., na.rm = TRUE)))
+
+#final.dataset <- merge(data, summarized.intensity, by="ID")
+summarized.intensity <- summarized.intensity %>% 
+  mutate(Bacteriodetes = Intensity[Phylum=="Bacteroidetes"],
+         FAFV = Intensity[Phylum=="FAFV"],
+         Proteobacteria = Intensity[Phylum=="Proteobacteria"])
+
+summarized.intensity <- summarized.intensity[seq(1, nrow(summarized.intensity), 3), ]
+summarized.intensity <- summarized.intensity[-c(2,3)]
+```
+
+```{r}
+final.dataset <- merge(data, summarized.intensity, by="ID")
+```
+
+
 \newpage
 # References
 \begin{thebibliography}{9}
