@@ -1,9 +1,18 @@
+#!/usr/bin/env python3
+
+"""
+Script to write arff to csv.
+"""
+
+# Information
+__author__ = "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+__date__ = "07/05/2021"
+__type__ = "Script"
+
+# Imports
 import os
 
-# Getting all the arff files from the current directory
-files = [arff for arff in os.listdir('.') if arff.endswith(".arff")]
-
-# Function for converting arff list to csv list
+# Functions
 def toCsv(text):
     data = False
     header = ""
@@ -28,11 +37,14 @@ def toCsv(text):
     return new_content
 
 
-# Main loop for reading and writing files
-for file in files:
-    with open(file, "r") as inFile:
-        content = inFile.readlines()
-        name, ext = os.path.splitext(inFile.name)
-        new = toCsv(content)
-        with open(name + ".csv", "w") as outFile:
-            outFile.writelines(new)
+if __name__ == "__main__":
+    # All ARFFs in directory to csv format
+    files = [arff for arff in os.listdir('.') if arff.endswith(".arff")]
+    # Main loop for reading and writing files
+    for file in files:
+        with open(file, "r") as inFile:
+            content = inFile.readlines()
+            name, ext = os.path.splitext(inFile.name)
+            new = toCsv(content)
+            with open(name + ".csv", "w") as outFile:
+                outFile.writelines(new)
