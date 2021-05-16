@@ -132,24 +132,16 @@ def visualize_training(data, model):
     """
     # Split data
     predicted, y, scores = data[0], data[1], data[2]
-    fig, ax = plt.subplots()
-    ax.scatter(y, predicted, edgecolors=(0, 0, 0))
-    ax.plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
-    ax.set_title(f'Training results gathered from the {model} function')
-    ax.set_xlabel('Measured')
-    ax.set_ylabel('Predicted')
-    plt.show()
-
-
-def visualize_training_scores(data, model):
-    """
-    Could be merged with the other training visualization function.
-    """
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(2, 1)
+    ax[0].scatter(y, predicted, edgecolors=(0, 0, 0))
+    ax[0].plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
+    ax[0].set_title(f'Training results gathered from the {model} function')
+    ax[0].set_xlabel('Measured')
+    ax[0].set_ylabel('Predicted')
     column_labels=["Metric", "Training", "Test"]
-    ax.axis('tight')
-    ax.axis('off')
-    ax.table(cellText=data, colLabels=column_labels, loc="center")
+    ax[1].axis('tight')
+    ax[1].axis('off')
+    table = ax[1].table(cellText=scores, colLabels=column_labels, loc="center")
     plt.show()
 
 
@@ -175,6 +167,14 @@ def visualize_cross(data, model):
     # Hide x labels and tick labels for top plots and y ticks for right plots.
     for ax in axs.flat:
         ax.label_outer()
+        
+    #column_labels=["Metric", "Training", "Test"]
+    #ax[1].axis('tight')
+    #ax[1].axis('off')
+    #table = ax[1].table(cellText=scores, colLabels=column_labels, loc="center")
+    #plt.show()
+
+    
 
 
 
