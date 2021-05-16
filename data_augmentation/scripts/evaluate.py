@@ -68,9 +68,6 @@ def train(data, model, *, scoring=[mean_absolute_error, mean_squared_error,
     A function that trains a model and returns
     the prediction and the actual class values.
     """
-    # tmp
-    if model == "SVR":
-        model = SVR(kernel='poly', epsilon=0.001)
     # Split class from the dataset
     x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
     # Define parameters for splitting the data
@@ -80,14 +77,13 @@ def train(data, model, *, scoring=[mean_absolute_error, mean_squared_error,
     # Split up in training- and testset
     x_train, y_train = x.iloc[indices[:-perc_split]], y.iloc[indices[:-perc_split]]
     x_test, y_test = x.iloc[indices[-perc_split:]], y.iloc[indices[-perc_split:]]
-    # Define the model
-    model = model()
     # Fit the model with training data
     model.fit(x_train, y_train)
     # Make predictions based on testdata
     prediction = model.predict(x_test)
     # Construct a scoring table
-    scores = [[f"{metric.__name__}", metric(y_train, model.predict(x_train)), metric(y_test, prediction)] for metric in scoring]
+    scores = [[f"{metric.__name__}", round(metric(y_train, model.predict(x_train)), ndigits=2),
+               round(metric(y_test, prediction), ndigits=2)] for metric in scoring]
     # Return values with converting 'y_test' to a numpy array
     return prediction, y_test.to_numpy(), scores
 
@@ -132,16 +128,19 @@ def visualize_training(data, model):
     """
     # Split data
     predicted, y, scores = data[0], data[1], data[2]
-    fig, ax = plt.subplots(2, 1)
-    ax[0].scatter(y, predicted, edgecolors=(0, 0, 0))
-    ax[0].plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
-    ax[0].set_title(f'Training results gathered from the {model} function')
-    ax[0].set_xlabel('Measured')
-    ax[0].set_ylabel('Predicted')
+    fig, ax = plt.subplots()
+    ax.scatter(y, predicted, edgecolors=(0, 0, 0))
+    ax.plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
+    ax.set_title(f'Training results gathered from the {model} function')
+    ax.set_xlabel('Measured')
+    ax.set_ylabel('Predicted')
+
+    # Table
+    fig, ax = plt.subplots()
     column_labels=["Metric", "Training", "Test"]
-    ax[1].axis('tight')
-    ax[1].axis('off')
-    table = ax[1].table(cellText=scores, colLabels=column_labels, loc="center")
+    ax.axis('tight')
+    ax.axis('off')
+    table = ax.table(cellText=scores, colLabels=column_labels, loc="center")
     plt.show()
 
 
@@ -167,17 +166,21 @@ def visualize_cross(data, model):
     # Hide x labels and tick labels for top plots and y ticks for right plots.
     for ax in axs.flat:
         ax.label_outer()
-        
-    #column_labels=["Metric", "Training", "Test"]
-    #ax[1].axis('tight')
-    #ax[1].axis('off')
-    #table = ax[1].table(cellText=scores, colLabels=column_labels, loc="center")
-    #plt.show()
+
+    # Table
+    fig, ax = plt.subplots()
+    metrics = ['test_neg_mean_absolute_error', 'test_neg_root_mean_squared_error',
+               'test_neg_mean_absolute_percentage_error']
+    metric_names = ['mean_absolute_error', 'root_mean_squared_error',
+                    'mean_absolute_percentage_error']
+    scores = [[metric_names[i], round(np.mean(abs(scores[metric])), ndigits=2)] for i, metric in enumerate(metrics)]
+    column_labels=["Metric", "Mean score"]
+    ax.axis('tight')
+    ax.axis('off')
+    table = ax.table(cellText=scores, colLabels=column_labels, loc="center")
+    plt.show()
 
     
-
-
-
 def train_and_cross(data, model, *, scoring=[
                        'neg_mean_absolute_error',
                        'neg_mean_squared_error',
@@ -217,16 +220,13 @@ def main():
     write_csv(new_both, name=f'both_{args.instances}')
     write_csv(new_pos, name=f'pos_{args.instances}')
     # Test on multiple algorithms at once, with the same settings as used in Weka
-    models_both = [RandomForestRegressor, SVR, GPR]
-    models_pos = [SVR, GPR, LinearRegression]
-    models_both_cross = [RandomForestRegressor(), SVR(kernel='poly', epsilon=0.001), GPR()]
-    models_pos_cross = [SVR(kernel='poly', epsilon=0.001), GPR(), LinearRegression()]
-    # Training
+    models_both = [RandomForestRegressor(), SVR(kernel='poly', epsilon=0.001), GPR(kernel=DotProduct() + WhiteKernel())]
+    models_pos = [SVR(kernel='poly', epsilon=0.001), GPR(kernel=DotProduct() + WhiteKernel()), LinearRegression()]
+    # Training and cross-validation
     train_both = [train(new_both, model=model) for model in models_both]
     train_pos = [train(new_pos, model=model) for model in models_pos]
-    # Cross-validation
-    cross_both = [cross_val(new_both, model=model) for model in models_both_cross]
-    cross_pos = [cross_val(new_pos, model=model) for model in models_pos_cross]
+    cross_both = [cross_val(new_both, model=model) for model in models_both]
+    cross_pos = [cross_val(new_pos, model=model) for model in models_pos]
     # Basic visualization (training only)
     visualize_training(train_both[0])
     visualize_training(train_pos[0])
