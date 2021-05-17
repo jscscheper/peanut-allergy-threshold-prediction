@@ -109,7 +109,14 @@ patients.IDs <- as.data.frame(summary(as.factor(microbiome$ID)))
 slices <- patients.IDs$`summary(as.factor(microbiome$ID))`
 lbls <- rownames(patients.IDs)
 pie(slices, labels = lbls, cex=0.7, )
-
+microbiome %>%
+  ggplot(aes(fill=Phylum, x=as.factor(ID), y=ID)) +
+  geom_bar(position = "stack", stat = "identity") +
+  theme_bw() +
+  ggtitle("RFU Intensity measures per patient for each Phyla (Genus)") +
+  labs(x="Patients", y="Phyla counts") +
+  scale_x_discrete(labels = NULL) +
+  theme(plot.title = element_text(size = 12))
 microbiome %>%
   ggplot(aes(log2(Fragment.length))) +
     geom_density(fill="lightblue")
@@ -121,9 +128,11 @@ microbiome %>%
     geom_bar(aes(fill=Sample.type)) +
       theme_bw()
 microbiome %>%
-  ggplot(aes(as.factor(Phylum), fill=Phylum)) +
+  ggplot(aes(as.factor(Phylum), fill=Phylum), xlab="Phyla (genus type)") +
     geom_bar(fill=brewer.pal(n = 3, name = "Set2")) +
-      theme_bw()
+      theme_bw() +
+  ggtitle("The distribution of the phyla present in the microbiome dataset") +
+  labs(x="Phylum (Genus type)")
 ```
 
 ```{r}
@@ -181,21 +190,35 @@ positive.merged <- merge(data[c(1,5,8,10,23,31,52,68,71,72,91,102,103,117,119,12
 positive_negative.merged <- merge(data[c(1,9,31,34,36,37,40,42,43,45,48,50,52,70,73,88,113,120,139,142,145)], positive_negative.intensity, by="ID")
 positive_negative.merged <- positive_negative.merged[-c(24,26),]
 positive.merged <- positive.merged[-c(12),]
-
-#write.arff(positive.merged, file="/commons/docent/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positive_merged.arff")
-#write.arff(positive_negative.merged, file="/commons/docent/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positive_negative_merged.arff")
-#write.csv(final.dataset, file="/commons/docent/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/final_microbiome_patients.csv", row.names = FALSE)
 ```
 
 ## Both provocations
 
 ### Gaussian processes, RandomForest, SMOreg
 
+```{r}
+library(reshape2)
+top.three.both.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positives_negatives_performace.csv", sep = ";")
+top.three.both <- read.csv("~/Desktop/peanut-allergy/weka/summaries/complete/final_cross_validated.csv", sep = ";")
+top.three.both <- top.three.both[c(4,6,8),]
+plot.both <- as.data.frame(top.three.both.merged)
+plot.both <- rbind(plot.both, top.three.both)
+plot.both <- cbind(plot.both, status=c("After", "After", "After", "Before", "Before", "Before"))
+plot.both %>%
+  ggplot(aes(fill=status, x=Algorithm, y=Correlation.coefficient))+
+  geom_bar(position="dodge", stat="identity") +
+  coord_flip()
+```
 
-
-## Po
+## Positives
 
 ### GaussianProcesses, Linear Regression, SMOreg
+
+```{r}
+top.three.positives.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")
+top.three.positives <- read.csv("~/Desktop/peanut-allergy/weka/summaries/without-negatives/attribute_selection/CorrelationEval/25_attributes.csv", sep = ";")
+top.three.positives <- top.three.positives[c(6,7,9),]
+```
 
 \newpage
 # References
