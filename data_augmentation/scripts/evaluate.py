@@ -57,7 +57,7 @@ def write_csv(data, *, name='name.csv'):
     if not name.endswith('.csv'):
         name = name + '.csv'
     # Check whether path is unique - otherwise make it unique
-    path = is_unique("C:/Users/Dennis/Desktop/CSVs/{}".format(name))
+    path = is_unique("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/new_datasets/{}".format(name))
     # Write pd dataframe to csv (to commons)
     data.to_csv(path, index=False, header=True)
 
@@ -131,7 +131,7 @@ def visualize_training(data, model):
     fig, ax = plt.subplots()
     ax.scatter(y, predicted, edgecolors=(0, 0, 0))
     ax.plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
-    ax.set_title(f'Training results gathered from the {model} function')
+    ax.set_title(f'Training results gathered from the {model.__name__} function')
     ax.set_xlabel('Measured')
     ax.set_ylabel('Predicted')
 
@@ -149,7 +149,7 @@ def visualize_cross(data, model):
     """
     scores, predictions = data[0], data[1]
     fig, axs = plt.subplots(2, 2)
-    fig.suptitle(f"Result score metrics of cross-validation on {model}", fontsize="x-large")
+    fig.suptitle(f"Result score metrics of cross-validation on {model.__name__}", fontsize="x-large")
     axs[0, 0].plot(abs(scores['test_neg_mean_absolute_error']))
     axs[0, 0].set_title('Mean absolute error')
     axs[0, 1].plot(abs(scores['test_neg_root_mean_squared_error']),
@@ -194,7 +194,7 @@ def train_and_cross(data, model, *, scoring=[
         skplt.estimators.plot_learning_curve(
         model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
         n_jobs=-1, figsize=(6, 4), title_fontsize="large",
-        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
+        text_fontsize="large", title=f"{model.__name__} Learning Curve based on {scoring[i]}")
 
 def main():
     """
@@ -209,9 +209,9 @@ def main():
                         help="Amount of instances", metavar='')
     args = parser.parse_args()
     # Load in existing data; replace '?' (former NaNs) to zero
-    both_types = pd.read_csv("~/Desktop/both_types.csv") \
+    both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
-    pos_only = pd.read_csv("~/Desktop/positives_only.csv") \
+    pos_only = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Generate new instances
     new_pos = da.generate_instances(pos_only, index=5, instances=args.instances)
