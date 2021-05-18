@@ -17,19 +17,32 @@ import warnings
 from pandas.core.common import SettingWithCopyWarning
 
 # Functions
-def add_noise(data, func, instances):
+def wrapper(data, func, instances):
     """
     Add noise to new numeric instances.
     """
+    # Distinction between categorial and numeric
+    groups = shape_groups(data, groups=groups)
+    # Add group column (last column) to the subset
+    categorical_set = pd.concat([groups.iloc[:, : index], groups['group']], axis=1)
+    numeric_set = groups.iloc[:, index:]
+    # Calculate probability
+    perc_unique = [[(group[col].unique(), group[col].value_counts()/len(group)) for col in group if col != 'group']
+                   for name, group in categorical_set.groupby(by='group')]
+    # Calculate sd and mu
     mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
     sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
+    # Drop group
     new_data = pd.DataFrame(columns=data.columns).drop('group', 1)
     for i in range(instances):
         # Pick a random group each time
         n = random.randint(0, len(mu) - 1)
         # Add to a growing dataframe
-        part = [round(func(mu[n][a], sd[n][a]), ndigits=6).clip(min=0) for a in range(len(mu[n]))]
-        new_data.loc[len(new_data)] = part
+        new_cat = [random.choices(counts, weights=percentage) for counts, percentage in perc_unique[n]]
+        new_cat = [item for sub_list in new_cat for item in sub_list]    
+        new_num = [round(func(mu[n][a], sd[n][a]), ndigits=6).clip(min=0) for a in range(len(mu[n]))]
+        # Add a growing to dataframe
+        new_data.loc[len(new_data)] = pd.concat([new_cat, new_num], axis=0)
     return new_data
 
 
