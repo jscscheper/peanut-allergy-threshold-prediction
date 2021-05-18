@@ -86,7 +86,7 @@ positive.patient.IDs <- unique(microbiome.patients$ID[microbiome.patients$provoc
 
 ```
 
-The microbiome dataset contains a total of `r toString(length(patient.IDs))`, of which `r toString(length(positive.patient.IDs))` are positive. The original dataset contained the data of 32 patients with positive provocations. Because a technical error in the lab during the analysis of the microbiome data, half of the data is unfortunately lost. Below the spread of the microbiome data per sample type, phyla, intensity and fragment length is briefly analyzed. The next part will focuss on whether the TherholdCumuProtein attribute can be predicted better with the help of these new attributes mentioned before (only for the 16 positive patients in the merged dataset).
+The microbiome dataset contains a total of `r toString(length(patient.IDs))` patients, of which `r toString(length(positive.patient.IDs))` are positive. The original dataset contained the data of 32 patients with positive provocations. Because a technical error in the lab during the analysis of the microbiome data, half of the data is unfortunately lost. Below the spread of the microbiome data per sample type, phyla, intensity and fragment length is briefly analyzed. The next part will focuss on whether the TherholdCumuProtein attribute can be predicted better with the help of these new attributes mentioned before (only for the 16 positive patients in the merged dataset).
 
 ## Distribution attributes microbiome
 
@@ -197,17 +197,20 @@ positive.merged <- positive.merged[-c(12),]
 ### Gaussian processes, RandomForest, SMOreg
 
 ```{r}
-library(reshape2)
+library(ggplot2)
 top.three.both.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positives_negatives_performace.csv", sep = ";")
 top.three.both <- read.csv("~/Desktop/peanut-allergy/weka/summaries/complete/final_cross_validated.csv", sep = ";")
 top.three.both <- top.three.both[c(4,6,8),]
-plot.both <- as.data.frame(top.three.both.merged)
-plot.both <- rbind(plot.both, top.three.both)
+plot.both <- rbind(top.three.both.merged, top.three.both)
 plot.both <- cbind(plot.both, status=c("After", "After", "After", "Before", "Before", "Before"))
+```
+
+```{r}
 plot.both %>%
-  ggplot(aes(fill=status, x=Algorithm, y=Correlation.coefficient))+
+  ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
   geom_bar(position="dodge", stat="identity") +
-  coord_flip()
+  labs(y="Relative absolute error (%)") +
+  ggtitle("Comparing algorithms before and after merging with microbiome data" ,subtitle = "Positive and negative provocations")
 ```
 
 ## Positives
@@ -215,9 +218,21 @@ plot.both %>%
 ### GaussianProcesses, Linear Regression, SMOreg
 
 ```{r}
-top.three.positives.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")
+library(ggplot2)
+top.three.positive.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")
+top.three.positive.merged$Relative.absolute.error <- as.numeric(c(193.74, 125.21, 187.35))
 top.three.positives <- read.csv("~/Desktop/peanut-allergy/weka/summaries/without-negatives/attribute_selection/CorrelationEval/25_attributes.csv", sep = ";")
 top.three.positives <- top.three.positives[c(6,7,9),]
+plot.positives <- rbind(top.three.positives, top.three.positive.merged)
+plot.positives <- cbind(plot.positives, status=c("Before", "Before", "Before", "After", "After", "After"))
+```
+
+```{r}
+plot.positives %>%
+  ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
+  geom_bar(position="dodge", stat="identity") +
+  labs(y="Relative absolute error (%)") +
+  ggtitle("Comparing algorithms before and after merging with microbiome data", subtitle = "Positive provocations")
 ```
 
 \newpage
