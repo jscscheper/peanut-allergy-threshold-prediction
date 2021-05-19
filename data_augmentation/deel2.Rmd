@@ -11,5 +11,21 @@ output:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# Data augmentation (Results)
-Data augmentation was performed in Python and evaluated in Weka [and Python]. We created a module called `data_aug.py`
+# Data augmentation
+Data augmentation was performed and evaluated in and with Python. The data augmentation process is handled by the module `data_aug.py`. The module consists of multiple functions but can be used by calling on one function. This function is called `generate_instances(data, index, groups=5, instances=100, func=random.gauss)`, where one can specify the number of instances to be generated and the index where the splitting point is for categorical and numeric attributes, as these are handled separately. Other parameters include:
+
+* data: dataset to be enlarged with data augmentation 
+* index: index where the splitting point is between categorical and numeric attributes
+* groups: the number of groups for splitting positive provocations to; the standard is 5.
+* instances: the number of instances to be generated; 100 is standard
+* func: distribution function to be used to generate new numeric values; Gaussian distribution (`random.gauss`) is standard
+
+The goal of data augmentation is to generate new instances by tweaking existing ones just a bit. It is therefore essential to set up some rules to not generate, for example, instances that are labeled as a negative provocation but are more in line with a positive provocation. One of these rules could be assigning groups or bins of existing instances based on the class variable. Since the negative provocations all have the same arbitrary threshold, we will assign these to one big group. However, the threshold of positive provocations consists of an array of different valuations. Therefore, we assign these to different groups based on quantifies so that the distribution of the heights of thresholds will be respected. The standard amount of groups is set at five.
+
+New instances are generated based on existing ones. As mentioned before, the module treats categorical and numeric attributes differently. The module assigns a probability to each valuation per categorical attribute, which is then used as a guideline to generate values for new instances (e.g., 90% chance to get 0 and 10% to get 1 assigned). For numeric attributes, the module simply calculates the mean and standard deviation per group per attribute. When generating new instances, one of the defined groups will be chosen randomly to characterize a new instance.
+
+Besides the module for generating instances, there is also a module for evaluating the results of data augmentation called `evaluate.py`. This module consists of functions that train and cross-validate (still with the leave-one-out strategy) a given algorithm and visualizes the outcomes of these processes. It is now also possible to better understand the differences between training and cross-validation of the module, as we are no longer bounded by only table visualizations located in Weka.
+
+The results of data augmentation will not be discussed and shown in this notebook; there is a special Jupyter notebook available that goes deeper into these prospects. The main reason for this is that Jupyter is excellent at showing these processes, and Rstudio lacks these Python-based options.
+
+
