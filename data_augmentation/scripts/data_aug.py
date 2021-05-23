@@ -17,23 +17,22 @@ import warnings
 from pandas.core.common import SettingWithCopyWarning
 
 # Functions
-def wrapper(data, func, instances):
+def wrapper(data, index, func, instances, groups):
     """
-    Add noise to new numeric instances.
     """
     # Distinction between categorial and numeric
     groups = shape_groups(data, groups=groups)
-    # Add group column (last column) to the subset
+    # Add group column (last column) to the categorical subset
     categorical_set = pd.concat([groups.iloc[:, : index], groups['group']], axis=1)
+    # Define a numeric group
     numeric_set = groups.iloc[:, index:]
     # Calculate probability
     perc_unique = [[(group[col].unique(), group[col].value_counts()/len(group)) for col in group if col != 'group']
                    for name, group in categorical_set.groupby(by='group')]
     # Calculate sd and mu
-    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
-    sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in data.groupby(by='group')]
-    # Drop group
-    new_data = pd.DataFrame(columns=data.columns).drop('group', 1)
+    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in numeric_set.groupby(by='group')]
+    sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in numeric_set.groupby(by='group')]
+    new_data = pd.DataFrame(columns=groups.columns).drop('group', 1)
     for i in range(instances):
         # Pick a random group each time
         n = random.randint(0, len(mu) - 1)
@@ -42,26 +41,7 @@ def wrapper(data, func, instances):
         new_cat = [item for sub_list in new_cat for item in sub_list]    
         new_num = [round(func(mu[n][a], sd[n][a]), ndigits=6).clip(min=0) for a in range(len(mu[n]))]
         # Add a growing to dataframe
-        new_data.loc[len(new_data)] = pd.concat([new_cat, new_num], axis=0)
-    return new_data
-
-
-def swap_attribute_vals(data, instances):
-    """
-    Determining the share of the occurance of a valuation
-    per group, and using to it to generate new instances
-    based on this share.
-    """
-    # Share per group
-    perc_unique = [[(group[col].unique(), group[col].value_counts()/len(group)) for col in group if col != 'group']
-                   for name, group in data.groupby(by='group')]
-    new_data = pd.DataFrame(columns=data.columns).drop('group', 1)
-    for i in range(instances):
-        n = random.randint(0, len(perc_unique) - 1)
-        # Weigh choices
-        part = [random.choices(counts, weights=percentage) for counts, percentage in perc_unique[n]]
-        # Remove exta lists as in '[1], [2], ...' and add to a growing dataframe
-        new_data.loc[len(new_data)] = [item for sub_list in part for item in sub_list]      
+        new_data.loc[len(new_data)] = new_cat + new_num
     return new_data
     
 
@@ -81,24 +61,6 @@ def shape_groups(data, groups):
         data['group'] = pd.qcut(data['ThresholdCumupeanutprotein'], q=groups)
     return data
     
-
-def wrapper(data, index, func, instances, groups):
-    """
-    Calculates the mean and standard deviation of all attributes,
-    creates new instances based on a given function; the Gaussian
-    method is seen as standard.
-    """  
-    # Distinction between categorial and numeric
-    groups = shape_groups(data, groups=groups)
-    # Add group column (last column) to the subset
-    categorical_set = pd.concat([groups.iloc[:, : index], groups['group']], axis=1)
-    new_numeric = add_noise(groups.iloc[:, index:], instances=instances, func=func)
-    new_categorial = swap_attribute_vals(categorical_set, instances=instances)
-    # Add back together (randomly) based on the group column
-    new_instances = pd.concat([new_categorial, new_numeric], axis=1)
-    data = pd.concat([data, new_instances], axis=0)
-    # Return extended dataframe without the group column
-    return data.drop('group', 1)
 
 def generate_instances(data, index, *, func=random.gauss, instances=100, groups=5):
     """
@@ -120,14 +82,16 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
         mask = data['ThresholdCumupeanutprotein'] == 9.615805
         data_neg = wrapper(data[mask], index=index, func=func, instances=instances, groups=groups)
         data_pos = wrapper(data[~mask], index=index, func=func, instances=instances, groups=groups)
-        data = pd.concat([data_neg, data_pos], axis=0)    
+        new_instances = pd.concat([data_neg, data_pos], axis=0)
     else:
-        data = wrapper(data, index=index, func=func, instances=instances, groups=groups)
-    return data
+        new_instances = wrapper(data, index=index, func=func, instances=instances, groups=groups)
+    data = pd.concat([data, new_instances], axis=0)
+    # Return extended dataframe without the group column (if exists)
+    return data.drop('group', 1, errors='ignore')
 
 if __name__ == "__main__":
     # Test data on both types; evaluation in other script
-    both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv")\
+    both_types = pd.read_csv("~/Desktop/both_types.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Run with standard settings and ten instances
     new_dataset = generate_instances(both_types, index=11, instances=10)
