@@ -1,0 +1,14 @@
+---
+title: "Sprint 4 Research Log"
+author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    fig_caption: yes
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Sprint 4

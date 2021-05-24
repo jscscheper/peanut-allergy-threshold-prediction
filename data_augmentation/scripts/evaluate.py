@@ -131,7 +131,7 @@ def visualize_training(data, model):
     fig, ax = plt.subplots()
     ax.scatter(y, predicted, edgecolors=(0, 0, 0))
     ax.plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
-    ax.set_title(f'Training results gathered from the {model.__name__} function')
+    ax.set_title(f'Training results gathered from the {model} function')
     ax.set_xlabel('Measured')
     ax.set_ylabel('Predicted')
 
@@ -149,7 +149,7 @@ def visualize_cross(data, model):
     """
     scores, predictions = data[0], data[1]
     fig, axs = plt.subplots(2, 2)
-    fig.suptitle(f"Result score metrics of cross-validation on {model.__name__}", fontsize="x-large")
+    fig.suptitle(f"Result score metrics of cross-validation on {model}", fontsize="x-large")
     axs[0, 0].plot(abs(scores['test_neg_mean_absolute_error']))
     axs[0, 0].set_title('Mean absolute error')
     axs[0, 1].plot(abs(scores['test_neg_root_mean_squared_error']),
@@ -194,7 +194,7 @@ def train_and_cross(data, model, *, scoring=[
         skplt.estimators.plot_learning_curve(
         model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
         n_jobs=-1, figsize=(6, 4), title_fontsize="large",
-        text_fontsize="large", title=f"{model.__name__} Learning Curve based on {scoring[i]}")
+        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
 
 def main():
     """
