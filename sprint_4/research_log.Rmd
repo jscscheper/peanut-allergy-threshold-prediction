@@ -12,3 +12,68 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 # Sprint 4
+
+```{r}
+# Library's used to create this log
+library(gridExtra)
+library(dplyr)
+library(ggplot2)
+```
+
+
+## Comparison of algorithms only for patients in microbiome
+
+Previously, during Sprint 3, three variables containing the mean values of each Phylum was added to each patient. The downfall of this method was the loss of almost half of the patients due to the fact that a large amount of the patients was not present in the microbiome dataset. The performance of the merged dataset (33 patients) was compared with the performance of the original dataset containing posivitve and negative patients (65 patients). The same was done for the dataset with only the positive provocations from the merged dataset (16) and the positive provocations from the original dataset (32 positive patients). 
+
+This section will compare the results of the patients in the merged dataset and these patients on the original dataset. This will give a better level of comparison because the amount of patients between each dataset is equal. Comparison using this method is done for the positive provocations and for the positive and negative patients. First starting with the comparison for the patients with a positive provocation, in other words comparing the 16 patients before and after adding the three mean Phylum variables. The same is done for both provocation types, a total of 33 patients. 
+
+### Positive provocations
+
+```{r}
+positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/positive_performance/positive_16_patients.csv", sep = ";") 
+
+positive.plot <- positive.part.microbiome %>%
+  ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
+  geom_bar(position="dodge", stat="identity") +
+  labs(y="Relative absolute error (%)") +
+  ggtitle("Comparing algorithms before and after merging with microbiome data", subtitle = "Positive provocations")
+```
+
+```{r}
+grid.arrange(positive.plot)
+```
+
+
+### Positive and negative provocations
+
+```{r}
+positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/negative_performance/negative_35_patients.csv", sep = ";") 
+
+both.plot <- positive.negative.part.microbiome %>%
+  ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
+  geom_bar(position="dodge", stat="identity") +
+  labs(y="Relative absolute error (%)") +
+  ggtitle("Comparing algorithms before and after merging with microbiome data", subtitle = "Positive provocations")
+```
+
+```{r}
+grid.arrange(both.plot)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -235,8 +235,8 @@ The performance of the top three algorithms on the final dataset for the positiv
 ```{r}
 top.three.positive.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")
 top.three.positive.merged$Relative.absolute.error <- as.numeric(c(193.74, 125.21, 187.35))
-top.three.positives <- read.csv("~/Desktop/peanut-allergy/weka/summaries/without-negatives/attribute_selection/CorrelationEval/25_attributes.csv", sep = ";")
-top.three.positives <- top.three.positives[c(6,7,9),]
+top.three.positives <- read.csv("~/Desktop/peanut-allergy/weka/summaries/without-negatives/attribute_selection/CorrelationEval/21_attributes.csv", sep = ";")
+top.three.positives <- top.three.positives[c(5,6,8),]
 plot.positives <- rbind(top.three.positives, top.three.positive.merged)
 plot.positives <- cbind(plot.positives, status=c("Before", "Before", "Before", "After", "After", "After"))
 ```
