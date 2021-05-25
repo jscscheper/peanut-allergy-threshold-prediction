@@ -33,6 +33,8 @@ In the root of the repository is a progress report located that sums up the find
 
 - `EDA/`: contains a log regarding the EDA process with visualizations and explanations about the data structure, our discoveries in the data, and how the data was prepared for machine learning.
 - `weka/`: contains a log regarding the attribute selection process which was performed in Weka. Performance of algorithms before and after attribute selection, and which techniques used during attribute selection were reported on.
+- `sprint_3`: contains a log regarding the data augmentation techniques used and [...]. Data augmentation results are discussed in a Jupyter notebook with some modules that perform data augmentation (`data_aug.py`) evaluate the results (`evaluate.py`), which are available under subdirectory `scripts/`.
+- `sprint_4`: contains a log regarding PCA, biological relevancy of remaining attributes, [...]
 - `misc/`: contains some figures, codebook(s) and other miscellaneous objects.
 
 # Contact
