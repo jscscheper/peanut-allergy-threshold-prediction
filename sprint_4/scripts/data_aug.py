@@ -17,7 +17,7 @@ import warnings
 from pandas.core.common import SettingWithCopyWarning
 
 # Functions
-def wrapper(data, index, func, instances, groups):
+def wrapper_old(data, index, func, instances, groups):
     """
     """
     # Distinction between categorial and numeric
@@ -32,6 +32,7 @@ def wrapper(data, index, func, instances, groups):
     # Calculate sd and mu
     mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in numeric_set.groupby(by='group')]
     sd = [[np.std(group[col]) for col in group if col != 'group'] for name, group in numeric_set.groupby(by='group')]
+    # Drop group from a new dataframe
     new_data = pd.DataFrame(columns=groups.columns).drop('group', 1)
     for i in range(instances):
         # Pick a random group each time
@@ -43,7 +44,11 @@ def wrapper(data, index, func, instances, groups):
         # Add a growing to dataframe
         new_data.loc[len(new_data)] = new_cat + new_num
     return new_data
-    
+
+
+def wrapper_new(data, index, func, instances, groups):
+    groups = shape_groups(data, groups=groups)
+    # Define a covariance matrix -- per group or per group and per instance or per instance
 
 def shape_groups(data, groups):
     """
