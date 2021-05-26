@@ -94,6 +94,18 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
     # Return extended dataframe without the group column (if exists)
     return data.drop('group', 1, errors='ignore')
 
+def test(data, index, *, groups=5):
+    if index == 11:
+        # Split the data over positive and negative provocations
+        mask = data['ThresholdCumupeanutprotein'] == 9.615805
+        data_neg = shape_groups(data[mask], groups=groups)
+        data_pos = shape_groups(data[~mask], groups=groups)
+        new_instances = pd.concat([data_neg, data_pos], axis=0)
+    else:
+        new_instances = wrapper(data, groups=groups)
+    return new_instances
+    
+
 if __name__ == "__main__":
     # Test data on both types; evaluation in other script
     both_types = pd.read_csv("~/Desktop/both_types.csv")\
