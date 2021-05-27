@@ -16,7 +16,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-import scikitplot as skplt
+#import scikitplot as skplt
 
 from math import sqrt
 from sklearn.model_selection import cross_validate, cross_val_predict, LeaveOneOut
@@ -85,7 +85,7 @@ def train(data, model, *, scoring=[mean_absolute_error, mean_squared_error,
     scores = [[f"{metric.__name__}", round(metric(y_train, model.predict(x_train)), ndigits=2),
                round(metric(y_test, prediction), ndigits=2)] for metric in scoring]
     # Return values with converting 'y_test' to a numpy array
-    return prediction, y_test.to_numpy(), scores
+    return prediction, y_test, scores
 
     
 def cross_val(data, model, *, cv=LeaveOneOut(),
@@ -136,6 +136,7 @@ def visualize_training(data, model):
     ax.set_ylabel('Predicted')
 
     # Table
+    plt.figure(figsize=(10, 9), dpi=100)
     fig, ax = plt.subplots()
     column_labels=["Metric", "Training", "Test"]
     ax.axis('tight')
@@ -181,20 +182,35 @@ def visualize_cross(data, model):
     plt.show()
 
     
-def train_and_cross(data, model, *, scoring=[
-                       'neg_mean_absolute_error',
-                       'neg_mean_squared_error',
-                       'neg_root_mean_squared_error',
-                       'neg_mean_absolute_percentage_error']):
+#def train_and_cross(data, model, *, scoring=[
+#                       'neg_mean_absolute_error',
+#                       'neg_mean_squared_error',
+#                       'neg_root_mean_squared_error',
+#                       'neg_mean_absolute_percentage_error']):
+#    """
+#    """
+#    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
+#    # Plot for each scoring metric
+#    for i in range(len(scoring)):
+#        skplt.estimators.plot_learning_curve(
+#        model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
+#        n_jobs=-1, figsize=(6, 4), title_fontsize="large",
+#        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
+
+def heatmap(data, name):
     """
     """
-    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
-    # Plot for each scoring metric
-    for i in range(len(scoring)):
-        skplt.estimators.plot_learning_curve(
-        model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
-        n_jobs=-1, figsize=(6, 4), title_fontsize="large",
-        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
+    # Calculate the covariance matrix
+    r = data.corr()
+    
+    # Create the heatmap
+    caxes = plt.matshow(r, interpolation='nearest')
+    plt.colorbar(caxes, fraction=0.046, pad=0.04)
+    plt.title(f"Heatmap of the dataset containing {name} provocations")
+    index, names = range(len(data.columns)), data.columns
+    plt.xticks(index, names, rotation=90)
+    plt.yticks(index, names)
+    plt.show()
 
 def main():
     """

@@ -1,6 +1,9 @@
 """
 This module contains some data augmentation functions
 that generate new instances based on existing ones.
+
+This is the updated version! A function with a covariance
+to generate new instances is created.
 """
 
 # Information
@@ -14,11 +17,23 @@ import numpy as np
 import random
 import warnings
 
+# Import to ignore some warnings that do not matter for the performance
 from pandas.core.common import SettingWithCopyWarning
 
 # Functions
 def wrapper_old(data, index, func, instances, groups):
     """
+    The 'old' wrapper, which is still the standard option to go with,
+    but does not account for correlation between variables/attributes
+    present in the datasets. Therefore, a new wrapper function has been
+    established to account for this issue. Results from this version
+    of the wrapper will be compared to the new function to prove which one
+    is 'better'. Parameters include:
+        - data: dataset that will be used to generate new instances
+        - index: distinction/split point for categorical and numeric attributes
+        - func: distribution function to be used for numeric attributes
+        - instances: the amount of instances to be generated
+        - groups: the amount of group needed to be defined (on the class var)
     """
     # Distinction between categorial and numeric
     groups = shape_groups(data, groups=groups)
@@ -47,8 +62,32 @@ def wrapper_old(data, index, func, instances, groups):
 
 
 def wrapper_new(data, index, func, instances, groups):
+    """
+    """
     groups = shape_groups(data, groups=groups)
+    categorical_set = pd.concat([groups.iloc[:, : index], groups['group']], axis=1)
+    # Define a numeric group
+    numeric_set = groups.iloc[:, index:]
+    # Calculate probability
+    perc_unique = [[(group[col].unique(), group[col].value_counts()/len(group)) for col in group if col != 'group']
+                   for name, group in categorical_set.groupby(by='group')]
+    # Calculate sd and mu
+    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in numeric_set.groupby(by='group')]
     # Define a covariance matrix -- per group or per group and per instance or per instance
+    r = np.cov(np.array(numeric_set.drop('group', 1)), rowvar=False)
+    r_t = np.cov(np.array(groups.drop('group', 1)), rowvar=False)
+    new_data = pd.DataFrame(columns=groups.columns).drop('group', 1)
+    for i in range(instances):
+        n = random.randint(0, len(mu) - 1)
+        # Test
+        new_num = np.random.multivariate_normal(mu[n], r, size=1).clip(min=0)
+        new_num = [item for sub_list in new_num for item in sub_list]
+        new_cat = [random.choices(counts, weights=percentage) for counts, percentage in perc_unique[n]]
+        new_cat = [item for sub_list in new_cat for item in sub_list]
+        # Add a growing to dataframe
+        new_data.loc[len(new_data)] = new_cat + new_num
+    return new_data
+
 
 def shape_groups(data, groups):
     """
@@ -67,7 +106,7 @@ def shape_groups(data, groups):
     return data
     
 
-def generate_instances(data, index, *, func=random.gauss, instances=100, groups=5):
+def generate_instances(data, index, *, func=random.gauss, instances=100, groups=5, wrapper=wrapper_old):
     """
     A function that generates new instances by directing and calling upon other functions.
     Main focus is on treating dataframes
@@ -94,7 +133,9 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
     # Return extended dataframe without the group column (if exists)
     return data.drop('group', 1, errors='ignore')
 
+
 def test(data, index, *, groups=5):
+    """Test function"""
     if index == 11:
         # Split the data over positive and negative provocations
         mask = data['ThresholdCumupeanutprotein'] == 9.615805
