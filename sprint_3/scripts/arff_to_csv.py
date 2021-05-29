@@ -14,6 +14,9 @@ import os
 
 # Functions
 def toCsv(text):
+    """
+    Function used to convert ARFFs to CSVs.
+    """
     data = False
     header = ""
     new_content = []

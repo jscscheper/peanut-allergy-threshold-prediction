@@ -94,7 +94,17 @@ def cross_val(data, model, *, cv=LeaveOneOut(),
                        'neg_root_mean_squared_error',
                        'neg_mean_absolute_percentage_error']):
     """
-    Cross-validation function (more explanation needed).
+    Cross-validation function that uses multiple evaluation
+    metrics. Parameters include:
+        - data: dataframe
+        - model: algorithm to use
+        (Optional)
+        - cv: cross-validation strategy; standard is LeaveOneOut()
+        - scoring: evaluation metrics used; standard used are
+            - neg_mean_absolute_error
+            - neg_mean_squared_error
+            - neg_root_mean_squared_error
+            - neg_mean_absolute_percentage_error
     """
     # Split data up
     x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
@@ -108,6 +118,12 @@ def cross_val(data, model, *, cv=LeaveOneOut(),
 ## Visualization functions
 def visualize_dis_class(data, bins, *, type="plt"):
     """
+    Visualizes the class variable based on an amount of bins/
+    groups, similar to the group structure used to generate
+    new data. Standard amounts vary per dataset (both types: 6,
+    positives only: 5). Can visualize two different plots based 
+    on the type parameter. This includes a normal histogram (standard)
+    and a density plot (specified with "sns").
     """
     cls = data['ThresholdCumupeanutprotein']
     if type == "plt":
@@ -116,7 +132,7 @@ def visualize_dis_class(data, bins, *, type="plt"):
         plt.title('Histogram of class variable, ThresholdCumupeanutprotein')
         plt.xlabel('Response threshold in pinda miligrams')
         plt.ylabel('Amount')
-    if type == "sns":
+    elif type == "sns":
         sns.distplot(cls, hist=True, kde=True, 
                  bins=bins, color = 'darkblue', 
                  hist_kws={'edgecolor':'black'},
@@ -125,6 +141,12 @@ def visualize_dis_class(data, bins, *, type="plt"):
 
 def visualize_training(data, model):
     """
+    Visualizes the training and test set of a model by
+    plotting the predicted and measured valuations against
+    one another. In addition, produces a table with metric
+    scores of the training and test sets. Parameters include:
+        - data: dataframe
+        - model: used algorithm
     """
     # Split data
     predicted, y, scores = data[0], data[1], data[2]
@@ -146,6 +168,13 @@ def visualize_training(data, model):
 
 def visualize_cross(data, model):
     """
+    Visualizes the cross-validation of a model. Produces a
+    multigraph visualizing a set of four different used metrics.
+    Can be used to spot outliers easily. In addition, produces a
+    table that highlights the mean score of used metrics.
+    Parameters include:
+        - data: dataframe
+        - model: used algorithm
     """
     scores, predictions = data[0], data[1]
     fig, axs = plt.subplots(2, 2)
@@ -187,6 +216,18 @@ def train_and_cross(data, model, *, scoring=[
                        'neg_root_mean_squared_error',
                        'neg_mean_absolute_percentage_error']):
     """
+    Performs a training and cross-validation process and plots the
+    scores per instance on a given metric. Allows for comparing the
+    training and cross-validation on overfitting. Plots per given metric.
+    Parameters include:
+        - data: dataframe
+        - model: used algorithm
+        (Optional)
+        - Scoring: metrics to measure performance; standard metrics used are
+            - neg_mean_absolute_error
+            - neg_mean_squared_error
+            - neg_root_mean_squared_error
+            - neg_mean_absolute_percentage_error
     """
     x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
     # Plot for each scoring metric

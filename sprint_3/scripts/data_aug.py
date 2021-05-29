@@ -19,6 +19,14 @@ from pandas.core.common import SettingWithCopyWarning
 # Functions
 def wrapper(data, index, func, instances, groups):
     """
+    A function that is used to generate new data based on a given dataframe.
+    Distinction is made between categorical and numeric attributes via the
+    "index" parameter. The distribution function used to generate new valuations
+    for numeric attributes can be specified via the "func" parameter. A mean
+    and standard deviation are calculated per group and used in the distribution
+    function. The amount of a value are calculated per group and assigned a probability
+    for generating new categorical data. Groups are based on quantiles and can be specified.
+    A group is randomly picked per generation of an instance.
     """
     # Distinction between categorial and numeric
     groups = shape_groups(data, groups=groups)
