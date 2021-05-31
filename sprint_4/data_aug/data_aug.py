@@ -2,7 +2,7 @@
 This module contains some data augmentation functions
 that generate new instances based on existing ones.
 
-This is the updated version! A function with a covariance
+This is the updated version! Two functions with a covariance
 to generate new instances is created.
 """
 
@@ -21,7 +21,7 @@ import warnings
 from pandas.core.common import SettingWithCopyWarning
 
 # Functions
-def wrapper_old(data, index, func, instances, groups):
+def wrapper_std(data, index, func, instances, groups):
     """
     The 'old' wrapper, which is still the standard option to go with,
     but does not account for correlation between variables/attributes
@@ -61,34 +61,44 @@ def wrapper_old(data, index, func, instances, groups):
     return new_data
 
 
-def wrapper_new(data, index, func, instances, groups):
+def wrapper_correlation_r(data, index, func, instances, groups):
     """
     """
     groups = shape_groups(data, groups=groups)
-    categorical_set = pd.concat([groups.iloc[:, : index], groups['group']], axis=1)
-    # Define a numeric group
-    numeric_set = groups.iloc[:, index:]
-    # Calculate probability
-    perc_unique = [[(group[col].unique(), group[col].value_counts()/len(group)) for col in group if col != 'group']
-                   for name, group in categorical_set.groupby(by='group')]
     # Calculate sd and mu
-    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in numeric_set.groupby(by='group')]
+    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in groups.groupby(by='group')]
     # Define a covariance matrix -- per group or per group and per instance or per instance
-    r = np.cov(np.array(numeric_set.drop('group', 1)), rowvar=False)
-    r_t = np.cov(np.array(groups.drop('group', 1)), rowvar=False)
+    r = [np.cov(group.drop('group', 1), rowvar=False) for name, group in groups.groupby(by='group')]
     new_data = pd.DataFrame(columns=groups.columns).drop('group', 1)
     for i in range(instances):
         n = random.randint(0, len(mu) - 1)
-        # Test
-        new_num = np.random.multivariate_normal(mu[n], r, size=1).clip(min=0)
-        new_num = [item for sub_list in new_num for item in sub_list]
-        new_cat = [random.choices(counts, weights=percentage) for counts, percentage in perc_unique[n]]
-        new_cat = [item for sub_list in new_cat for item in sub_list]
+        # Use the multivariate function to generate a new instance
+        new_instance = np.random.multivariate_normal(mu[n], r[n], size=1).clip(min=0)
+        new_instance = [item for sub_list in new_instance for item in sub_list]
+        # Round to whole numbers (categorical)
+        new_instance[:index] = [round(item) for item in new_instance[:index]]
         # Add a growing to dataframe
-        new_data.loc[len(new_data)] = new_cat + new_num
+        new_data.loc[len(new_data)] = new_instance
     return new_data
 
 
+def wrapper_new_new(data, index, func, instances, groups):
+    """
+    """
+    from scipy.stats import multivariate_normal as mvn
+    groups = shape_groups(data, groups=groups)
+    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in groups.groupby(by='group')]
+    cov = [np.cov(group.drop('group', 1), rowvar=False) for name, group in groups.groupby(by='group')]
+    new_data = pd.DataFrame(columns=groups.columns).drop('group', 1)
+    for i in range(instances):
+        n = random.randint(0, len(mu) - 1)
+        new_instance = mvn.rvs(mean = mu[n], cov=cov[n], size = 1)
+        new_instance = [item for sub_list in new_instance for item in sub_list]
+        new_instance[:index] = [round(item) for item in new_instance[:index]]
+        new_data.loc[len(new_data)] = new_instance
+    return new_data
+
+        
 def shape_groups(data, groups):
     """
     Determine groups on the class variable. Negatives will be one,
@@ -106,7 +116,7 @@ def shape_groups(data, groups):
     return data
     
 
-def generate_instances(data, index, *, func=random.gauss, instances=100, groups=5, wrapper=wrapper_old):
+def generate_instances(data, index, *, func=random.gauss, instances=100, groups=5, wrapper=wrapper_std):
     """
     A function that generates new instances by directing and calling upon other functions.
     Main focus is on treating dataframes
@@ -117,6 +127,7 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
         - func: function that is used for generating new, numeric columns
         - instances: the amount of new instances
         - groups: amount of groups for splitting the class in
+        - wrapper: which wrapper to use (each uses a different rule set); standard is 'wrapper_std'
     """
     warnings.simplefilter(action="ignore", category=SettingWithCopyWarning)
     if index == 11:

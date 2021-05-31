@@ -50,6 +50,7 @@ Thumbs.db
 
 # venv
 venv/
+*.ipynb_checkpoints
 
 # R files
 *.html
