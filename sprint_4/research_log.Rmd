@@ -7,8 +7,8 @@ output:
     fig_caption: yes
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+```{r setup, include=FALSE, warning=FALSE, message=FALSE}
+knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
 ```
 
 # Sprint 4
@@ -18,6 +18,8 @@ knitr::opts_chunk$set(echo = TRUE)
 library(gridExtra)
 library(dplyr)
 library(ggplot2)
+library(factoextra)
+library(RWeka)
 ```
 
 
@@ -27,7 +29,7 @@ Previously, during Sprint 3, three variables containing the mean values of each 
 
 This section will compare the results of the patients in the merged dataset and these patients on the original dataset. This will give a better level of comparison because the amount of patients between each dataset is equal. Comparison using this method is done for the positive provocations and for the positive and negative patients. First starting with the comparison for the patients with a positive provocation, in other words comparing the 16 patients before and after adding the three mean Phylum variables. The same is done for both provocation types, a total of 33 patients. 
 
-### Positive provocations
+### Positive and positive-negative provocations
 
 ```{r}
 positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/positive_performance/positive_16_patients.csv", sep = ";") 
@@ -39,14 +41,15 @@ positive.plot <- positive.part.microbiome %>%
   ggtitle("Comparing algorithms before and after merging with microbiome data", subtitle = "Positive provocations")
 ```
 
-```{r}
+```{r Plot plot visualizing performance for the 16 positive patients before and after merging, fig.cap="\\label{fig:figs}Performance of the top three algorithms for the positive provocation patients which are present in the microbiome dataset. Linear regression shows a small decrease of the error measure after merging. SMOreg depicts a bigger decrease in the relative absolute error, from approximately 190% to 160%, while Gaussian processess depicts a slight increase of the error measure"}
 grid.arrange(positive.plot)
 ```
 
+During sprint 3 we saw an increase of the relative absolute error when comparing the performance of the algorithms before and after merging the Intensity (RFU) values for each patient per Phyla. Hypothesizing, we suggested that this increase could be explained due to the fact that after merging, approximately half of the patients were lost because those where not present in the microbiome dataset. Therefore, because of the decrease in instances (patients), the algorithms haven't had enough information to create a good fit. 
 
-### Positive and negative provocations
+If we look at figure 1, after merging SMOreg the performance of SMOreg increased after adding the three intensity variables (one per Phylum) to the dataset. Linear regression, when looking closelly, depicts a very small increase as well. A (small) decrease in performance is found when using the Gaussian Processess algorithm.  
 
-```{r}
+```{r Plot plot visualizing performance for the 33 positive and negative patients before and after merging, fig.cap="\\label{fig:figs}Performance of the top three algorithms for both provocation type which are present in the microbiome dataset. Linear regression shows a small decrease of the error measure after merging. SMOreg depicts a bigger decrease in the relative absolute error, from approximately 190% to 160%, while Gaussian processess depicts a slight increase of the error measure"}
 positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/negative_performance/negative_35_patients.csv", sep = ";") 
 
 both.plot <- positive.negative.part.microbiome %>%
@@ -59,13 +62,63 @@ both.plot <- positive.negative.part.microbiome %>%
 ```{r}
 grid.arrange(both.plot)
 ```
+As for the positive provocation types, the same comparison is done for both types. Figure 2 depicts the performance of the top three algorithms for both provocations types which are present in the microbiome dataset. A total of 33 patients are left. After merging the three variables to the patient dataset, all three algorithms decrease slightly in performance. For RandomForest and SMOreg the relative absolute error increases by approximately 10%, in comparison to a 5% increase when looking at the error increase of Gaussian Processess. 
 
+## Principal Component Analysis
 
+So far we have selected our variables to build our models with mostly correlation based functions of Weka. However, searching for variables which hold most of the information of a dataset can also be done by a technique called Principal Component Analysis (PCA). PCA is used for dimensionality-reduction, primarily for large datasets. This is done by transforming a group of variables into a smaller one that still holds most of the information of the data
 
+```{r}
+food.intakes <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/complete/food_intake_numeric.arff")
+food.intakes <- food.intakes[-c(1, 36:43)]
 
+```
 
+```{r}
+res.pca <- prcomp(as.data.frame(food.intakes), scale = TRUE)
+fviz_eig(res.pca)
+```
 
+```{r}
+res.pca.nutrients <- prcomp(as.data.frame(food.intakes[1:34]), scale = TRUE)
+fviz_eig(res.pca.nutrients)
+vars.nutrients <- get_pca_var(res.pca.nutrients)
+```
 
+```{r}
+res.pca.foods <- prcomp(as.data.frame(food.intakes[34:94]), scale = TRUE)
+fviz_eig(res.pca.foods)
+```
+
+```{r}
+res.pca <- prcomp(as.data.frame(food.intakes), scale = TRUE)
+fviz_eig(res.pca)
+```
+
+```{r}
+fviz_pca_ind(res.pca.nutrients,
+             col.ind = "cos2", # Color by the quality of representation
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE     # Avoid text overlapping
+             )
+```
+
+```{r}
+fviz_pca_var(res.pca.nutrients,
+             col.var = "contrib", # Color by contributions to the PC
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE # Avoid text overlapping
+             )
+```
+
+```{r}
+food.intakes.less <- food.intakes[, colSums(food.intakes != 0) > 10]
+```
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{pca} Zakaria Jaadi; \textit{: A Step-by-Step Explanation of Principal Component Analysis (PCA)}, April 1, 2021, \url{https://builtin.com/data-science/step-step-explanation-principal-component-analysis}
+\end{thebibliography}
 
 
 
