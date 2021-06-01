@@ -1,0 +1,71 @@
+---
+title: "Biological relevancy of remaining attributes"
+author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+date: "`r Sys.Date()`"
+output: 
+  pdf_document: 
+    fig_caption: yes
+    keep_tex: yes
+header-includes: \usepackage{float}
+---
+\fontfamily{arial}
+\fontsize{10}{12}
+\selectfont
+
+```{r setup, include=FALSE, warning=FALSE, message=FALSE}
+knitr::opts_chunk$set(message=FALSE, warning=FALSE, fig.align='center', echo=FALSE)
+```
+
+\newpage
+\renewcommand{\contentsname}{Table of content}
+\tableofcontents
+
+\newpage
+# Data augmentation, extended
+The data augmentation that was done in Sprint period 3 had some lacking aspects in its functionality. Namely, we did not account for the correlation between attributes when generating new instances. We revisited this prospect and tried to improve the functionality of our `data_aug.py` module by defining one new wrapper that builds a covariance matrix _per group_ defined by the `shape_group` function. As said before, the positive provocations are split up into an amount of group based on quantiles to make sure newly generated instances resemble the ones they were created from. Whereas, the negative provocation types are bound to one, large group as their response threshold is the same, arbitrary valuation. When generating a number of covariance matrices, the accompanied mean for that specific group are kept together by the same approach we used in the older data generating function; namely, by simply indexing on a randomly chosen group number. When indexing like this, we make sure the covariance matrices and means do not mix up with one another. By incorporating this randomness in our model, we make sure the distribution of the class variable, and its attributes that characterize the height of that specific valuation, are different each time we want to evaluate a model in our Jupyter notebook. This means that a model can perform on a set of "different" (the existing data is still there, but the newly augmented data is different each time) data, which can be great for evaluating algorithms, as it depicts their performance better.
+
+In the Jupyter notebook for Sprint 4 we highlight the old method with our new approach and make sure to report on the differences in performance. In the notebook, we also go a bit deeper in the functions we have used to generate data based on a covariance matrix. The most essential thing to mention here is that the functions (`wrapper_std` and `wrapper_correlation_r`) are not inheritelly different from one another, only in the part where one uses the standard deviation and the other a covariance matrix to generate new valuations on. Therefore, the parameters needed for the `wrapper_correlation_r` function are still the same as before and is the reason why we won't work out a new overview as we did for this function in Sprint period 3. However, the `generate_instances` function has one new parameter called wrapper, which refers to the wrapper we want to use (standard is `wrapper_std`; the old method).
+
+[microbiome data augmentation <?>]
+
+\newpage
+# Overview and a quick refresher
+The attributes sets retrieved at the end of Sprint period 2 from attribute selection have been used in many processes since. For example, we performed data augmentation and PCA on these sets. However, we did not reason in a biological sense why these attributes are essential to the height of the response threshold. Before we start with giving more background on what we want to accomplish with uncovering the biological relevance, a quick refresher of both remaining attribute sets is a good idea. We will start off with the dataset containing both provocation types, where the remaining amount of attributes is set to 19 - without the class variable. The dataset holding only the positive provocations contains a similar amount of remaining attributes, summing up to a set of 21 attributes. We will look at the final set after both provocation types. [ more in detail with what you want ]
+
+```{r Load in both datasets and libraries, include=FALSE}
+library(kableExtra)
+library(dplyr)
+setwd("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/")
+both_types <- read.csv("both_types.csv", sep = ";")
+pos_only <- read.csv("positives_only.csv", sep = ";")
+```
+
+```{r, fig.cap="\\label{fig:figs} The final set of attributes for both provocation types.", echo=FALSE, out.height="30%", out.width="30%"}
+# Tmp (better tables are coming... soon...)
+knitr::include_graphics('../misc/figures/attribute-set_both.PNG')
+```
+
+As we observe table 1, we see that the first 11 attributes are categorical and the remaining eight are from the numeric type. Not going in on one specific attribute alone, we see that many of the eleven categorical attributes are coming from the Symptoms group; coming from Berber's definition of all attributes. The amount of these attributes sum up to [number], which is a substantial number. It may be that, because of the inclusion of negative provocations, which only contain zeroes in these attributes, are a good distinction between both provocation types. That may conclude why these attributes are with so many coming from the same subset.
+
+```{r, fig.cap="\\label{fig:figs} The final set of attributes for the dataset containing the positive provocation.", echo=FALSE, out.width="50%", out.height="70%"}
+# Tmp (better tables are coming... soon...)
+knitr::include_graphics('../misc/figures/attribute-set_pos.PNG')
+```
+
+We now take a look at table 2, where we see the final set of attributes for the positive provocations only. We see only five categorical attributes (named as "patient.characteristics" in the table) and 17 coming from the numeric type, summing up to a total of 22 attributes. When comparing both tables with one another, we see a clear difference between the two: table 2 contains almost no attributes coming from the symptoms subgroup, whereas half of table 1's attributes came from the categorical, and to be more detailed, from the symptoms subgroup. As said before, the symptoms subgroup may be a good indicator of which provocation type an instance belongs to.
+
+Now that we have more details and a refresher of how both datasets look like, we are moving on to the in-deth biological review of these attributes.
+
+\newpage
+# Both types
+[[Literature]]
+
+\newpage
+# Positives only
+[[Literature]]
+
+# References
+\newpage
+\begin{thebibliography}{9}
+\bibitem{v}
+\end{thebibliography}
