@@ -57,7 +57,7 @@ def write_csv(data, *, name='name.csv'):
     if not name.endswith('.csv'):
         name = name + '.csv'
     # Check whether path is unique - otherwise make it unique
-    path = is_unique("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/new_datasets/{}".format(name))
+    path = is_unique("~/Desktop/{}".format(name))
     # Write pd dataframe to csv (to commons)
     data.to_csv(path, index=False, header=True)
 
@@ -101,8 +101,7 @@ def cross_val(data, model, *, cv=LeaveOneOut(),
     # Cross-validate with resulting scoring metrics and predictions
     scores = cross_validate(model, x, y, cv=cv, scoring=scoring)
     predicted = cross_val_predict(model, x, y, cv=cv)
-    #scores = [absolute(score) for score in scores]
-    return scores, predicted
+    return scores, predicted, y
 
 
 ## Visualization functions
@@ -148,26 +147,26 @@ def visualize_training(data, model):
 def visualize_cross(data, model):
     """
     """
-    scores, predictions = data[0], data[1]
-    fig, axs = plt.subplots(2, 2)
+    scores, predictions, y = data[0], data[1], data[2]
+    fig, axs = plt.subplots(2)
     fig.suptitle(f"Result score metrics of cross-validation on {model}", fontsize="x-large")
-    axs[0, 0].plot(abs(scores['test_neg_mean_absolute_error']))
-    axs[0, 0].set_title('Mean absolute error')
-    axs[0, 1].plot(abs(scores['test_neg_root_mean_squared_error']),
-                   'tab:orange')
-    axs[0, 1].set_title('Root mean squared error')
-    axs[1, 0].plot(abs(scores['test_neg_mean_absolute_percentage_error']),
-                   'tab:green')
-    axs[1, 0].set_title('Mean absolute percentage error')
-    axs[1, 1].plot(predictions, 'tab:red')
-    axs[1, 1].set_title('Prediction values')
+    axs[0].plot(abs(scores['test_neg_mean_absolute_error']), 'bo')
+    axs[0].hlines(y=abs(np.mean(scores['test_neg_mean_absolute_error'])),
+                  xmin=0, xmax=len(y), colors='r', linestyles='--', lw=1, label="Mean score")
+    axs[0].set_title('Mean absolute error')
+    axs[0].legend()
+    axs[1].plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=1)
+    axs[1].plot(predictions, y, 'go')
+    axs[1].set_title('Predicted vs. measured (class)')
+    axs[1].set(xlabel='Predicted', ylabel='Measured')
+    
     for ax in axs.flat:
         ax.set(xlabel='Instance', ylabel='Score')
 
-    # Hide x labels and tick labels for top plots and y ticks for right plots.
+    # Hide x labels and tick labels for top plots and y ticks for right plots
     for ax in axs.flat:
         ax.label_outer()
-
+    
     # Table
     fig, ax = plt.subplots()
     metrics = ['test_neg_mean_absolute_error', 'test_neg_root_mean_squared_error',

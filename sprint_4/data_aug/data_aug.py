@@ -2,8 +2,9 @@
 This module contains some data augmentation functions
 that generate new instances based on existing ones.
 
-This is the updated version! Two functions with a covariance
-to generate new instances is created.
+This is the updated version! We now have two wrappers:
+- The "old" method: based on standard deviation per group; and
+- The "new" method: based on a covariance matrix per group.
 """
 
 # Information
@@ -63,6 +64,15 @@ def wrapper_std(data, index, func, instances, groups):
 
 def wrapper_correlation_r(data, index, func, instances, groups):
     """
+    The 'new' wrapper, which is callable through the wrapper parameter
+    in the 'generate_instance' function. Calculates and establishes a
+    covariance matrix per defined group.
+    Parameters include:
+        - data: dataset that will be used to generate new instances
+        - index: distinction/split point for categorical and numeric attributes
+        - func: distribution function to be used for numeric attributes
+        - instances: the amount of instances to be generated
+        - groups: the amount of group needed to be defined (on the class var)
     """
     groups = shape_groups(data, groups=groups)
     # Calculate sd and mu
@@ -75,26 +85,9 @@ def wrapper_correlation_r(data, index, func, instances, groups):
         # Use the multivariate function to generate a new instance
         new_instance = np.random.multivariate_normal(mu[n], r[n], size=1).clip(min=0)
         new_instance = [item for sub_list in new_instance for item in sub_list]
-        # Round to whole numbers (categorical)
+        # Round to whole numbers (categorical) - different due to different implementation; functionally the same
         new_instance[:index] = [round(item) for item in new_instance[:index]]
         # Add a growing to dataframe
-        new_data.loc[len(new_data)] = new_instance
-    return new_data
-
-
-def wrapper_new_new(data, index, func, instances, groups):
-    """
-    """
-    from scipy.stats import multivariate_normal as mvn
-    groups = shape_groups(data, groups=groups)
-    mu = [[np.mean(group[col]) for col in group if col != 'group'] for name, group in groups.groupby(by='group')]
-    cov = [np.cov(group.drop('group', 1), rowvar=False) for name, group in groups.groupby(by='group')]
-    new_data = pd.DataFrame(columns=groups.columns).drop('group', 1)
-    for i in range(instances):
-        n = random.randint(0, len(mu) - 1)
-        new_instance = mvn.rvs(mean = mu[n], cov=cov[n], size = 1)
-        new_instance = [item for sub_list in new_instance for item in sub_list]
-        new_instance[:index] = [round(item) for item in new_instance[:index]]
         new_data.loc[len(new_data)] = new_instance
     return new_data
 
@@ -144,19 +137,6 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
     # Return extended dataframe without the group column (if exists)
     return data.drop('group', 1, errors='ignore')
 
-
-def test(data, index, *, groups=5):
-    """Test function"""
-    if index == 11:
-        # Split the data over positive and negative provocations
-        mask = data['ThresholdCumupeanutprotein'] == 9.615805
-        data_neg = shape_groups(data[mask], groups=groups)
-        data_pos = shape_groups(data[~mask], groups=groups)
-        new_instances = pd.concat([data_neg, data_pos], axis=0)
-    else:
-        new_instances = wrapper(data, groups=groups)
-    return new_instances
-    
 
 if __name__ == "__main__":
     # Test data on both types; evaluation in other script
