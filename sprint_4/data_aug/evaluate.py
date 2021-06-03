@@ -16,7 +16,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-import scikitplot as skplt
+#import scikitplot as skplt
 
 from math import sqrt
 from sklearn.model_selection import cross_validate, cross_val_predict, LeaveOneOut
@@ -181,20 +181,20 @@ def visualize_cross(data, model):
     plt.show()
 
 
-def train_and_cross(data, model, *, scoring=[
-                       'neg_mean_absolute_error',
-                       'neg_mean_squared_error',
-                       'neg_root_mean_squared_error',
-                       'neg_mean_absolute_percentage_error']):
-    """
-    """
-    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
+#def train_and_cross(data, model, *, scoring=[
+#                       'neg_mean_absolute_error',
+#                       'neg_mean_squared_error',
+#                       'neg_root_mean_squared_error',
+#                       'neg_mean_absolute_percentage_error']):
+#    """
+#    """
+#    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
     # Plot for each scoring metric
-    for i in range(len(scoring)):
-        skplt.estimators.plot_learning_curve(
-        model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
-        n_jobs=-1, figsize=(6, 4), title_fontsize="large",
-        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
+#    for i in range(len(scoring)):
+#        skplt.estimators.plot_learning_curve(
+#        model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
+#        n_jobs=-1, figsize=(6, 4), title_fontsize="large",
+#        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
 
 def heatmap(data, name):
     """
