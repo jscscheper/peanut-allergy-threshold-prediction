@@ -1,0 +1,4 @@
+Algorithm,all_intakes,nutrients,food_types,before_pca
+RandomForest,44.02,47.37,49.23,46.29
+GaussianProcessess,56.59,56.98,54.98,53.95
+SMOreg,44.28,49.50,45.56,47.85
