@@ -65,8 +65,17 @@ def write_csv(data, *, name='name.csv'):
 def train(data, model, *, scoring=[mean_absolute_error, mean_squared_error,
                                    mean_absolute_percentage_error, r2_score]):
     """
-    A function that trains a model and returns
-    the prediction and the actual class values.
+    A function that trains a model and returns the prediction and the actual class values.
+    Uses a set to train the model with, and a test set to evaluate how well the model 
+    does on unknown data. Uses 20% of the data as a test set. Parameters include:
+        - data: dataframe
+        - model: algorithm to use
+        (Optional)
+        - scoring: a list containing used evaluation metrics; standard used are
+            - mean_absolute_error
+            - mean_squared_error
+            - mean_absolute_percentage_error
+            - r2_score
     """
     # Split class from the dataset
     x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
@@ -95,7 +104,10 @@ def cross_val(data, model, *, cv=LeaveOneOut(),
                        'neg_mean_absolute_percentage_error']):
     """
     Cross-validation function that uses multiple evaluation
-    metrics. Parameters include:
+    metrics. Training set is used to estimate how well models perform
+    on unknown data with the LeaveOneOut strategy (validation); similar
+    to the approach used in Weka. A test set is used in the "train()" function!
+    Parameters include:
         - data: dataframe
         - model: algorithm to use
         (Optional)
@@ -268,7 +280,7 @@ def main():
     train_pos = [train(new_pos, model=model) for model in models_pos]
     cross_both = [cross_val(new_both, model=model) for model in models_both]
     cross_pos = [cross_val(new_pos, model=model) for model in models_pos]
-    # Basic visualization (training only)
+    # Basic visualization (training only) on one model for each dataset
     visualize_training(train_both[0])
     visualize_training(train_pos[0])
 

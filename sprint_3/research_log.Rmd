@@ -27,6 +27,8 @@ Other goals of this Sprint are to choose (if necessary) which dataset will be "f
 
 The microbiome data remained untouched during the period of Sprint 2. We have to see if we'd have the time to perform further research on this dataset this period, otherwise, it could be a goal in the next Sprint period. We already took a glance at the data structure and correlation of a merged dataset (peanut and microbiome datasets merged on matching ID numbers). After that, research regarding a merged dataset came to a halt as this dataset contains only 35 instances, 15 of them being positive provocations. The peanut dataset contained more information regarding our research goals, therefore it became somewhat forgotten. Future research would entail a more in-depth review of the data structure, merging the dataset with the reduced set of attributes of the peanut dataset, and performing some algorithms on the merged dataset. PCA is a process we'd like to perform in a later period, the microbiome data could be included here.
 
+During this Sprint period, Martijn took care of the microbiome data and tried to reproduce the client's results. Dennis worked out the Jupyter notebook and produced both modules needed for data augmentation.
+
 \newpage
 # Pearson correlation and p-value food intake data
 

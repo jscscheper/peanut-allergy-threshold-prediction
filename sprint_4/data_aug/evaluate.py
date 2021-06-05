@@ -1,6 +1,10 @@
 """
 A module that contains training, cross-validation and
 visualization functions used in the Jupyter notebook.
+
+Adjusted (since Sprint 3):
+    - Heatmap function
+    - Different visualization for visualize_cross function
 """
 
 # Information
@@ -16,10 +20,10 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-#import scikitplot as skplt
+import scikitplot as skplt
 
 from math import sqrt
-from sklearn.model_selection import cross_validate, cross_val_predict, LeaveOneOut
+from sklearn.model_selection import cross_validate, cross_val_predict, LeaveOneOut, train_test_split
 from sklearn.metrics import mean_absolute_error, mean_squared_error, mean_absolute_percentage_error, r2_score
 
 ## Algorithms
@@ -65,18 +69,25 @@ def write_csv(data, *, name='name.csv'):
 def train(data, model, *, scoring=[mean_absolute_error, mean_squared_error,
                                    mean_absolute_percentage_error, r2_score]):
     """
-    A function that trains a model and returns
-    the prediction and the actual class values.
+    A function that trains a model and returns the prediction and the actual class values.
+    Uses a set to train the model with, and a test set to evaluate how well the model 
+    does on unknown data. Uses 20% of the data as a test set. Parameters include:
+        - data: dataframe
+        - model: algorithm to use
+        (Optional)
+        - scoring: a list containing used evaluation metrics; standard used are
+            - mean_absolute_error
+            - mean_squared_error
+            - mean_absolute_percentage_error
+            - r2_score
     """
     # Split class from the dataset
     x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
     # Define parameters for splitting the data
     np.random.seed(0)
     indices = np.random.permutation(len(x))
-    perc_split = int(len(x) * 0.2)
-    # Split up in training- and testset
-    x_train, y_train = x.iloc[indices[:-perc_split]], y.iloc[indices[:-perc_split]]
-    x_test, y_test = x.iloc[indices[-perc_split:]], y.iloc[indices[-perc_split:]]
+    x_train, x_test, y_train, y_test = train_test_split(
+     x, y, test_size=0.20, shuffle=True)
     # Fit the model with training data
     model.fit(x_train, y_train)
     # Make predictions based on testdata
@@ -94,7 +105,20 @@ def cross_val(data, model, *, cv=LeaveOneOut(),
                        'neg_root_mean_squared_error',
                        'neg_mean_absolute_percentage_error']):
     """
-    Cross-validation function (more explanation needed).
+    Cross-validation function that uses multiple evaluation
+    metrics. Training set is used to estimate how well models perform
+    on unknown data with the LeaveOneOut strategy (validation); similar
+    to the approach used in Weka. A test set is used in the "train()" function! 
+    Parameters include:
+        - data: dataframe
+        - model: algorithm to use
+        (Optional)
+        - cv: cross-validation strategy; standard is LeaveOneOut()
+        - scoring: evaluation metrics used; standard used are
+            - neg_mean_absolute_error
+            - neg_mean_squared_error
+            - neg_root_mean_squared_error
+            - neg_mean_absolute_percentage_error
     """
     # Split data up
     x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
@@ -107,6 +131,12 @@ def cross_val(data, model, *, cv=LeaveOneOut(),
 ## Visualization functions
 def visualize_dis_class(data, bins, *, type="plt"):
     """
+    Visualizes the class variable based on an amount of bins/
+    groups, similar to the group structure used to generate
+    new data. Standard amounts vary per dataset (both types: 6,
+    positives only: 5). Can visualize two different plots based 
+    on the type parameter. This includes a normal histogram (standard)
+    and a density plot (specified with "sns").
     """
     cls = data['ThresholdCumupeanutprotein']
     if type == "plt":
@@ -124,28 +154,46 @@ def visualize_dis_class(data, bins, *, type="plt"):
 
 def visualize_training(data, model):
     """
+    Visualizes the training and test set of a model by
+    plotting the predicted and measured valuations against
+    one another. In addition, produces a table with metric
+    scores of the training and test sets. Parameters include:
+        - data: dataframe
+        - model: used algorithm
     """
     # Split data
     predicted, y, scores = data[0], data[1], data[2]
     fig, ax = plt.subplots()
     ax.scatter(y, predicted, edgecolors=(0, 0, 0))
     ax.plot([y.min(), y.max()], [y.min(), y.max()], 'k--', lw=4)
-    ax.set_title(f'Training results gathered from the {model} function')
+    ax.set_title(f'Test results gathered from the {model} function')
     ax.set_xlabel('Measured')
     ax.set_ylabel('Predicted')
 
     # Table
-    plt.figure(figsize=(10, 9), dpi=100)
+    plt.figure(figsize=(20, 15), dpi=500)
     fig, ax = plt.subplots()
     column_labels=["Metric", "Training", "Test"]
     ax.axis('tight')
     ax.axis('off')
-    table = ax.table(cellText=scores, colLabels=column_labels, loc="center")
+    #table = ax.table(cellText=scores, colLabels=column_labels, loc="center")
+    table = ax.table(cellText=scores, colLabels=column_labels,
+                       colWidths = [0.15, 0.25, 0.25],
+                       loc='center')
+    table.set_fontsize(25)
+    table.scale(3, 3)
     plt.show()
 
 
 def visualize_cross(data, model):
     """
+    Visualizes the cross-validation of a model. Produces a
+    multigraph visualizing a set of four different used metrics.
+    Can be used to spot outliers easily. In addition, produces a
+    table that highlights the mean score of used metrics.
+    Parameters include:
+        - data: dataframe
+        - model: used algorithm
     """
     scores, predictions, y = data[0], data[1], data[2]
     fig, axs = plt.subplots(2)
@@ -181,23 +229,36 @@ def visualize_cross(data, model):
     plt.show()
 
 
-#def train_and_cross(data, model, *, scoring=[
-#                       'neg_mean_absolute_error',
-#                       'neg_mean_squared_error',
-#                       'neg_root_mean_squared_error',
-#                       'neg_mean_absolute_percentage_error']):
-#    """
-#    """
-#    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
+def train_and_cross(data, model, *, scoring=[
+                       'neg_mean_absolute_error',
+                       'neg_mean_squared_error',
+                       'neg_root_mean_squared_error',
+                       'neg_mean_absolute_percentage_error']):
+    """
+    Performs a training and cross-validation process and plots the
+    scores per instance on a given metric. Allows for comparing the
+    training and cross-validation on overfitting. Plots per given metric.
+    Parameters include:
+        - data: dataframe
+        - model: used algorithm
+        (Optional)
+        - Scoring: metrics to measure performance; standard metrics used are
+            - neg_mean_absolute_error
+            - neg_mean_squared_error
+            - neg_root_mean_squared_error
+            - neg_mean_absolute_percentage_error
+    """
+    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
     # Plot for each scoring metric
-#    for i in range(len(scoring)):
-#        skplt.estimators.plot_learning_curve(
-#        model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
-#        n_jobs=-1, figsize=(6, 4), title_fontsize="large",
-#        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
+    for i in range(len(scoring)):
+        skplt.estimators.plot_learning_curve(
+        model, x, y, cv=LeaveOneOut(), shuffle=False, scoring=scoring[i],
+        n_jobs=-1, figsize=(6, 4), title_fontsize="large",
+        text_fontsize="large", title=f"{model} Learning Curve based on {scoring[i]}")
 
 def heatmap(data, name):
     """
+    Constructs a correlation heatmap on given data.
     """
     # Calculate the covariance matrix
     r = data.corr()
@@ -218,7 +279,7 @@ def main():
     # NOTE: This is all test data, look for the Jupyter notebook
     #       for an in-depth explanation and many visualizations!
     
-    # Declare amount of instances for data augmentation
+    # Declare amount of instances for data augmentation (testing)
     parser = argparse.ArgumentParser(description='')
     parser.add_argument('-i', "--instances", required=True, type=int,
                         help="Amount of instances", metavar='')
@@ -229,8 +290,8 @@ def main():
     pos_only = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Generate new instances
-    new_pos = da.generate_instances(pos_only, index=5, instances=args.instances)
-    new_both = da.generate_instances(both_types, index=11, instances=args.instances)
+    new_pos = da.generate_instances(pos_only, index=5, instances=args.instances, wrapper=da.wrapper_correlation_r)
+    new_both = da.generate_instances(both_types, index=11, instances=args.instances, wrapper=da.wrapper_correlation_r)
     # Record newly generated instances by writing to a CSV
     write_csv(new_both, name=f'both_{args.instances}')
     write_csv(new_pos, name=f'pos_{args.instances}')
@@ -242,7 +303,7 @@ def main():
     train_pos = [train(new_pos, model=model) for model in models_pos]
     cross_both = [cross_val(new_both, model=model) for model in models_both]
     cross_pos = [cross_val(new_pos, model=model) for model in models_pos]
-    # Basic visualization (training only)
+    # Basic visualization (training only) on one model for each dataset
     visualize_training(train_both[0])
     visualize_training(train_pos[0])
 
