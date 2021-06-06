@@ -22,11 +22,11 @@ knitr::opts_chunk$set(message=FALSE, warning=FALSE, fig.align='center', echo=FAL
 
 \newpage
 # Data augmentation, extended
-The data augmentation that was done in Sprint period 3 had some lacking aspects in its functionality. Namely, we did not account for the correlation between attributes when generating new instances. We revisited this prospect and tried to improve the functionality of our `data_aug.py` module by defining one new wrapper that builds a covariance matrix _per group_ defined by the `shape_group` function. As said before, the positive provocations are split up into an amount of group based on quantiles to make sure newly generated instances resemble the ones they were created from. Whereas, the negative provocation types are bound to one, large group as their response threshold is the same, arbitrary valuation. When generating a number of covariance matrices, the accompanied mean for that specific group are kept together by the same approach we used in the older data generating function; namely, by simply indexing on a randomly chosen group number. When indexing like this, we make sure the covariance matrices and means do not mix up with one another. By incorporating this randomness in our model, we make sure the distribution of the class variable, and its attributes that characterize the height of that specific valuation, are different each time we want to evaluate a model in our Jupyter notebook. This means that a model can perform on a set of "different" (the existing data is still there, but the newly augmented data is different each time) data, which can be great for evaluating algorithms, as it depicts their performance better.
+The data augmentation that was done in Sprint period 3 had some lacking aspects in its functionality. Namely, we did not account for the correlation between attributes when generating new instances. We revisited this prospect and tried to improve the functionality of our `data_aug.py` module by defining one new wrapper that builds a covariance matrix _per group_ defined by the `shape_group` function. As said before, the positive provocations are split up into several groups based on quantiles to make sure newly generated instances resemble the ones they were created from. Whereas the negative provocation types are bound to one large group as their response threshold is the same, arbitrary valuation. When generating many covariance matrices, the accompanied mean for that specific group is kept together by the same approach we used in the older data generating function; namely, by simply indexing on a randomly chosen group number. When indexing like this, we make sure the covariance matrices and means do not mix up with one another. By incorporating this randomness in our model, we make sure the distribution of the class variable, and its attributes that characterize the height of that specific valuation, are different each time we want to evaluate a model in our Jupyter notebook. This means that a model can perform on a set of "different" (the existing data is still there, but the new augmented data is different each time) data, which can be great for evaluating algorithms, as it depicts their performance better.
 
-In the Jupyter notebook for Sprint 4 we highlight the old method with our new approach and make sure to report on the differences in performance. In the notebook, we also go a bit deeper in the functions we have used to generate data based on a covariance matrix. The most essential thing to mention here is that the functions (`wrapper_std` and `wrapper_correlation_r`) are not inheritelly different from one another, only in the part where one uses the standard deviation and the other a covariance matrix to generate new valuations on. Therefore, the parameters needed for the `wrapper_correlation_r` function are still the same as before and is the reason why we won't work out a new overview as we did for this function in Sprint period 3. However, the `generate_instances` function has one new parameter called wrapper, which refers to the wrapper we want to use (standard is `wrapper_std`; the old method).
+In the Jupyter notebook for Sprint 4, we highlight the old method with our new approach and make sure to report on the differences in performance. In the notebook, we also go a bit deeper into the functions we have used to generate data based on a covariance matrix. The most essential thing to mention here is that the functions (`wrapper_std` and `wrapper_correlation_r`) are not inherently different from one another, only in the part where one uses the standard deviation and the other a covariance matrix to generate new valuations on. Therefore, the parameters needed for the `wrapper_correlation_r` function are still the same as before and are the reason why we won't work out a new overview as we did for this function in Sprint period 3. However, the `generate_instances` function has one new parameter called a wrapper, which refers to the wrapper we want to use (standard is `wrapper_std`; the old method).
 
-[microbiome data augmentation <?>]
+Data augmentation was extended to cover the merged datasets that were made in Sprint period 3. These merged datasets contain fewer patients (16 for positives; 33 for both types). Due to the loss of instances, performance plummeted and did not result in sufficient outcomes. Therefore, data augmentation can be used to generate new instances that would represent a more accurate picture of what we can do with this data. Besides the merged datasets, datasets, where PCA was performed, were included in the data augmentation process. The main goal of PCA was to produce a more simplified dataset that performs just as well or slightly worse than its non-simplified counterparts. Initially, PCA covered only the food intakes, but after some good results, a version where the mean intensity of all bacteria phyla was included in a later version.
 
 \newpage
 # Overview and a quick refresher
@@ -58,11 +58,20 @@ Now that we have more details and a refresher of how both datasets look like, we
 
 \newpage
 # Both types
-[[Literature]]
+Some useful sources (for both datasets):
+- "Peanut Allergy: New Advances and Ongoing Controversies"; https://pubmed.ncbi.nlm.nih.gov/32303583/
+- "Current Trend in Immunotherapy for Peanut Allergy"; https://pubmed.ncbi.nlm.nih.gov/30638084/
+- "Preventing Peanut Allergy: Where Are We Now?"; https://pubmed.ncbi.nlm.nih.gov/30717867/
+- "Management of Peanut Allergy"; https://pubmed.ncbi.nlm.nih.gov/30717865/
+- "Peanut Allergy"; https://pubmed.ncbi.nlm.nih.gov/30860761/
+- "Peanut allergy diagnosis: A 2020 practice parameter update, systematic review, and GRADE analysis"; https://pubmed.ncbi.nlm.nih.gov/32810515/
+- "Diagnostic accuracy of specific IgE to components in diagnosing peanut allergy: a systematic review"; https://pubmed.ncbi.nlm.nih.gov/25226880/
+- "The prevalence of food allergy: a meta-analysis"; https://pubmed.ncbi.nlm.nih.gov/17628647/ (old)
+- "Prevalence of common food allergies in Europe: a systematic review and meta-analysis"; https://pubmed.ncbi.nlm.nih.gov/24816523/ (somewhat old)
+- "Randomized trial of peanut consumption in infants at risk for peanut allergy"; https://pubmed.ncbi.nlm.nih.gov/25705822/
 
 \newpage
 # Positives only
-[[Literature]]
 
 # References
 \newpage
