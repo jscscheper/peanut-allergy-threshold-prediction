@@ -43,7 +43,7 @@ In the root of the repository is a progress report located that sums up the find
 
 - `EDA/`: contains a log regarding the EDA process with visualizations and explanations about the data structure, our discoveries in the data, and how the data was prepared for machine learning.
 - `weka/`: contains a log regarding the attribute selection process which was performed in Weka. Performance of algorithms before and after attribute selection, and which techniques used during attribute selection were reported on.
-- `sprint_3`: contains a log regarding the data augmentation techniques used, the merging of both datasets, and reproducing some of our client's results. Data augmentation results are discussed in a Jupyter notebook with some modules that perform data augmentation (`data_aug.py`) evaluate the results (`evaluate.py`), which are available under subdirectory `data_aug/`.
+- `sprint_3`: contains a log regarding the data augmentation techniques used, the merging of both datasets, and reproducing some of our client's results. Data augmentation results are discussed in a Jupyter notebook with some modules that perform data augmentation (`data_aug.py`) and evaluates the results (`evaluate.py`), which are available under subdirectory `data_aug/`.
 - `sprint_4`: contains a log regarding PCA, biological relevancy of remaining attributes, and a data augmentation that is extended to account for correlation between attributes, which was a weakness in the previous version. The old and new methods are compared and discussed with one another in multiple situations. This part is also available in a Jupyter notebook under the subdirectory `data_aug/`.
 - `misc/`: contains some figures, codebook(s) and other miscellaneous objects.
 
@@ -51,6 +51,7 @@ In the root of the repository is a progress report located that sums up the find
 If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl](mailto:d.j.scheper@st.hanze.nl) or [m.w.van.der.werff@st.hanze.nl](mailto:m.w.van.der.werff@st.hanze.nl).
 
 [weka]: https://www.cs.waikato.ac.nz/ml/weka/
+[r]: https://www.rstudio.com/
 [plyr]: https://www.rdocumentation.org/packages/plyr/versions/1.8.6
 [dplyr]: https://dplyr.tidyverse.org/
 [car]: https://cran.r-project.org/web/packages/car/index.html
