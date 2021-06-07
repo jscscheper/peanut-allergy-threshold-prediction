@@ -60,6 +60,9 @@ Now that we have more details and a refresher of how both datasets look like, we
 # Both types
 Some useful sources (for both datasets):
 - "Peanut Allergy: New Advances and Ongoing Controversies"; https://pubmed.ncbi.nlm.nih.gov/32303583/
+There are of course genetic and environmental factors that contribute to developing a peanut allergy. Namely that if one of an infant's parents suffers from a peanut allergy,     then it has a higher chance of contracting it. States that higher altitudes can be a factor in having higher rates of food allergy and that boys more prone to contracting it.
+In contrast, ingestion of allergenic foods (oral or gastrointestinal exposure) promotes immune tolerance. Vitamin D deficiency, increased hygiene lead to altered immunoregulatory processes that can develop into a peanut allergy. An exciting development in understanding the causal mechanisms of peanut allergy is the proposal of the dual-allergen exposure hypothesis, which postulates that allergic sensitization to peanut (as well as other allergenic foods) occurs through cutaneous exposure, especially in children with an impaired skin barrier such as atopic dermatitis. In contrast, ingestion of allergenic foods (oral or gastrointestinal exposure) promotes immune tolerance. Mutations of the FLG gene (FLG is involved in skin-barrier integrity and water retention) have been linked with atopic dermatitis development,11 with null FLG alleles associated with early, persistent atopic dermatitis as well as increased risk of other atopic conditions, including food allergy.
+  
 - "Current Trend in Immunotherapy for Peanut Allergy"; https://pubmed.ncbi.nlm.nih.gov/30638084/
 - "Preventing Peanut Allergy: Where Are We Now?"; https://pubmed.ncbi.nlm.nih.gov/30717867/
 - "Management of Peanut Allergy"; https://pubmed.ncbi.nlm.nih.gov/30717865/
