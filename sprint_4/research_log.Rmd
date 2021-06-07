@@ -23,6 +23,7 @@ library(RWeka)
 library(viridis)
 library(hrbrthemes)
 library(reshape2)
+library(cowplot)
 ```
 
 
@@ -36,7 +37,7 @@ This section will compare the results of the patients in the merged dataset and 
 ### Positive and positive-negative provocations
 
 ```{r}
-positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/positive_performance/positive_16_patients.csv", sep = ";") 
+positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/After_merging/positive_performance/positive_16_patients.csv", sep = ";") 
 
 positive.plot <- positive.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -55,7 +56,7 @@ s (patients), the algorithms haven't had enough information to create a good fit
 If we look at figure 1, after merging SMOreg the performance of SMOreg increased after adding the three intensity variables (one per Phylum) to the dataset. Linear regression, when looking closely, depicts a very small increase as well. A (small) decrease in performance is found when using the Gaussian Processess algorithm.  
 
 ```{r}
-positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/negative_performance/negative_35_patients.csv", sep = ";") 
+positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/After_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
 
 both.plot <- positive.negative.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -74,7 +75,9 @@ As for the positive provocation types, the same comparison is done for both type
 )
 ## Principal Component Analysis
 
-So far we have selected our variables to build our models with mostly correlation based functions of Weka. However, searching for variables which hold most of the information of a dataset can also be done by a technique called Principal Component Analysis (PCA). PCA is used for dimensionality-reduction, primarily for large datasets. This is done by transforming a group of variables into a smaller one that still holds most of the information of the data
+So far we have selected our variables to build our models with mostly correlation based functions of Weka. However, searching for variables which hold most of the information of a dataset can also be done by a technique called Principal Component Analysis (PCA). PCA is used for dimensionality-reduction, primarily for large datasets. This is done by transforming a group of variables into a smaller one that still holds most of the information of the data.
+
+PCA is carried out for the final dataset with the positive provocations and the final dataset with both provocation types. For each dataset PCA is carried out on all the food intake data, only the nutrient data and only the different food types. The results are depicited below.
 
 ```{r}
 # Extracting the food intake attributes
@@ -89,6 +92,7 @@ both.pca.dataset <- both.pca.dataset[-c(12:19)]
 ```
 
 ```{r}
+# Min max function for normalizing the PCA data variables
 min.max <- function(x, na.rm = TRUE) {
     return((x- min(x)) /(max(x)-min(x)))
 }
@@ -99,8 +103,8 @@ min.max <- function(x, na.rm = TRUE) {
 ```{r}
 # PCA on the whole food intake subset
 res.pca.all.intakes <- prcomp(as.data.frame(min.max(food.intakes)), scale = TRUE)
-fviz _eig(res.pca.all.intakes)
-fviz_pca_var(res.pca.all.intakes,
+eig.both.all <- fviz_eig(res.pca.all.intakes)
+var.both.all <- fviz_pca_var(res.pca.all.intakes,
              col.var = "contrib", # Color by contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
@@ -110,13 +114,18 @@ both.all.intakes[1:11] <- sapply(both.all.intakes[1:11], as.numeric)
 #write.arff(both.all.intakes, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/both_all_intakes.arff")
 ```
 
+```{r}
+plot_grid(eig.both.all, var.both.all, nrow=1, labels=c("A)", "B)"))
+```
+
+
 ### Positive provocations all intakes
 
 ```{r}
 # PCA on the whole food intake subset for the positive provocations
 pca.positive.food.intakes <- prcomp(as.data.frame(min.max(food.intakes[which(food.intakes[,1]<9),])), scale = TRUE)
-fviz_eig(pca.positive.food.intakes)
-fviz_pca_var(pca.positive.food.intakes,
+eig.pos.all <- fviz_eig(pca.positive.food.intakes)
+var.pos.all <- fviz_pca_var(pca.positive.food.intakes,
              col.var = "contrib", # Color by contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
@@ -126,13 +135,18 @@ positive.final.dataset[1:5] <- sapply(positive.final.dataset[1:5], as.numeric )
 #write.arff(positive.final.dataset, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_all_intakes.arff")
 ```
 
+```{r}
+plot_grid(eig.pos.all, var.pos.all, nrow = 1, labels = c("A)", "B)"))
+```
+
+
 ### both provocations nutrients
 
 ```{r}
 # PCA on only the nutriet subset
 res.pca.nutrients <- prcomp(as.data.frame(food.intakes[2:34]), scale = TRUE)
-fviz_eig(res.pca.nutrients)
-fviz_pca_var(res.pca.nutrients,
+eig.both.nutr <-fviz_eig(res.pca.nutrients)
+var.both.nutr <-fviz_pca_var(res.pca.nutrients,
              col.var = "contrib", # Color by contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
@@ -143,13 +157,19 @@ both.nutrients <- cbind(both.pca.dataset[-c(12:14)], res.pca.nutrients$x[,1:3])
 both.nutrients[1:11] <- sapply(both.nutrients[1:11], as.numeric)
 #write.arff(both.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/both_nutrients.arff")
 ```
+
+```{r}
+plot_grid(eig.both.nutr, var.both.nutr, nrow=1, labels=c("A)", "B)"))
+```
+
+
 ### positive provocation nutrients
 
 ```{r}
 # PCA on only the nutriet subset
 res.pca.nutrients.positive <- prcomp(as.data.frame(min.max(food.intakes[which(food.intakes[,1]<9),])), scale = TRUE)
-fviz_eig(res.pca.nutrients.positive)
-fviz_pca_var(res.pca.nutrients.positive,
+eig.pos.nutr <- fviz_eig(res.pca.nutrients.positive)
+var.pos.nutr <-fviz_pca_var(res.pca.nutrients.positive,
              col.var = "contrib", # Color by contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
@@ -160,13 +180,19 @@ positive.nutrients <- cbind(positive.pca.dataset[-c(6:11)], res.pca.nutrients.po
 positive.nutrients[1:5] <- sapply(both.nutrients[1:5], as.numeric)
 #write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
 ```
+
+```{r}
+plot_grid(eig.pos.nutr, var.pos.nutr, nrow=1, labels=c("A)", "B)"))
+```
+
+
 ### both provocations foods
 
 ```{r}
 # PCA on only the food types
 res.pca.foods <- prcomp(as.data.frame(food.intakes[34:94]), scale = TRUE)
-fviz_eig(res.pca.foods)
-fviz_pca_var(res.pca.foods,
+eig.both.foods <- fviz_eig(res.pca.foods)
+var.both.foods <- fviz_pca_var(res.pca.foods,
              col.var = "contrib", # Color by contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
@@ -177,12 +203,18 @@ both.pca.foods[1:11] <-  sapply(both.pca.foods[1:11], as.numeric)
 #write.arff(both.pca.foods, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/both_foods.arff")
 ```
 
+```{r}
+plot_grid(eig.both.foods, var.both.foods, nrow=1, labels=c("A)", "B)"))
+```
+
+
 ### positive provocations foods
 
 ```{r}
 # PCA on only the food types
 res.pca.foods.positives <- prcomp(as.data.frame(min.max(food.intakes[which(food.intakes[,1]<9),])), scale = TRUE)
-fviz_pca_var(res.pca.foods.positives,
+eig.pos.foods <- fviz_eig(res.pca.foods)
+var.pos.foods <-fviz_pca_var(res.pca.foods.positives,
              col.var = "contrib", # Color by contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
@@ -192,6 +224,11 @@ positives.pca.foods <- cbind(positive.pca.dataset[-c(12:20)], res.pca.foods.posi
 positives.pca.foods[1:5] <-  sapply(positives.pca.foods[1:5], as.numeric)
 #write.arff(positives.pca.foods, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positives_foods.arff")
 ```
+
+```{r}
+plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
+```
+
 
 ## Results before and after PCA
 
@@ -210,20 +247,21 @@ plot.positives <-
   ggplot(as.data.frame(data.positives), aes(fill=variable, x=value, y=variable)) +
   geom_bar(position="dodge", stat="identity") +
   scale_fill_viridis(discrete = T, option = " E") +
-  labs(y="Relative absolute error (%)") +
+  labs(x="Relative absolute error (%)") +
   ggtitle("Comparing PCA on the food intake, nutrients, foods with the results before PCA",
           subtitle = "Positive provocations") +
   facet_wrap(~Algorithm) +
-  theme_ipsum() +
-  theme(legend.position = "none") +
-  xlab("")
+  theme(legend.position = "none", plot.title = element_text(size=11), panel.spacing.x = unit(1, "lines"), 
+        axis.text=element_text(size=8),
+        plot.subtitle = element_text(size = 10)) +
+  ylab("")
 ```
 
 ```{r}
-grid.arrange(plot.positives)
+plot_grid(plot.positives, align = "v")
 ```
 
-### Negative provocations
+### Both provocations
 
 ```{r}
 data.both <- melt(pca.results.both, id.vars="Algorithm")
@@ -231,19 +269,90 @@ plot.both <-
   ggplot(as.data.frame(data.both), aes(fill=variable, x=value, y=variable)) +
   geom_bar(position="dodge", stat="identity") +
   scale_fill_viridis(discrete = T, option = " E") +
-  labs(y="Relative absolute error (%)") +
+  labs(x="Relative absolute error (%)") +
   ggtitle("Comparing PCA on the food intake, nutrients, foods with the results before PCA",
           subtitle = "Positive and negative provocations") +
   facet_wrap(~Algorithm) +
-  theme_ipsum() +
-  theme(legend.position = "none") +
-  xlab("")
+  theme(legend.position = "none", plot.title = element_text(size=11), panel.spacing.x = unit(1, "lines"),
+        axis.text=element_text(size=8),
+        plot.subtitle = element_text(size = 10)) +
+  ylab("")
 ```
 
 ```{r}
-grid.arrange(plot.both)
+plot_grid(plot.both)
 ```
 
+```{r}
+merged.positives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positive_merged.arff")
+merged.positives[is.na(merged.positives)] <- 0
+pca.merged.positives <- prcomp(as.data.frame(min.max(merged.positives[8:22])), scale = TRUE)
+eig.merged.pos <- fviz_eig(pca.merged.positives)
+var.merged.pos <-fviz_pca_var(pca.merged.positives,
+             col.var = "contrib", # Color by contributions to the PC
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE # Avoid text overlapping
+             )
+merged.positives <- cbind(merged.positives[-c(1, 8:22)], pca.merged.positives$x[,1:2])
+#write.arff(merged.positives, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/With_phyla/Positives/positives_food_intakes.arff")
+```
+
+```{r}
+plot_grid(eig.merged.pos, var.merged.pos)
+```
+
+
+```{r}
+merged.positives.negatives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positive_negative_merged.arff")
+merged.positives.negatives[is.na(merged.positives.negatives)] <- 0
+pca.merged.positives.negatives <- prcomp(as.data.frame(min.max(merged.positives.negatives[14:21])), scale = TRUE)
+eig.merged.both <- fviz_eig(pca.merged.positives.negatives)
+var.merged.both <-fviz_pca_var(pca.merged.positives.negatives,
+             col.var = "contrib", # Color by contributions to the PC
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE # Avoid text overlapping
+             )
+merged.positives.negatives <- cbind(merged.positives.negatives[-c(1, 14:21)], pca.merged.positives.negatives$x[,1:2])
+write.arff(merged.positives.negatives, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/With_phyla/Negatives/negatives_food_intakes.arff")
+```
+
+```{r}
+plot_grid(eig.merged.both, var.merged.both)
+```
+
+## Merged dataset before and after PCA
+
+### Positives
+
+```{r}
+merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_positives.csv", sep = ";")
+
+merged.pos.plot <- merged.pos.pca %>%
+  ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
+  geom_bar(position="dodge", stat="identity") +
+  labs(y="Relative absolute error (%)") +
+  ggtitle("Comparing algorithms before and after PCA with microbiome data", subtitle = "Positive provocations")
+```
+
+```{r}
+plot_grid(merged.pos.plot)
+```
+
+### Positives and negatives
+
+```{r}
+merged.both.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_both.csv", sep = ";")
+
+merged.both.plot <- merged.both.pca %>%
+  ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
+  geom_bar(position="dodge", stat="identity") +
+  labs(y="Relative absolute error (%)") +
+  ggtitle("Comparing algorithms before and after PCA with microbiome data", subtitle = "Positive and negative provocations")
+```
+
+```{r}
+plot_grid(merged.both.plot)
+```
 
 \newpage
 \begin{thebibliography}{9}

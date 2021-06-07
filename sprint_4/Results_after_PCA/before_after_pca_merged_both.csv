@@ -1,0 +1,7 @@
+Algorithm;Relative.absolute.error;status
+SMOreg;79.81;before
+RandomForest;60.52;before
+GaussianProcessess;60.08;before
+SMOreg;72.17;after
+GaussianProcessess;62.96;after
+RandomForest;60.02;after

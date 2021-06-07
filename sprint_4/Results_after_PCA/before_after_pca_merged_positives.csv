@@ -1,0 +1,7 @@
+Algorithm;Relative.absolute.error;status
+SMOreg;165.65;before
+Linear Regression;143.29;before
+GaussianProcessess;120.91;before
+SMOreg;119.57;after
+GaussianProcessess;114.74;after
+Linear Regression;158.80;after

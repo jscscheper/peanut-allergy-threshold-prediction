@@ -1,0 +1,7 @@
+Algorithm;Relative.absolute.error;status
+SMOreg;79.81;merged
+RandomForest;60.52;merged
+GaussianProcessess;60.08;merged
+SMOreg;70.80;not_merged
+GaussianProcessess;56.31;not_merged
+RandomForest;50.47;not_merged
