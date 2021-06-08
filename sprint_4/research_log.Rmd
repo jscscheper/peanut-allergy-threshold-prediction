@@ -5,10 +5,28 @@ date: "`r Sys.Date()`"
 output:
   pdf_document:
     fig_caption: yes
+header-includes:
+  - \usepackage{placeins}
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
 knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
+knitr::knit_hooks$set(plot = function (x, options) {
+  float_correct <- function(f, y, opts)  {
+    if (is.null(opts$regfloat) || opts$regfloat==FALSE)
+      paste0(f(y, opts), "\n\n\\FloatBarrier\n")
+    else
+      f(y, opts)
+  }
+  if (!is.null(options$out.width) || !is.null(options$out.height) ||
+      !is.null(options$out.extra) || options$fig.align != "default" ||
+      !is.null(options$fig.subcap)) {
+    if (is.null(options$fig.scap))
+      options$fig.scap = NA
+    return(float_correct(knitr:::hook_plot_tex, x, options))
+  }
+  return(float_correct(knitr:::hook_plot_md_base, x, options))
+})
 ```
 
 # Sprint 4
@@ -72,12 +90,11 @@ grid.arrange(both.plot)
 As for the positive provocation types, the same comparison is done for both types. Figure 2 depicts the performance of the top three algorithms for both provocations types which are present in the microbiome dataset. A total of 33 patients are left. After merging the three variables to the patient dataset, all three algorithms decrease slightly in performance. For RandomForest and SMOreg the relative absolute error increases by approximately 10%, in comparison to a 5% increase when looking at the error increase of Gaussian Processess. 
 
 \newpage
-)
 ## Principal Component Analysis
 
 So far we have selected our variables to build our models with mostly correlation based functions of Weka. However, searching for variables which hold most of the information of a dataset can also be done by a technique called Principal Component Analysis (PCA). PCA is used for dimensionality-reduction, primarily for large datasets. This is done by transforming a group of variables into a smaller one that still holds most of the information of the data.
 
-PCA is carried out for the final dataset with the positive provocations and the final dataset with both provocation types. For each dataset PCA is carried out on all the food intake data, only the nutrient data and only the different food types. The results are depicited below.
+PCA is carried out for the final dataset with the positive provocations and the final dataset with both provocation types. For each dataset PCA is carried out on all the food intake data, only the nutrient data and only the different food types. In total six figures are made, displaying the amount of explained variance in the Scree plot (plot "A") and a graph the variables (plot "B"). If variables in the latter point towards a similar direction, they depict a positive correlation. Opposite, when variables point towards opposite directions a negative correlation is depicted.
 
 ```{r}
 # Extracting the food intake attributes
@@ -118,6 +135,9 @@ both.all.intakes[1:11] <- sapply(both.all.intakes[1:11], as.numeric)
 plot_grid(eig.both.all, var.both.all, nrow=1, labels=c("A)", "B)"))
 ```
 
+To begin, PCA is performed for both provocation types, on all intake variables (nutrients and foods). Figure 3 shows that the first two dimensions contain 11.2% and 6.5% variance, respectively. In total this is 17.7% of all the variance of the variables. In PCA, the larger the variance carried by each line (dimension), the larger the dispersion of the data points along it, and the larger the dispersion along a line, the more information it has (https://builtin.com/data-science/step-step-explanation-principal-component-analysis). Therefore, continuing with only 17.7% variance results in a impressive information loss. 
+
+Figure 3B depicts the variables used for the PCA analysis. For two variables pointing towards the same direction, correlation between these variables is positive. Contrary, two variables pointing to opposite directions depict a negative correlation. The most contributing variable labels are added to the figure, e.g.: Polyunsaturatedfat, Linoleicacid and Omega6. 
 
 ### Positive provocations all intakes
 
@@ -139,15 +159,18 @@ positive.final.dataset[1:5] <- sapply(positive.final.dataset[1:5], as.numeric )
 plot_grid(eig.pos.all, var.pos.all, nrow = 1, labels = c("A)", "B)"))
 ```
 
+As for figure 3A, the same is done for figure 4A. An increase in explained variance can be found when analyzing figure 4A. The dimensions one and two contain around 22% of all variance. Like figure 3B, mostly fat-like variables are contributing most in figure 4B. 
 
 ### both provocations nutrients
+
+The next strategy involves splitting the nutrient food intake data and the different food types. First PCA is done on the nutrients for both provocations and for only the positive provocations. Starting with figure 5, which depicts the PCA results for only the nutrients for both datasets. The first two dimensions now contain over thirty percent of the variance, regarding figure 5A. 
 
 ```{r}
 # PCA on only the nutriet subset
 res.pca.nutrients <- prcomp(as.data.frame(food.intakes[2:34]), scale = TRUE)
 eig.both.nutr <-fviz_eig(res.pca.nutrients)
 var.both.nutr <-fviz_pca_var(res.pca.nutrients,
-             col.var = "contrib", # Color by contributions to the PC
+             col.var = "contrib", # Color byi contributions to the PC
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
 )
@@ -165,9 +188,11 @@ plot_grid(eig.both.nutr, var.both.nutr, nrow=1, labels=c("A)", "B)"))
 
 ### positive provocation nutrients
 
+The next PCA analysis involves the dataset containing the positive provocations. Again, like the previous PCA analysis, only the nutrients are used in this section. Over 45% percent of the variance is explained by the first two dimensions, according to figure 6A. This could be due to the reduction of variables, or the fact that the foods variables contain less information compared to the nutrient variables. 
+
 ```{r}
-# PCA on only the nutriet subset
-res.pca.nutrients.positive <- prcomp(as.data.frame(min.max(food.intakes[which(food.intakes[,1]<9),])), scale = TRUE)
+# PCA on only the nutrients subset
+res.pca.nutrients.positive <- prcomp(as.data.frame(min.max(food.intakes[2:34][which(food.intakes[,1]<9),])), scale = TRUE)
 eig.pos.nutr <- fviz_eig(res.pca.nutrients.positive)
 var.pos.nutr <-fviz_pca_var(res.pca.nutrients.positive,
              col.var = "contrib", # Color by contributions to the PC
@@ -177,16 +202,17 @@ var.pos.nutr <-fviz_pca_var(res.pca.nutrients.positive,
 
 positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep=",")
 positive.nutrients <- cbind(positive.pca.dataset[-c(6:11)], res.pca.nutrients.positive$x[,1:2])
-positive.nutrients[1:5] <- sapply(both.nutrients[1:5], as.numeric)
-#write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
+positive.nutrients[1:5] <- sapply(positive.nutrients[1:5], as.numeric)
+write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
 ```
 
 ```{r}
 plot_grid(eig.pos.nutr, var.pos.nutr, nrow=1, labels=c("A)", "B)"))
 ```
 
-
 ### both provocations foods
+
+Figure 7 and 8 contains the PCA analysis of the food types for both datasets. The variance is spread out by quit a margin and low in the first few dimensions, which suggests that most information is held in the nutrients variables. In the next section the results before and after PCA are compared.
 
 ```{r}
 # PCA on only the food types
@@ -206,7 +232,6 @@ both.pca.foods[1:11] <-  sapply(both.pca.foods[1:11], as.numeric)
 ```{r}
 plot_grid(eig.both.foods, var.both.foods, nrow=1, labels=c("A)", "B)"))
 ```
-
 
 ### positive provocations foods
 
@@ -228,7 +253,6 @@ positives.pca.foods[1:5] <-  sapply(positives.pca.foods[1:5], as.numeric)
 ```{r}
 plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
 ```
-
 
 ## Results before and after PCA
 
@@ -323,7 +347,7 @@ plot_grid(eig.merged.both, var.merged.both)
 ## Merged dataset before and after PCA
 
 ### Positives
-
+https://builtin.com/data-science/step-step-explanation-principal-component-analysis
 ```{r}
 merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_positives.csv", sep = ";")
 
@@ -358,3 +382,6 @@ plot_grid(merged.both.plot)
 \begin{thebibliography}{9}
 \bibitem{pca} Zakaria Jaadi; \textit{: A Step-by-Step Explanation of Principal Component Analysis (PCA)}, April 1, 2021, \url{https://builtin.com/data-science/step-step-explanation-principal-component-analysis}
 \end{thebibliography}
+
+http://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/118-principal-component-analysis-in-r-prcomp-vs-princomp/
+https://builtin.com/data-science/step-step-explanation-principal-component-analysis
