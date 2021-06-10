@@ -1,0 +1,74 @@
+---
+title: "Report - Predicting Response Threshold of Peanut Provocations"
+author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+date: "`r Sys.Date()`"
+output: 
+  pdf_document: 
+    fig_caption: yes
+    keep_tex: yes
+header-includes: \usepackage{float}
+---
+\fontfamily{arial}
+\fontsize{10}{12}
+\selectfont
+
+```{r setup, include=FALSE, warning=FALSE, message=FALSE}
+knitr::opts_chunk$set(message=FALSE, warning=FALSE, fig.align='center', echo=FALSE)
+```
+
+```{r, echo=FALSE, out.width='100%', out.height='110%'}
+knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
+```
+
+\newpage
+# Abstract
+
+\newpage
+# Preface
+[other location?]
+
+\newpage
+\renewcommand{\contentsname}{Table of content}
+\tableofcontents
+
+\newpage
+# Introduction
+Peanut allergens can trigger a dangerous allergic reaction in an ever-increasing number of people each year. \cite{peanut-increase} This increase is seen across the developed world and is not limited to peanut allergy only. Factors contributing to this rise may include the Western way of living, pollution, dietary changes, and less exposure to microbes. However, science does not state a single explanation but bases this phenomenon on many theories. \cite{theories-rise-allergies} As of recently, machine learning techniques have been part of revolutionary discoveries across the medical world. \cite{role-ML-1} Machine learning can discover trustworthy patrons in massive amounts of clinical and genomic data, which has the potential to enhance diagnostics and treatment; going so far as making personalized treatment a possibility. \cite{role-ML-2} The potential that machine learning has to offer can be extended to a deeper understanding of the development of allergies related to peanuts.
+
+## Goal
+Originating from the information presented above, we can state the following research question, which has been agreed to with our client: Is possible, using machine learning, to predict the height of a response threshold to peanut protein? As mentioned before, there are many theories that hypothesize the origin of peanut allergies. Therefore this study works with data describing food intake patterns as well as personal traits and characteristics. Using machine learning on the aforementioned data, the aim of this research is to find a subset of attributes that can predict the response threshold to peanut protein.  
+
+\newpage
+# Materials and Methods
+A clinical dataset consisting of 183 attributes, containing patient characteristics and food intake of 65 patients, was utilized to determine contributing factors to developing peanut allergy. The number of patients with an allergy to peanuts ('positive provocations') added up to 32 instances, whereas the rest had no history of suffering from a peanut allergy ('negative provocations'). Positive provocations had a range of possible response threshold, ranging from 4 to 4.000 mg peanut protein. Since negative provocations do not exhibit a reaction, an arbitrary number of 15.000 mg peanut protein was filled in. In addition, a second dataset comprising microbiome data of the same patients was retrieved. However, data was not available for all patients; just 35 of the 65 patients had their microbiome recorded. For that reason, extensive research on this dataset has been postponed to a later stage.
+
+The retrieved data was analyzed in Rstudio (version 4.0.2). The focus was on cleaning the data from missing values, removing attributes that would not contribute to our research goals, adjusting the structure of valuable attributes, and getting a better picture of the data structure. We used many external packages to explore our data. For example, the libraries 'plyr' (version 1.8.6) and 'dplyr' (version 1.0.2) were used extensively to mutate data, remove redundancies, and explore the correlation between attributes. Visualizations were made with the package 'ggplot2' (version 3.3.2). Other external packages used had a smaller function; for example, 'caret' (version 6.0-86) was used to remove near-zero variance attributes. All transformations regarding the data structure are thoroughly explained and choices made are argued in the supplied Exploratory Data Analysis (EDA), which can be found [here](https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/).\cite{Theme11}
+
+After cleaning the data, our focus turned to explore selecting machine learning algorithms that could predict the height of a response threshold. We used the open-source machine learning software Weka (version 3.8) to accomplish this. Weka is a work environment in which, i.e., performing (internal) steps in data mining, pre-processing data, and building a predictive model can be achieved. To negate and measure the effects of the inclusion of negative provocations, the dataset was split into two, with one containing both provocation types and the other only positives. Distinction was made between the subgroups patient characteristics and food intake to determine their influence and individual performance on predicting the class variable. A log-10 transformation was performed on the response threshold to reduce the range between different valuations. Algorithms were run on a training set and cross-validation with the leave-one-out method to measure potential overfitting. Besides exploring algorithms, the number of attributes compared to the number of instances created an imbalance, which causes overfitting in the outcomes of algorithms. To reduce the number of attributes significantly, attribute selection based on the outcomes generated by the evaluators CfsSubsetEval and CorrelationAttributeEval was performed. CfsSubsetEval was utilized in the forward and backward direction, which gave a BestFit set of attributes, whereas CorrelationAttributeEval generated a ranking based on Pearson correlation coefficient. Attributes with a correlation around zero in contrast to the class variable were removed.
+
+We performed data augmentation to increase the amount of records to combat the presence of overfitting. Python (version 3.7.6) was used to generate (in `data_aug.py`) and to evaluate the results (in `evaluate.py`), which was done in a Jupyter notebook. 
+
+A flow chart is depicted in figure 1, which depicts the process described in detail above.
+
+```{r, fig.cap="\\label{fig:figs} A flowchart describing the whole pipeline in which the initial dataset is pre-processed in the EDA depicted blue, and the attribute selection is shown in orange. The EDA steps include an understanding of the data distribution, analyzing the missing values and resolving those by filling them up or removing them entirely, if possible, and reporting a correlation between attributes. After the EDA, a reduced dataset is produced with 160 attributes. Attribute selection was performed with CfsSubsetEval (backward and forward) and CorrelationAttributeEval, which was done manually by removing attributes within a certain range based on correlation to the class variable. Once the best-performing result has been found from CorrelationAttributeEval, a comparison between CorrelationAttributeEval and CfsSubsetEval is made and the set with the best performance is chosen as the final dataset. The result is a reduced amount of attributes.", out.width="90%"}
+knitr::include_graphics('misc/figures/Flowchart.png')
+```
+
+\newpage
+# Results
+
+\newpage
+# Discussion
+
+\newpage
+# Conclusion
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{peanut-increase} Mueller, Geoffrey A et al. “The molecular basis of peanut allergy.” Current allergy and asthma reports vol. 14,5 (2014): 429. \url{doi:10.1007/s11882-014-0429-5}
+\bibitem{theories-rise-allergies} Benedé, Sara et al. “The rise of food allergy: Environmental factors and emerging treatments.” EBioMedicine vol. 7 (2016): 27-34. doi:10.1016/j.ebiom.2016.04.012
+\bibitem{role-ML-1} Bohr, Adam, and Kaveh Memarzadeh. “The rise of artificial intelligence in healthcare applications.” Artificial Intelligence in Healthcare (2020): 25–60. doi:10.1016/B978-0-12-818438-7.00002-2
+\bibitem{role-ML-2} Ahuja, Abhimanyu S. “The impact of artificial intelligence in medicine on the future role of the physician.” PeerJ vol. 7 e7702. 4 Oct. 2019, \url{doi:10.7717/peerj.7702}
+\bibitem{Theme11} Scheper, D.; Werff van der, M.: "Predicting Response Threshold of Peanut Provocations."  18 Apr. 2021, \url{https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/}
+\end{thebibliography}
+
