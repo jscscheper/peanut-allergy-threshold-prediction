@@ -14,22 +14,22 @@ header-includes: \usepackage{float}
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
 knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
-knitr::knit_hooks$set(plot = function (x, options) {
-  float_correct <- function(f, y, opts)  {
-    if (is.null(opts$regfloat) || opts$regfloat==FALSE)
-      paste0(f(y, opts), "\n\n\\FloatBarrier\n")
-    else
-      f(y, opts)
-  }
-  if (!is.null(options$out.width) || !is.null(options$out.height) ||
-      !is.null(options$out.extra) || options$fig.align != "default" ||
-      !is.null(options$fig.subcap)) {
-    if (is.null(options$fig.scap))
-      options$fig.scap = NA
-    return(float_correct(knitr:::hook_plot_tex, x, options))
-  }
-  return(float_correct(knitr:::hook_plot_md_base, x, options))
-})
+#knitr::knit_hooks$set(plot = function (x, options) {
+#  float_correct <- function(f, y, opts)  {
+#    if (is.null(opts$regfloat) || opts$regfloat==FALSE)
+#      paste0(f(y, opts), "\n\n\\FloatBarrier\n")
+#    else
+#      f(y, opts)
+#  }
+#  if (!is.null(options$out.width) || !is.null(options$out.height) ||
+#      !is.null(options$out.extra) || options$fig.align != "default" ||
+#      !is.null(options$fig.subcap)) {
+#    if (is.null(options$fig.scap))
+#      options$fig.scap = NA
+#    return(float_correct(knitr:::hook_plot_tex, x, options))
+#  }
+#  return(float_correct(knitr:::hook_plot_md_base, x, options))
+#})
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
@@ -42,30 +42,37 @@ knitr::include_graphics('../misc/child-with-peanuts.jpg')
 
 \newpage
 # Overview and a quick refresher
-The attributes sets retrieved at the end of Sprint period 2 from attribute selection have been used in many processes since. For example, we performed data augmentation and PCA on these sets. However, we did not reason in a biological sense why these attributes are essential to the height of the response threshold. Before we start with giving more background on what we want to accomplish with uncovering the biological relevance, a quick refresher of both remaining attribute sets is a good idea. We will start off with the dataset containing both provocation types, where the remaining amount of attributes is set to 19 - without the class variable. The dataset holding only the positive provocations contains a similar amount of remaining attributes, summing up to a set of 21 attributes. We will look at the final set after both provocation types. [ more in detail with what you want ]
+This Sprint period 4 research log contains the last bits of our research. We have spent some time on data augmentation during Sprint period 3 and we already established that we wanted to extend and revisit this part of our research. One of the reasons being that we did not account for the correlation between attributes when generating new instances. Another reason was the lack of patients with the newly merged dataset, comprising of the mean intensity per bacteria phyla and the remaining set of attributes per dataset. We went from having 65 patients for both provocations to just 33, whereas the positives provocation only went down from 32 to 17. Initial results on predicting these datasets were worse than in all previous versions of the peanut datasets. Therefore, it was logical to include these two merged datasets in the augmentation process to uncover the true potential, as we have seen with the augmented peanut datasets. In addition, dimension reducing via PCA with the inclusion of all food intakes seemed promising in Sprint period 3. Therefore, we also included two versions of the peanut datasets with PCA performed on. We also included two versions of merged datasets (both provocations and positives only) with PCA on merged datasets, which means on all food intakes and the mean intensity per bacteria phyla. Furthermore, PCA was performed and evaluated on non-augmented datasets, which are depicted in this file. Augmented datasets are described in length in a Jupyter notebook, just as we did in Sprint period 3 (under `data_aug/`). Some adjustments were made to the existing scripts, which are now in a different version. The adjustments made are described under the section "Data Augmentation, extended". We also took some effort into describing the biological relevancy of remaining attributes and will give a quick refresher of what they look like.
+
+The attributes sets retrieved at the end of Sprint period 2 from attribute selection have been used in many processes since. For example, we performed data augmentation and PCA on these sets. However, we did not reason in a biological sense why these attributes are essential to the height of the response threshold. Before we start with giving more background on what we want to accomplish with uncovering the biological relevance, a quick refresher of both remaining attribute sets is a good idea. We will start off with the dataset containing both provocation types, where the remaining amount of attributes is set to 19 - without the class variable. The dataset holding only the positive provocations contains a similar amount of remaining attributes, summing up to a set of 21 attributes. We will look at the final set after both provocation types.
 
 ```{r Load in both datasets and libraries, include=FALSE}
 library(kableExtra)
 library(dplyr)
 
-setwd("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/")
-both_types <- read.csv("both_types.csv", sep = ";")
-pos_only <- read.csv("positives_only.csv", sep = ";")
+both_types <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv", sep = ",") %>%
+  select(-c("ThresholdCumupeanutprotein"))
+pos_only <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep = ",") %>%
+  select(-c("ThresholdCumupeanutprotein"))
 ```
 
 ```{r, fig.cap="\\label{fig:figs} The final set of attributes for both provocation types.", echo=FALSE, out.height="30%", out.width="30%"}
-knitr::include_graphics('../misc/figures/attribute-set_both.PNG')
+data.frame("Index"=c(1:ncol(both_types)), "Attribute"=colnames(both_types)) %>%
+  kbl() %>%
+  kable_paper("hover", full_width = F)
 ```
 
-As we observe table 1, we see that the first 11 attributes are categorical and the remaining eight are from the numeric type. Not going in on one specific attribute alone, we see that many of the eleven categorical attributes are coming from the Symptoms group; coming from Berber's definition of all attributes. The amount of these attributes sum up to [number], which is a substantial number. It may be that, because of the inclusion of negative provocations, which only contain zeroes in these attributes, are a good distinction between both provocation types. That may conclude why these attributes are with so many coming from the same subset.
+As we observe table 1, we can observe that there are a total of 19 attribute. And we see that the first 11 attributes are categorical and the remaining eight are from the numeric type. Not going in on one specific attribute alone, we see that many of the eleven categorical attributes are coming from the Symptoms group; coming from Berber's definition of all attributes. It may be that, because of the inclusion of negative provocations, which only contain zeroes in these attributes, are a good distinction between both provocation types. That may conclude why these attributes are with so many coming from the same subset.
 
 ```{r, fig.cap="\\label{fig:figs} The final set of attributes for the dataset containing the positive provocation.", echo=FALSE, out.width="50%", out.height="70%"}
-knitr::include_graphics('../misc/figures/attribute-set_pos.PNG')
+data.frame("Index"=c(1:ncol(pos_only)), "Attribute"=colnames(pos_only)) %>%
+  kbl() %>%
+  kable_paper("hover", full_width = F)
 ```
 
-We now take a look at table 2, where we see the final set of attributes for the positive provocations only. We see only five categorical attributes (named as "patient.characteristics" in the table) and 17 coming from the numeric type, summing up to a total of 22 attributes. When comparing both tables with one another, we see a clear difference between the two: table 2 contains almost no attributes coming from the symptoms subgroup, whereas half of table 1's attributes came from the categorical, and to be more detailed, from the symptoms subgroup. As said before, the symptoms subgroup may be a good indicator of which provocation type an instance belongs to.
+We now take a look at table 2, where we see the final set of attributes for the positive provocations only. We see only five categorical attributes (named as "patient.characteristics" in the table) and 17 coming from the numeric type, summing up to a total of 21 attributes. When comparing both tables with one another, we see a clear difference between the two: table 2 contains almost no attributes coming from the symptoms subgroup, whereas half of table 1's attributes came from the categorical, and to be more detailed, from the symptoms subgroup. As said before, the symptoms subgroup may be a good indicator of which provocation type an instance belongs to.
 
-Now that we have more details and a refresher of how both datasets look like, we are moving on to the in-deth biological review of these attributes.
+Now that we have more details and a refresher of how both datasets look like, we can move on to a more in-deth biological review of these attributes, which is stated further in this research log.
 
 \newpage
 # Data augmentation, extended
@@ -102,7 +109,7 @@ This section will compare the results of the patients in the merged dataset and 
 ### Positive and positive-negative provocations
 
 ```{r}
-positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/After_merging/positive_performance/positive_16_patients.csv", sep = ";") 
+positive.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/After_merging/positive_performance/positive_16_patients.csv", sep = ";") 
 
 positive.plot <- positive.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -121,7 +128,7 @@ s (patients), the algorithms haven't had enough information to create a good fit
 If we look at figure 1, after merging SMOreg the performance of SMOreg increased after adding the three intensity variables (one per Phylum) to the dataset. Linear regression, when looking closely, depicts a very small increase as well. A (small) decrease in performance is found when using the Gaussian Processess algorithm.  
 
 ```{r}
-positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/After_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
+positive.negative.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/After_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
 
 both.plot <- positive.negative.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -250,7 +257,7 @@ var.pos.nutr <-fviz_pca_var(res.pca.nutrients.positive,
 positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep=",")
 positive.nutrients <- cbind(positive.pca.dataset[-c(6:11)], res.pca.nutrients.positive$x[,1:2])
 positive.nutrients[1:5] <- sapply(positive.nutrients[1:5], as.numeric)
-write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
+#write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
 ```
 
 ```{r}
@@ -304,9 +311,9 @@ plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
 ## Results before and after PCA
 
 ```{r}
-pca.results.positives <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_positives.csv", sep=",")
+pca.results.positives <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_positives.csv", sep=",")
 colnames(pca.results.positives) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
-pca.results.both <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_both.csv", sep=",")
+pca.results.both <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_both.csv", sep=",")
 colnames(pca.results.both) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
 ```
 
@@ -384,7 +391,7 @@ var.merged.both <-fviz_pca_var(pca.merged.positives.negatives,
              repel = TRUE # Avoid text overlapping
              )
 merged.positives.negatives <- cbind(merged.positives.negatives[-c(1, 14:21)], pca.merged.positives.negatives$x[,1:2])
-write.arff(merged.positives.negatives, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/With_phyla/Negatives/negatives_food_intakes.arff")
+#write.arff(merged.positives.negatives, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/With_phyla/Negatives/negatives_food_intakes.arff")
 ```
 
 ```{r}
@@ -396,7 +403,7 @@ plot_grid(eig.merged.both, var.merged.both)
 ### Positives
 https://builtin.com/data-science/step-step-explanation-principal-component-analysis
 ```{r}
-merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_positives.csv", sep = ";")
+merged.pos.pca <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_positives.csv", sep = ";")
 
 merged.pos.plot <- merged.pos.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -412,7 +419,7 @@ plot_grid(merged.pos.plot)
 ### Positives and negatives
 
 ```{r}
-merged.both.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_both.csv", sep = ";")
+merged.both.pca <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_both.csv", sep = ";")
 
 merged.both.plot <- merged.both.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -427,9 +434,8 @@ plot_grid(merged.both.plot)
 
 \newpage
 # Biological relevancy
-This is the part where we consider some sources and cite some interesting points of mentioning that might help to explain why some attributes are essential to predicting the height of the reaction threshold. Since making a complete summary of each article is a lot of work and we simply do not have the time for that, we are highlighting some parts in citations or quotes or make some notes per article and try to summarize our findings in one collective fashion. These articles will also be used and stated in the final report.
+This is the part where we consider some sources and cite some interesting points of mentioning that might help to explain why some attributes are essential to predicting the height of the reaction threshold. Since making a complete summary of each article is a lot of work and we simply do not have the time for that, we are highlighting some parts in citations or quotes or make some notes per article and try to summarize our findings in a collective fashion. These articles will also be used and stated in the final report.
 
-\newpage
 ### "Peanut Allergy: New Advances and Ongoing Controversies" \cite{new-advances}
 Interesting points:
 
@@ -459,7 +465,8 @@ Interesting points:
 
 ### "Peanut allergy diagnosis: A 2020 practice parameter update, systematic review, and GRADE analysis" \cite{peanut-parameter}
 Interesting points:
-- "Peanut allergy is associated with substantial economic and psychologic burden on families that is associated with poor quality of life and high anxiety related tothe potential consequences of their child having a severe allergic reaction."
+
+- "Peanut allergy is associated with substantial economic and psychologic burden on families that is associated with poor quality of life and high anxiety related to the potential consequences of their child having a severe allergic reaction."
 - "[...] the prevalence of peanut allergy may change with age."
 - "The situation is a bit more nuanced when considering an individual for testing who has never before ingested peanut, or in someone where or pharyngeal symptoms most consistent with pollen food allergy syndrome present distinctly, in the absence of other typical IgE-mediated symptoms"
 - "However, there may be certain situations where a patient who has never before ingested peanut has other risk factors, such as moderate or severe eczema poorly responsive to therapy or a history of other food allergy, which may elevate the pretest probability above that of the general population (but still lower than someone presenting with a history of a suspected reaction)."
@@ -471,30 +478,25 @@ Interesting points:
 - ... 14 p
 
 ### "The prevalence of food allergy: a meta-analysis" \cite{prevalence-food-allergy}
-Available
 Interesting points:
 -
 
 ### "Prevalence of common food allergies in Europe: a systematic review and meta-analysis" \cite{prevalance-common-allergies}
-Available
 Interesting points:
+
 -
 
 ### "Randomized trial of peanut consumption in infants at risk for peanut allergy" \cite{randomized-trail}
-Available
 Interesting points:
 -
 
-### "Food allergy and its relevance to industrial food proteins" \cite{food-allergy-related-industrial-proteins} https://www.sciencedirect.com/science/article/pii/S0734975005000704#aep-section-id6
-Available
+### "Food allergy and its relevance to industrial food proteins" \cite{food-allergy-related-industrial-proteins}
 Interesting points:
+
 - 
 
-### ""
-
-### ""
-
-### ""
+## In summary
+(tomorrow)
 
 \newpage
 \begin{thebibliography}{9}
