@@ -57,7 +57,7 @@ def write_csv(data, *, name='name.csv'):
     if not name.endswith('.csv'):
         name = name + '.csv'
     # Check whether path is unique - otherwise make it unique
-    path = is_unique("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/new_datasets/{}".format(name))
+    path = is_unique("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/new_datasets/{}".format(name))
     # Write pd dataframe to csv (to commons)
     data.to_csv(path, index=False, header=True)
 
@@ -262,9 +262,9 @@ def main():
                         help="Amount of instances", metavar='')
     args = parser.parse_args()
     # Load in existing data; replace '?' (former NaNs) to zero
-    both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv") \
+    both_types = pd.read_csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
-    pos_only = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv") \
+    pos_only = pd.read_csv("/commons/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Generate new instances
     new_pos = da.generate_instances(pos_only, index=5, instances=args.instances)

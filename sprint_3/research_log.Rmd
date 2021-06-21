@@ -32,9 +32,9 @@ During this Sprint period, Martijn took care of the microbiome data and tried to
 \newpage
 # Pearson correlation and p-value food intake data
 
-This section briefly shows the pearson correlation value and the corresponding p-value of the linear regression model of each attribute compared to the ThresholdCumuProteinValue (class value) attribute. This to compare the values with the results of our client. The results are depicted in table 1
+This section briefly shows the Pearson correlation value and the corresponding p-value of the linear regression model of each attribute compared to the ThresholdCumuProteinValue (class value) attribute. This to compare the values with the results of our client. The results are depicted in table 1.
 
-```{r}
+```{r Load in libraries and calculate significance per attribute of food intake}
 # Load in library's
 library(ggplot2)
 library(plotrix)
@@ -52,7 +52,6 @@ summaries <- lapply(models, summary)
 
 fstats <- lapply(summaries, '[[', 10)
 
-#r.squared <- t(as.data.frame(lapply(summaries, '[', 8)))
 p.values <- apply(data.frame(fstats), 2, function(x) pf(x[1], x[2], x[3], lower.tail = FALSE))
 dataframe.stats <- cbind(correlations, p.values)
 colnames(dataframe.stats) <- c("Pearson correlation", "P-value")
@@ -60,32 +59,31 @@ dataframe.stats <- round(dataframe.stats, digits = 3)
 dataframe.stats <- as.data.frame(dataframe.stats)
 dataframe.stats <- dataframe.stats[order(dataframe.stats$`P-value`),]
 kable(dataframe.stats, "latex", longtable=T,
-  caption = "Pearsonm correlation and p-value for each attribute compared with the ThresholdCumuProtein value (class variable)",
+  caption = "Pearson correlation and p-value for each attribute compared with the ThresholdCumuProtein value (class variable)",
   booktabs = T) %>%
   kable_styling(latex_options="scale_down", font_size = 7)
 ```
 
-During the final meeting with our client the results will be compared. In total there are eight variables which are significant (p-value < 0.05). These p-values are accompanied with a high positive/negative Pearson correlation.
+During the final meeting with our client, the results will be compared. In total there are eight variables which are significant (p-value < 0.05). These p-values are accompanied by a high positive/negative Pearson correlation. After we meet with Berber, we can conclude that some of these variables are indeed worth of significance, such as VitD. However, there was one major difference between our approaches. Our client used a different method that is corrected with the sensibility (slgE & SPT) values. We only adjusted the significance with the relation to the class variable. These values can still be adjusted if we have the proper time to do so since this was discovered and discussed at our supposed final meeting.
 
 \newpage
 # Microbiome data
 
-```{r}
+```{r Load in microbiome data}
 microbiome.patients <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/Microbiome_merged.csv", sep = ",")
 microbiome.patients <- microbiome.patients[-1]
 ```
 
-```{r}
+```{r Determine uniqueness}
 patient.IDs <- unique(microbiome.patients$ID)
 positive.patient.IDs <- unique(microbiome.patients$ID[microbiome.patients$provocation=="positive"])
-
 ```
 
-The microbiome dataset contains a total of `r toString(length(patient.IDs))` patients, of which `r toString(length(positive.patient.IDs))` are positive. The original dataset contained the data of 32 patients with positive provocations. Because a technical error in the lab during the analysis of the microbiome data, half of the data is unfortunately lost. Below the spread of the microbiome data per sample type, phyla, intensity and fragment length is briefly analyzed. The next part will focuss on whether the TherholdCumuProtein attribute can be predicted better with the help of these new attributes mentioned before (only for the 16 positive patients in the merged dataset).
+The microbiome dataset contains a total of `r toString(length(patient.IDs))` patients, of which `r toString(length(positive.patient.IDs))` are positive. The original dataset contained the data of 32 patients with positive provocations. Because of a technical error in the lab during the analysis of the microbiome data, half of the data is unfortunately lost. Below the spread of the microbiome data per sample type, phyla, intensity, and fragment length is briefly analyzed. The next part will focus on whether the TherholdCumuProtein attribute can be predicted better with the help of these new attributes mentioned before (only for the 16 positive patients in the merged dataset).
 
 ## Distribution attributes microbiome
 
-```{r}
+```{r Distribution graphs of attributes of the microbiome dataset}
 require(forcats)
 microbiome <- microbiome.patients[c(1, 171:174)]
 
@@ -140,13 +138,13 @@ count.phyla <- microbiome %>%
 grid.arrange(patient.intensity.counts)
 ```
 
-Before starting the merging process, the microbiome dataset is analyzed to find potentials flaws or pitfalls. To start, figure 1 shows us the distribution of the amount of intensity values per patient. Some patients, such as 1.23 and 4.12 have low amounts of intensity values compared to patients 4.8 and 4.9. These uneven distributions of intensity values could influence the results of the algorithms.
+Before starting the merging process, the microbiome dataset is analyzed to find potentials flaws or pitfalls. To start, figure 1 shows us the distribution of the number of intensity values per patient. Some patients, such as 1.23 and 4.12 have low amounts of intensity values compared to patients 4.8 and 4.9. These uneven distributions of intensity values could influence the results of the algorithms.
 
 ```{r Plot plot showing the distribution of the intesity values per patient per phylum, fig.cap="\\label{fig:figs}Figure comparing the amount of intensity values per patient per phylum. For the first seven patients the counts are very low for each phylum. This may be the result of a different diet compared to the other patients. The Proteobacteria phylum is overall less abundant."}
 grid.arrange(phyla.patient.count)
 ```
 
-Figure 2 depicts the spread of the intensity values per patient, but in this figure this is also the Phylum types are taken into account. The first few patients have little intensity counts over all Phyla types. Also notice the low count values of the Proteobacteria. Upward of patient eight the intensity counts increase by quit a margin. Although the counts are not evenly distributed, the counts after upward of patient eight don't yield such low count values as we saw for the first seven patients. Overall the Bacteriodetes are most abundant, next the FAFV and last the Proteobacteria. This could be a mistake in the measurements, but a logical explanation could also be that some Phyla are present compared to others.
+Figure 2 depicts the spread of the intensity values per patient, but in this figure, this is also the Phylum types are taken into account. The first few patients have little intensity counts overall Phyla types. Also, notice the low count values of the Proteobacteria. Upward of patient eight, the intensity counts increase by quite a margin. Although the counts are not evenly distributed, the counts after upward of patient eight don't yield such low count values as we saw for the first seven patients. Overall the Bacteriodetes are most abundant, next to the FAFV and last the Proteobacteria. This could be a mistake in the measurements, but a logical explanation could also be that some Phyla are present compared to others.
 
 ```{r Plot plot showing the distribution of the fragment length, fig.cap="\\label{fig:figs}Depicting the distribution of the fragment length in the microbiome dataset."}
 grid.arrange(dist.fragments)
@@ -156,9 +154,9 @@ grid.arrange(dist.fragments)
 grid.arrange(dist.intensity)
 ```
 
-The distribution of the fragment length and the intensity can be found in figure 3 and 4, respectively. The fragment length is most abundant between approximately 250-800 fragments. The intensity values depicted in figure 4 are between 0 and 60.000, approximately. Because this big range, a log2 transformation is used to visualize the distribution in a more clear fashion. Interestingly, the data looks somewhat Gaussian spread, skewed a little to the right. 
+The distribution of the fragment length and the intensity can be found in figures 3 and 4, respectively. The fragment length is most abundant between approximately 250-800 fragments. The intensity values depicted in figure 4 are between 0 and 60.000, approximately. Because of this big range, a log2 transformation is used to visualize the distribution more clearly. Interestingly, the data looks somewhat Gaussian spread, skewed a little to the right. 
 
-The amount of intensity measures for the sample - and Phyla types are displayed by figure 5 and 6, respectively. Both sample types show evenly distributed counts for the intensity measures. However, regarding the Phyla types, the Proteobacteria yield a less measurements compared to the FAFV and Bacteriodetes Phyla. 
+The amount of intensity measures for the sample - and Phyla types are displayed in figures 5 and 6, respectively. Both sample types show evenly distributed counts for the intensity measures. However, regarding the Phyla types, the Proteobacteria yield fewer measurements compared to the FAFV and Bacteriodetes Phyla. 
 
 ```{r Plot plot depicting the sample type counts (feaces and saliva), fig.cap="\\label{fig:figs}Amount of intensity measures for each sample type (feaces and saliva) showing an even sample quantity."}
 grid.arrange(count.sample.type)
@@ -167,7 +165,6 @@ grid.arrange(count.sample.type)
 ```{r Plot plot depicting the phyla type counts, fig.cap="\\label{fig:figs}Counts for each Phylum type showing an even amount of Bacteriodetes and FAFV Phyla. The third, Proteobacteria, depict lower counts."}
 grid.arrange(count.phyla)
 ```
-
 
 ```{r}
 micro.per.patient <- data.frame(merge(aggregate(microbiome[2:3], list(microbiome$ID), mean), aggregate(microbiome[4:5], list(microbiome$ID), summary)), row.names = 1)
@@ -210,7 +207,7 @@ positive.merged <- positive.merged[-c(12),]
 \newpage
 # Comparing models after merge
 
-To merge the microbiome dataset with the original patient dataset, the mean intensity value per phylum of each patient in calculated. This resulted in three new variables which where added to the patient dataset. In this section, the top three performing model are compared with the new merged dataset, containing the extra three intensity variables. First starting with the positive and negative provocations dataset, which holds 19 variables. Second, the positive provocation dataset is used, which holds 25 variables. 
+To merge the microbiome dataset with the original patient dataset, the mean intensity value per phylum of each patient is calculated. This resulted in three new variables which were added to the patient dataset. In this section, the top three performing models are compared with the new merged dataset, containing the extra three intensity variables. First starting with the positive and negative provocations dataset, which holds 19 variables. Second, the positive provocation dataset is used, which holds 25 variables. 
 
 ```{r}
 top.three.both.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positives_negatives_performace.csv", sep = ";")
@@ -232,7 +229,7 @@ positive.negative.plot <- plot.both %>%
 grid.arrange(positive.negative.plot)
 ```
 
-The performance of the top three algorithms on the final dataset for the positive and negative provocating patients is displayed within figure 7. The relative absolute error rate is found on the y-axis and the algorithms on the x-axis. As one might notice, the performance after the addition of the three intensity values decreases for each algorithms. In other words, the error rate increases. A similar trend is found in figure 8, but the increase of the error metric is even higher; up to almost 200% for the SMOreg algorithm which, before merging, only yielded an relative absolute error of approximately 75%. One of the reasons why the algorithms perform more poorly might be the reduction of patients. The models therefore have not enough information to fit a good model. A solution could be the addition of more patients, using data augmentation. This is briefly explained in the following section. 
+The performance of the top three algorithms on the final dataset for the positive and negative provocating patients is displayed in figure 7. The relative absolute error rate is found on the y-axis and the algorithms on the x-axis. As one might notice, the performance after the addition of the three intensity values decreases for each algorithm. In other words, the error rate increases. A similar trend is found in figure 8, but the increase of the error metric is even higher; up to almost 200% for the SMOreg algorithm which, before merging, only yielded a relative absolute error of approximately 75%. One of the reasons why the algorithms perform more poorly might be the reduction of patients. The models, therefore, have not enough information to fit a good model. A solution could be the addition of more patients, using data augmentation. This is briefly explained in the following section. 
 
 ```{r}
 top.three.positive.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")

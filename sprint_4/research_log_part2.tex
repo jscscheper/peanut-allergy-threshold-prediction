@@ -1,0 +1,395 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={Biological relevancy of remaining attributes},
+  pdfauthor={Martijn van der Werff (345772) and Dennis Scheper (373689)},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+
+\title{Biological relevancy of remaining attributes}
+\author{Martijn van der Werff (345772) and Dennis Scheper (373689)}
+\date{2021-06-21}
+
+\begin{document}
+\maketitle
+
+\fontfamily{arial}
+\fontsize{10}{12}
+\selectfont
+
+\newpage
+\renewcommand{\contentsname}{Table of content}
+\tableofcontents
+
+\newpage
+
+\hypertarget{data-augmentation-extended}{%
+\section{Data augmentation, extended}\label{data-augmentation-extended}}
+
+The data augmentation that was done in Sprint period 3 had some lacking
+aspects in its functionality. Namely, we did not account for the
+correlation between attributes when generating new instances. We
+revisited this prospect and tried to improve the functionality of our
+\texttt{data\_aug.py} module by defining one new wrapper that builds a
+covariance matrix \emph{per group} defined by the \texttt{shape\_group}
+function. As said before, the positive provocations are split up into
+several groups based on quantiles to make sure newly generated instances
+resemble the ones they were created from. Whereas the negative
+provocation types are bound to one large group as their response
+threshold is the same, arbitrary valuation. When generating many
+covariance matrices, the accompanied mean for that specific group is
+kept together by the same approach we used in the older data generating
+function; namely, by simply indexing on a randomly chosen group number.
+When indexing like this, we make sure the covariance matrices and means
+do not mix up with one another. By incorporating this randomness in our
+model, we make sure the distribution of the class variable, and its
+attributes that characterize the height of that specific valuation, are
+different each time we want to evaluate a model in our Jupyter notebook.
+This means that a model can perform on a set of ``different'' (the
+existing data is still there, but the new augmented data is different
+each time) data, which can be great for evaluating algorithms, as it
+depicts their performance better.
+
+In the Jupyter notebook for Sprint 4, we highlight the old method with
+our new approach and make sure to report on the differences in
+performance. In the notebook, we also go a bit deeper into the functions
+we have used to generate data based on a covariance matrix. The most
+essential thing to mention here is that the functions
+(\texttt{wrapper\_std} and \texttt{wrapper\_correlation\_r}) are not
+inherently different from one another, only in the part where one uses
+the standard deviation and the other a covariance matrix to generate new
+valuations on. Therefore, the parameters needed for the
+\texttt{wrapper\_correlation\_r} function are still the same as before
+and are the reason why we won't work out a new overview as we did for
+this function in Sprint period 3. However, the
+\texttt{generate\_instances} function has one new parameter called a
+wrapper, which refers to the wrapper we want to use (standard is
+\texttt{wrapper\_std}; the old method).
+
+Data augmentation was extended to cover the merged datasets that were
+made in Sprint period 3. These merged datasets contain fewer patients
+(16 for positives; 33 for both types). Due to the loss of instances,
+performance plummeted and did not result in sufficient outcomes.
+Therefore, data augmentation can be used to generate new instances that
+would represent a more accurate picture of what we can do with this
+data. Besides the merged datasets, datasets, where PCA was performed,
+were included in the data augmentation process. The main goal of PCA was
+to produce a more simplified dataset that performs just as well or
+slightly worse than its non-simplified counterparts. Initially, PCA
+covered only the food intakes, but after some good results, a version
+where the mean intensity of all bacteria phyla was included in a later
+version.
+
+\newpage
+
+\hypertarget{overview-and-a-quick-refresher}{%
+\section{Overview and a quick
+refresher}\label{overview-and-a-quick-refresher}}
+
+The attributes sets retrieved at the end of Sprint period 2 from
+attribute selection have been used in many processes since. For example,
+we performed data augmentation and PCA on these sets. However, we did
+not reason in a biological sense why these attributes are essential to
+the height of the response threshold. Before we start with giving more
+background on what we want to accomplish with uncovering the biological
+relevance, a quick refresher of both remaining attribute sets is a good
+idea. We will start off with the dataset containing both provocation
+types, where the remaining amount of attributes is set to 19 - without
+the class variable. The dataset holding only the positive provocations
+contains a similar amount of remaining attributes, summing up to a set
+of 21 attributes. We will look at the final set after both provocation
+types. {[} more in detail with what you want {]}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.3\linewidth,height=0.3\textheight]{../misc/figures/attribute-set_both} 
+
+}
+
+\caption{\label{fig:figs} The final set of attributes for both provocation types.}\label{fig:unnamed-chunk-1}
+\end{figure}
+
+As we observe table 1, we see that the first 11 attributes are
+categorical and the remaining eight are from the numeric type. Not going
+in on one specific attribute alone, we see that many of the eleven
+categorical attributes are coming from the Symptoms group; coming from
+Berber's definition of all attributes. The amount of these attributes
+sum up to {[}number{]}, which is a substantial number. It may be that,
+because of the inclusion of negative provocations, which only contain
+zeroes in these attributes, are a good distinction between both
+provocation types. That may conclude why these attributes are with so
+many coming from the same subset.
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.5\linewidth,height=0.7\textheight]{../misc/figures/attribute-set_pos} 
+
+}
+
+\caption{\label{fig:figs} The final set of attributes for the dataset containing the positive provocation.}\label{fig:unnamed-chunk-2}
+\end{figure}
+
+We now take a look at table 2, where we see the final set of attributes
+for the positive provocations only. We see only five categorical
+attributes (named as ``patient.characteristics'' in the table) and 17
+coming from the numeric type, summing up to a total of 22 attributes.
+When comparing both tables with one another, we see a clear difference
+between the two: table 2 contains almost no attributes coming from the
+symptoms subgroup, whereas half of table 1's attributes came from the
+categorical, and to be more detailed, from the symptoms subgroup. As
+said before, the symptoms subgroup may be a good indicator of which
+provocation type an instance belongs to.
+
+Now that we have more details and a refresher of how both datasets look
+like, we are moving on to the in-deth biological review of these
+attributes.
+
+\newpage
+
+\hypertarget{biological-relevancy}{%
+\section{Biological relevancy}\label{biological-relevancy}}
+
+This is the part where we consider some sources and cite some
+interesting points of mentioning that might help to explain why some
+attributes are essential to predicting the height of the reaction
+threshold. Since making a complete summary of each article is a lot of
+work and we simply do not have the time for that, we are highlighting
+some parts in citations or quotes or make some notes per article and try
+to summarize our findings in one go. These articles will also be used
+and stated in the final report.
+
+\newpage
+
+\hypertarget{peanut-allergy-new-advances-and-ongoing-controversies}{%
+\subsubsection{\texorpdfstring{``Peanut Allergy: New Advances and
+Ongoing Controversies''
+\cite{new-advances}}{``Peanut Allergy: New Advances and Ongoing Controversies'' }}\label{peanut-allergy-new-advances-and-ongoing-controversies}}
+
+Interesting points:
+
+\begin{itemize}
+\tightlist
+\item
+  vit. D deficiency
+\item
+  vit. A deficiency
+\item
+  Urticaria; ``Although antihistamines are often used as first-line
+  therapy in peanut reactions, they are only effective in controlling
+  cutaneous symptoms such as urticaria.''
+\item
+  Impaired skin barrier such as atopic dermatitits
+\item
+  Ingestion of peanut, oral or gastrointestinal exposure, promoters
+  immune tolerance
+\item
+  Chronic symptoms, e.g.~eczema and abdominal pain
+\item
+  ``{[}\ldots{]} consider a hypothetical case of a 13-year-old who had a
+  cutaneous reaction to peanut as a toddler and then developed a pollen
+  allergy as he became older. If there was a combination of highly
+  positive SPT and Ara h 2 results, this would likely lead to a
+  diagnosis of persisting peanut allergy.''
+\item
+  ``Peanut bans and other policies to reduce exposure in schools remain
+  controversial.''
+\item
+  Higher anxiety rates; more bullying
+\item
+  ``The majority of research thus far is focused on oral immunotherapy
+  (OIT)(ingestion of peanut) and epicutaneous immunotherapy (EPIT)
+  (peanut patch on the surface of the skin).''
+\item
+  ``A limitation of peanut OIT is the high rate of adverse events
+  associated with this treatment, although, in general,the adverse
+  events are mild (such as mild cutaneous or gastrointestinal
+  symptoms).''
+\end{itemize}
+
+\hypertarget{peanut-allergy}{%
+\subsubsection{\texorpdfstring{``Peanut Allergy''
+\cite{peanut-allergy-general}}{``Peanut Allergy'' }}\label{peanut-allergy}}
+
+Interesting points:
+
+\begin{itemize}
+\item
+  ``Food items that account for 90\% of hypersensitivity reactions
+  include cows, milk, egg, soy, wheat, peanut, tree nuts, fish, and
+  shellfish.''
+\item
+  ``{[}\ldots{]} suggesting that the early introduction of peanut may
+  offer protection from developing a peanut allergy.''
+\item
+  ``{[}\ldots{]} they defined high risk as either having severe eczema
+  or egg allergy.''
+\item
+  ``Risk factors include: history of atopy, family history of peanut
+  allergy, maternal consumptions of peanuts during pregnancy, use of
+  certain oils to fry/roast peanuts.''
+\item
+  ``Major target organs of an allergic reaction include the skin,
+  gastrointestinal (GI), and respiratory tracts.''
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Skin: urticaria, angioedema, and occasional worsening of existing
+    eczema.
+  \item
+    Gastrointestinal (GI): abdominal pain, vomiting, and/or diarrhea.
+  \item
+    Respiratory tracts: repetitive coughing, stridor, and wheezing
+  \end{itemize}
+\item
+  ``Peanut allergy diagnosis: A 2020 practice parameter update,
+  systematic review, and GRADE analysis'' \cite{peanut-parameter}
+  Interesting points:
+\item
+  ``Peanut allergy is associated with substantial economic and
+  psychologic burden on families that is associated with poor quality of
+  life and high anxiety related tothe potential consequences of their
+  child having a severe allergic reaction.''
+\item
+  ``{[}\ldots{]} the prevalence of peanut allergy may change with age.''
+\item
+  ``The situation is a bit more nuanced when considering an individual
+  for testing who has never before ingested peanut, or in someone where
+  or pharyngeal symptoms most consistent with pollen food allergy
+  syndrome present distinctly, in the absence of other typical
+  IgE-mediated symptoms''
+\item
+  ``However, there may be certain situations where a patient who has
+  never before ingested peanut has other risk factors, such as moderate
+  or severe eczema poorly responsive to therapy or a history of other
+  food allergy, which may elevate the pretest probability above that of
+  the general population (but still lower than someone presenting with a
+  history of a suspected reaction).''
+\item
+  ``{[}\ldots{]} though the clinician may have to consider the
+  significance of an eruption/exacerbation of atopic dermatitisin a
+  child potentially associated with peanut ingestion several hours after
+  ingestion.''
+\item
+  ``{[}\ldots{]} these symptoms represent this very distinct entity,
+  which is hallmarked by isolated gastrointestinal involvement''
+\item
+  ``This practice reflected a concern that eczema is a precursor symptom
+  of and a significant risk factor for developing food allergy and
+  represents a situation where the pretest probability is potentially
+  raised over that of the baseline general population to some degree.''
+\item
+  ``{[}\ldots{]} who described oral food provocation challenge in 38
+  patients with asthma and suspected immediate hypersensitivity to
+  food.''
+\item
+  Mentions asthma, eczema, milk-based formulas, milk, eggs (go
+  hand-in-hand with peanut allergies, sometimes), siblings who suffer
+  from a immune allergy (peanut/egg).
+\item
+  ``Diagnostic accuracy of specific IgE to components in diagnosing
+  peanut allergy: a systematic review'';
+  \url{https://pubmed.ncbi.nlm.nih.gov/25226880/} Interesting points:
+\item
+\item
+  ``The prevalence of food allergy: a meta-analysis'';
+  \url{https://pubmed.ncbi.nlm.nih.gov/17628647/} (old) Interesting
+  points:
+\item
+\item
+  ``Prevalence of common food allergies in Europe: a systematic review
+  and meta-analysis''; \url{https://pubmed.ncbi.nlm.nih.gov/24816523/}
+  (somewhat old) Interesting points:
+\item
+\item
+  ``Randomized trial of peanut consumption in infants at risk for peanut
+  allergy''; \url{https://pubmed.ncbi.nlm.nih.gov/25705822/} Interesting
+  points:
+\item
+\item
+  ``Food allergy and its relevance to industrial food proteins'';
+  \url{https://www.sciencedirect.com/science/article/pii/S0734975005000704\#aep-section-id6}
+  Interesting points:
+\item
+\end{itemize}
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{new-advances} Abrams EM, Chan ES, Sicherer S. Peanut Allergy: New Advances and Ongoing Controversies. Pediatrics. 2020 May;145(5):e20192102. doi: 10.1542/peds.2019-2102. Epub 2020 Apr 17. PMID: 32303583.
+\bibitem{peanut-allergy-general} https://pubmed.ncbi.nlm.nih.gov/30860761/
+\bibitem{peanut-parameter} https://pubmed.ncbi.nlm.nih.gov/32810515/
+\bibitem{}
+\end{thebibliography}
+
+\end{document}

@@ -99,7 +99,7 @@ def generate_instances(data, index, *, func=random.gauss, instances=100, groups=
 
 if __name__ == "__main__":
     # Test data on both types; evaluation in other script
-    both_types = pd.read_csv("~/Desktop/both_types.csv")\
+    both_types = pd.read_csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv")\
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Run with standard settings and ten instances
     new_dataset = generate_instances(both_types, index=11, instances=10)

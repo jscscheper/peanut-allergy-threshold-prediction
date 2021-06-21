@@ -5,6 +5,7 @@ visualization functions used in the Jupyter notebook.
 Adjusted (since Sprint 3):
     - Heatmap function
     - Different visualization for visualize_cross function
+    - Contribution of attributes function
 """
 
 # Information
@@ -61,7 +62,7 @@ def write_csv(data, *, name='name.csv'):
     if not name.endswith('.csv'):
         name = name + '.csv'
     # Check whether path is unique - otherwise make it unique
-    path = is_unique("~/Desktop/{}".format(name))
+    path = is_unique("/commons/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/new_datasets/{}".format(name))
     # Write pd dataframe to csv (to commons)
     data.to_csv(path, index=False, header=True)
 
@@ -271,7 +272,34 @@ def heatmap(data, name):
     plt.xticks(index, names, rotation=90)
     plt.yticks(index, names)
     plt.show()
-
+    
+    
+def contributing_attributes(data, model, metric, ylabel):
+    """
+    A function that was later added, as the production of the resulting graphs 
+    was defined loosely in a seperated Jupyter notebook. Constructs a feature
+    importance on the best-scoring algorithm for a given dataset.
+    """
+    x, y = data.drop('ThresholdCumupeanutprotein', 1), data['ThresholdCumupeanutprotein']
+    if model == "LinearRegression":
+        model = LinearRegression()
+        model.fit(x, y)
+        importance = model.coef_
+    elif model == "RandomForestRegressor":
+        model = RandomForestRegressor()
+        model.fit(x, y)
+        importance = model.feature_importances_
+    labels = data.drop('ThresholdCumupeanutprotein', 1).columns.tolist()
+    attribute_importance = pd.Series(importance, index=labels).sort_values(ascending=False)
+    
+    # Plot feature importance
+    fig, ax = plt.subplots()
+    attribute_importance.plot.bar(ax=ax)
+    ax.set_title(f"Feature importances using {metric}")
+    ax.set_ylabel(f"{ylabel}")
+    fig.tight_layout()
+    
+    
 def main():
     """
     Main function. Only for testing purposes!
@@ -285,9 +313,9 @@ def main():
                         help="Amount of instances", metavar='')
     args = parser.parse_args()
     # Load in existing data; replace '?' (former NaNs) to zero
-    both_types = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv") \
+    both_types = pd.read_csv("/commons/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
-    pos_only = pd.read_csv("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv") \
+    pos_only = pd.read_csv("/commons/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv") \
         .replace("?", 0).apply(pd.to_numeric, errors='ignore')
     # Generate new instances
     new_pos = da.generate_instances(pos_only, index=5, instances=args.instances, wrapper=da.wrapper_correlation_r)
