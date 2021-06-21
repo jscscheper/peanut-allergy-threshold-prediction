@@ -3,10 +3,10 @@
 This research is conducted by Martijn van der Werff and Dennis Scheper
 
 ---
-_Sprint period 1 and 2_ <br>
+_Sprint period 1 and 2_ </br>
 In this repository, you find an Exploratory Data Analysis (EDA) log on how data regarding predicting the height of the response thresholds of provocations - both negatives and positives - was cleaned, restructured, and visualized to make it ready for machine learning processing. After the EDA process, the number of attributes was significantly reduced, as the number of patients were many times smaller than the amount of attributes. This imbalance cased models to overfit on the small amount of instances. We performed attribute selection in [Weka][weka] (version 3.0). After attribute selection was completed, a varies amount of attributes remained, as a dataset with only positive provocations and another containing both types were made, that performed better with the amount of instances present.
 
-_Sprint period 3 and 4_ <br>
+_Sprint period 3 and 4_ </br>
 Data augmentation was implemented to deal with the low amount of instances present in the data. Data augmentation was done in Python, as were other analyses surrounding data augmentation, and its results are explained in Jupyter notebooks under `data_aug/` for each Sprint period. As a result of data augmentation, algorithm performance increased, producing models that predict better. Correlation between attributes was not accounted for in the first method of data augmentation; a new version would, and produced better results. Different strategies were employed to merge the microbiome and peanut dataset on patients' IDs. The final addition was the mean per bacteria phyla to the peanut dataset. Patients who did not have records of their microbiome were removed, and due to this loss of instances, algorithms' accuracy of predictions went down. Data augmentation was once again employed on the merged dataset and produced better results than any other scenario. PCA was performed on all of the food intakes, which resulted in a more simplified model that performed only slightly worse in comparison with other used datasets. In addition, we looked more thoroughly at the biological relevancy of remaining attributes that were present in the final sets after attribute selection. Results of significance retrieved from the client were also reproduced and reported on.
 
 # Setup
