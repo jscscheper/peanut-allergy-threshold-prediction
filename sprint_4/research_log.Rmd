@@ -100,7 +100,6 @@ library(cowplot)
 
 
 ## Comparison of algorithms only for patients in microbiome
-
 Previously, during Sprint 3, three variables containing the mean values of each Phylum was added to each patient. The downfall of this method was the loss of almost half of the patients due to the fact that a large amount of the patients was not present in the microbiome dataset. The performance of the merged dataset (33 patients) was compared with the performance of the original dataset containing posivitve and negative patients (65 patients). The same was done for the dataset with only the positive provocations from the merged dataset (16) and the positive provocations from the original dataset (32 positive patients). 
 
 This section will compare the results of the patients in the merged dataset and these patients on the original dataset. This will give a better level of comparison because the amount of patients between each dataset is equal. Comparison using this method is done for the positive provocations and for the positive and negative patients. First starting with the comparison for the patients with a positive provocation, in other words comparing the 16 patients before and after adding the three mean Phylum variables. The same is done for both provocation types, a total of 33 patients. 
@@ -109,7 +108,7 @@ This section will compare the results of the patients in the merged dataset and 
 ### Positive and positive-negative provocations
 
 ```{r}
-positive.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/After_merging/positive_performance/positive_16_patients.csv", sep = ";") 
+positive.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/results_weka/after_merging/positive_performance/positive_16_patients.csv", sep = ";") 
 
 positive.plot <- positive.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -128,7 +127,7 @@ s (patients), the algorithms haven't had enough information to create a good fit
 If we look at figure 1, after merging SMOreg the performance of SMOreg increased after adding the three intensity variables (one per Phylum) to the dataset. Linear regression, when looking closely, depicts a very small increase as well. A (small) decrease in performance is found when using the Gaussian Processess algorithm.  
 
 ```{r}
-positive.negative.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/After_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
+positive.negative.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/results_weka/after_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
 
 both.plot <- positive.negative.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -145,7 +144,6 @@ As for the positive provocation types, the same comparison is done for both type
 
 \newpage
 ## Principal Component Analysis
-
 So far we have selected our variables to build our models with mostly correlation based functions of Weka. However, searching for variables which hold most of the information of a dataset can also be done by a technique called Principal Component Analysis (PCA). PCA is used for dimensionality-reduction, primarily for large datasets. This is done by transforming a group of variables into a smaller one that still holds most of the information of the data.
 
 PCA is carried out for the final dataset with the positive provocations and the final dataset with both provocation types. For each dataset PCA is carried out on all the food intake data, only the nutrient data and only the different food types. In total six figures are made, displaying the amount of explained variance in the Scree plot (plot "A") and a graph the variables (plot "B"). If variables in the latter point towards a similar direction, they depict a positive correlation. Opposite, when variables point towards opposite directions a negative correlation is depicted.
@@ -182,7 +180,7 @@ var.both.all <- fviz_pca_var(res.pca.all.intakes,
              )
 both.all.intakes <- cbind(both.pca.dataset, res.pca.all.intakes$x[,1:2])
 both.all.intakes[1:11] <- sapply(both.all.intakes[1:11], as.numeric)
-#write.arff(both.all.intakes, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/both_all_intakes.arff")
+write.arff(both.all.intakes, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/both_all_intakes.arff")
 ```
 
 ```{r}
@@ -257,7 +255,7 @@ var.pos.nutr <-fviz_pca_var(res.pca.nutrients.positive,
 positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep=",")
 positive.nutrients <- cbind(positive.pca.dataset[-c(6:11)], res.pca.nutrients.positive$x[,1:2])
 positive.nutrients[1:5] <- sapply(positive.nutrients[1:5], as.numeric)
-#write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
+write.arff(positive.nutrients, "/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/PCA_results/positive_nutrients.arff")
 ```
 
 ```{r}
@@ -311,9 +309,9 @@ plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
 ## Results before and after PCA
 
 ```{r}
-pca.results.positives <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_positives.csv", sep=",")
+pca.results.positives <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_positives.csv", sep=",")
 colnames(pca.results.positives) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
-pca.results.both <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_both.csv", sep=",")
+pca.results.both <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_both.csv", sep=",")
 colnames(pca.results.both) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
 ```
 
@@ -403,7 +401,7 @@ plot_grid(eig.merged.both, var.merged.both)
 ### Positives
 https://builtin.com/data-science/step-step-explanation-principal-component-analysis
 ```{r}
-merged.pos.pca <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_positives.csv", sep = ";")
+merged.pos.pca <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_positives.csv", sep = ";")
 
 merged.pos.plot <- merged.pos.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -419,7 +417,7 @@ plot_grid(merged.pos.plot)
 ### Positives and negatives
 
 ```{r}
-merged.both.pca <- read.csv("~/peanut-allergy/sprint_4/Results_after_PCA/before_after_pca_merged_both.csv", sep = ";")
+merged.both.pca <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_both.csv", sep = ";")
 
 merged.both.plot <- merged.both.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -434,13 +432,13 @@ plot_grid(merged.both.plot)
 
 \newpage
 # Biological relevancy
-This is the part where we consider some sources and cite some interesting points of mentioning that might help to explain why some attributes are essential to predicting the height of the reaction threshold. Since making a complete summary of each article is a lot of work and we simply do not have the time for that, we are highlighting some parts in citations or quotes or make some notes per article and try to summarize our findings in a collective fashion. These articles will also be used and stated in the final report.
+This is the part where we consider some sources and cite some interesting points of mentioning that might help to explain why some attributes are essential to predicting the height of the reaction threshold. Since making a complete summary of each article is a lot of work and we simply do not have the time for that, we are highlighting some parts in citations or quotes or make some notes per article and try to summarize our findings in a collective fashion. We considered seven articles here, which will also be used and stated in the final report.
 
 ### "Peanut Allergy: New Advances and Ongoing Controversies" \cite{new-advances}
 Interesting points:
 
-- vit. D deficiency
-- vit. A deficiency
+- vit.D deficiency
+- vit.A deficiency
 - Urticaria; "Although antihistamines are often used as first-line therapy in peanut reactions, they are only effective in controlling cutaneous symptoms such as urticaria."
 - Impaired skin barrier such as atopic dermatitits
 - Ingestion of peanut, oral or gastrointestinal exposure, promoters immune tolerance
@@ -475,28 +473,39 @@ Interesting points:
 - "This practice reflected a concern that eczema is a precursor symptom of and a significant risk factor for developing food allergy and represents a situation where the pretest probability is potentially raised over that of the baseline general population to some degree."
 - "[...] who described oral food provocation challenge in 38 patients with asthma and suspected immediate hypersensitivity to food."
 - Mentions asthma, eczema, milk-based formulas, milk, eggs (go hand-in-hand with peanut allergies, sometimes), siblings who suffer from a immune allergy (peanut/egg).
-- ... 14 p
-
-### "The prevalence of food allergy: a meta-analysis" \cite{prevalence-food-allergy}
-Interesting points:
--
 
 ### "Prevalence of common food allergies in Europe: a systematic review and meta-analysis" \cite{prevalance-common-allergies}
 Interesting points:
 
--
+- "Allergy to cow's milk, egg, wheat, soy, peanut, tree nuts, fish, and shellfish constitutes the majority of food allergy reactions, [...]"
+- "[...] and peanut allergy was higher in Western Europe than in other regions."
 
 ### "Randomized trial of peanut consumption in infants at risk for peanut allergy" \cite{randomized-trail}
 Interesting points:
--
+
+- "We randomly assigned 640 infants with severe eczema, egg allergy, or both to consume or avoid peanuts until 60 months of age." (again, importance of eczema)
+- Difference between peanut allergy levels in the United Kingdom and Israel in Jewish populations due to later inclusion of peanut in diet.
+- "[...] we identified five categories of interest in which the frequencies were higher in the consumption group: upper respiratory tract infection, viral skin infection, gastroenteritis, urticaria, and conjunctivitis."
 
 ### "Food allergy and its relevance to industrial food proteins" \cite{food-allergy-related-industrial-proteins}
 Interesting points:
 
-- 
+- "It is generally assumed that sensitisation to the classical food allergens such as milk, egg, peanut and fish occurs via the gastrointestinal tract [...]"
+- "An almost identical domain is found in the class I chitinases of a number of fruits including avocado, chestnut and banana, which the anti-latex IgE recognises, resulting in allergic reactions to these foods."
+- "such as peanuts, tree nuts, wheat and soy together with allergens of animal origin including cow's milk, egg, fish and shellfish"
+- "Symptoms can affect the skin (including rashes such as urticaria), gastrointestinal and respiratory systems and in rare instances some individuals experience life threatening anaphylactic reactions."
+- "[...] whilst carbohydrate determinants are widely found and can elicit IgE responses, they are largely monovalent and hence are generally unable to trigger histamine release."
+- Eggs: "Both proteins are heavily glycosylated with 25% of the mass of ovomucoid comprising carbohydrate."
+- Shellfish and seafood: "These homologies are responsible for the cross-reactive allergies observed between various types of seafood [...]"
+- Peanut: "The two major allergenic legumes are peanut and soy. Major allergens include the 7S (Ara h 1 for peanut, β-conglycinin for soy) and 11S seed storage globulins (Ara h 3 in peanut, glycinin in soy)."
+- Other nuts: "The major allergens of seeds and nuts are the 2S albumins and the 7S and 11/12S globulins [...]"
+- Cereals, crustaceans, eggs, fish, peanuts, soybeans, milk (including lactose), nuts, celery, mustard, sesame (seeds) and sulphur dioxide (concentrations of more than 10 mg/kg) are the main food intakes, according to this article, that cause an allergic reaction (lgE activation).
+- Reason being: "There are also associated concerns about so-called cross-contact allergens which may arise from use of common or adjacent processing lines to prepare foods that do and do not contain any allergenic ingredients."
 
-## In summary
-(tomorrow)
+Zinc.SUP being so high: "The obtained results showed that children with food allergy had significantly lower concentrations of selenium, zinc [...]" \cite{selenium-and-zinc}
+
+\newpage
+### In summary
 
 \newpage
 \begin{thebibliography}{9}
@@ -505,10 +514,10 @@ Interesting points:
 \bibitem{peanut-allergy-general} Patel R, Koterba AP. Peanut Allergy. [Updated 2020 Jul 10]. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2021 Jan-. Available from: https://www.ncbi.nlm.nih.gov/books/NBK538526/
 \bibitem{peanut-parameter} Greenhawt M, Shaker M, Wang J, Oppenheimer JJ, Sicherer S, Keet C, Swaggart K, Rank M, Portnoy JM, Bernstein J, Chu DK, Dinakar C, Golden D, Horner C, Lang DM, Lang ES, Khan DA, Lieberman J, Stukus D, Wallace D. Peanut allergy diagnosis: A 2020 practice parameter update, systematic review, and GRADE analysis. J Allergy Clin Immunol. 2020 Dec;146(6):1302-1334. doi: 10.1016/j.jaci.2020.07.031. Epub 2020 Aug 15. PMID: 32810515.
 \bibitem{prevalence-food-allergy} Rona RJ, Keil T, Summers C, Gislason D, Zuidmeer L, Sodergren E, Sigurdardottir ST, Lindner T, Goldhahn K, Dahlstrom J, McBride D, Madsen C. The prevalence of food allergy: a meta-analysis. J Allergy Clin Immunol. 2007 Sep;120(3):638-46. doi: 10.1016/j.jaci.2007.05.026. Epub 2007 Jul 12. PMID: 17628647.
-\bibitem{prevalance-common-allergies} Nwaru BI, Hickstein L, Panesar SS, Roberts G, Muraro A, Sheikh A; EAACI Food Allergy and Anaphylaxis Guidelines Group. Prevalence of common food allergies in Europe: a systematic review and meta-analysis. Allergy. 2014 Aug;69(8):992-1007. doi: 10.1111/all.12423. Epub 2014 May 10. PMID: 24816523.
 \bibitem{randomized-trail} Du Toit G, Roberts G, Sayre PH, Bahnson HT, Radulovic S, Santos AF, Brough HA, Phippard D, Basting M, Feeney M, Turcanu V, Sever ML, Gomez Lorenzo M, Plaut M, Lack G; LEAP Study Team. Randomized trial of peanut consumption in infants at risk for peanut allergy. N Engl J Med. 2015 Feb 26;372(9):803-13. doi: 10.1056/NEJMoa1414850. Epub 2015 Feb 23. Erratum in: N Engl J Med. 2016 Jul 28;375(4):398. PMID: 25705822; PMCID: PMC4416404.
 \bibitem{food-allergy-related-industrial-proteins} Mills, E.N.C; Breiteneder, H. Food allergy and its relevance to industrial food proteins. Biotechnology Advances
 Volume 23, Issue 6, September 2005, Pages 409-414. doi: https://doi.org/10.1016/j.biotechadv.2005.05.006
+\bibitem{selenium-and-zinc} Kamer B, Wąsowicz W, Pyziak K, Kamer-Bartosińska A, Gromadzińska J, Pasowska R. Role of selenium and zinc in the pathogenesis of food allergy in infants and young children. Arch Med Sci. 2012;8(6):1083-1088. doi:10.5114/aoms.2012.32420
 \end{thebibliography}
 
 [Niet vergeten weg te halen]
