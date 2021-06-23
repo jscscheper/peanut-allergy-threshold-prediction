@@ -432,7 +432,7 @@ plot_grid(merged.both.plot)
 
 \newpage
 # Biological relevancy
-This is the part where we consider some sources and cite some interesting points of mentioning that might help to explain why some attributes are essential to predicting the height of the reaction threshold. Since making a complete summary of each article is a lot of work and we simply do not have the time for that, we are highlighting some parts in citations or quotes or make some notes per article and try to summarize our findings in a collective fashion. We considered seven articles here, which will also be used and stated in the final report.
+This is the part where we consider some sources and cite some interesting points of mentioning that might help to explain why some attributes are essential to predicting the height of the reaction threshold. Since making a complete summary of each article is a lot of work and we simply do not have the time for that, we are highlighting some parts in citations or quotes or make some notes per article. We considered eight articles here, which will also be used and stated in the final report.
 
 ### "Peanut Allergy: New Advances and Ongoing Controversies" \cite{new-advances}
 Interesting points:
@@ -502,10 +502,54 @@ Interesting points:
 - Cereals, crustaceans, eggs, fish, peanuts, soybeans, milk (including lactose), nuts, celery, mustard, sesame (seeds) and sulphur dioxide (concentrations of more than 10 mg/kg) are the main food intakes, according to this article, that cause an allergic reaction (lgE activation).
 - Reason being: "There are also associated concerns about so-called cross-contact allergens which may arise from use of common or adjacent processing lines to prepare foods that do and do not contain any allergenic ingredients."
 
-Zinc.SUP being so high: "The obtained results showed that children with food allergy had significantly lower concentrations of selenium, zinc [...]" \cite{selenium-and-zinc}
+### "Food Allergy Prevention and Treatmentby Targeted Nutrition" \cite{allergy-prevention}
+Interesting points:
 
-\newpage
-### In summary
+- "Several models have emerged around the etiology of food allergy, including the hygiene hypothesis, dual allergen exposure hypothesis, and vitamin D hypothesis."
+- Breastfeeding remains a key pillar of primary allergy prevention.
+- "Maternal elimination diets during pregnancy and lactation are not recommended for allergy prevention."
+- "[...] there is a greater focus on desensitization and tolerance induction [...]"
+- "[...] including the addition of lactose and probiotics in order to modulate the gut microbiome and early immune responses."
+- "The greatest increase has been observed in infants and children with food allergies or atopic eczema."
+- Reports about microbiome-modifying interventions which include probiotics, prebiotics and human milk.
+- "[...] to promote immunological tolerance development via the gut-associated immune system."
+- "Breast milkprovides the most appropriate source of nutrition for the young infant [...]"
+- "Breastfeeding is associated with the establishment of fecal microbiota high in Bifidobacteria [...] which promotes colonization by breastfeeding."
+- "The protective effect of breastfeeding on eczema in the first 2 years of life appears to be modified by maternal allergy status."
+- "[...] allergen sensitized or who already manifest other allergic disorders, such as atopic dermatitis or asthma."
+- "Gut microbiota and environmental microbial burden play a central role in early immune development and are likely to influence immunological events that lead to allergy."
+- "There are significant differences in the gut microbiota profiles between allergic and nonallergic infants and children."
+- "Modification of early gut colonization and fecal microbial diversity in infancy may thus provide an avenue for preventive or therapeutic strategies."
+- "Infants with allergies have been shown to have significantly lower numbers of fecal Bifidobacteria, compared to healthy infants."
+- "HMO in breast milk provide the substrate for specific microbes and significantly influence early microbial gut colonization." (NOTE: However, role is not clear yet)
+- "[...] the exposure via the gastrointestinal tract is more likely to induce immunological tolerance."
+- Egg: "[...] developing egg allergy increased significantly if egg was introduced after 12 months of age."
+- Peanut: "[...] demonstrating thatthe early introduction of peanut into the infants diet from 4 months conferred a protective effect against peanut allergy in high-risk infants."
+- Mentions of the Jewish population in United Kingdom and Israel once more.
+- "Several studies have demonstrated an association between low vitamin D levels [...] was associated with a significantly increased risk of egg and/or peanut allergy."
+- "Adequate vitamin D levels in the first year of life may therefore provide protection against the development of food allergies."
+- Omega-3 fatty acids: " Supplementation with docosahexaenoic acid and eicosapentaenoic acid during pregnancy has been shown to increase LCPUFA concentrations in breast milk."
+- "Infants in the fish oil-supplemented group had significantly lower rates of atopic eczema and egg sensitization."    
+- "In summary, fish oil supplementation during pregnancy reduced the risk of atopic eczema and food sensitization, whereas dietary supplementation after birth appeared to be ineffective."
+- "Whey- or casein-based EHF are considered the firstline treatment of formula-fed infants with CMA."
+
+### "Dietary interventions for primary allergy prevention in infants" \cite{dietary-interventions}
+Interesting points:
+
+- "Several factors in breast milk either induce or protect against food allergies."
+- "Several dietary manipulations in infancy, such as prolonged breast feeding, maternal avoidance diets during pregnancy and lactation, the use of hypoallergenic formulas, have been proposed as ways of altering the Th1/ Th2 balance in infants [...]"
+- "A high arachidonic acid to eicosapentanoic acid ratio in human breast milk has been shown to increase the risk of allergic disease in the recipient."
+- "Probiotics are generally called the Lactobacilli and Bifidobacteria."
+- "[...] the efficacy of probiotics for treating eczema showed that currently probiotics cannot be recommended for treating eczema."
+- "[...] as were the recurrent wheezing and allergic urticaria."
+- "The “hygiene hypothesis” suggests that exposure to common respiratory infections early in infancy may actually decrease the risk of allergic diseases such as asthma [...]"
+- "It has been suggested that intracellular microorganisms have a particularly strong immunomodulatory effect [...] and a long-lived memory immunity."
+- "There is also an association of frequent use of antibiotics in infancy with an increased odds ratio for the development of subsequent asthma."
+- "It is also clear that there is a risk of exposing a child at risk of atopy to highly allergenic foodstuffs through breast milk."
+- "Peanut proteins may be detected only 1-2 hours after ingestion in lactating women."
+
+One more attribute that had a interestingly high correlation coefficient in the positive provocation dataset:
+Zinc.SUP being so essential: "The obtained results showed that children with food allergy had significantly lower concentrations of selenium, zinc [...]" \cite{selenium-and-zinc}
 
 \newpage
 \begin{thebibliography}{9}
@@ -518,6 +562,8 @@ Zinc.SUP being so high: "The obtained results showed that children with food all
 \bibitem{food-allergy-related-industrial-proteins} Mills, E.N.C; Breiteneder, H. Food allergy and its relevance to industrial food proteins. Biotechnology Advances
 Volume 23, Issue 6, September 2005, Pages 409-414. doi: https://doi.org/10.1016/j.biotechadv.2005.05.006
 \bibitem{selenium-and-zinc} Kamer B, Wąsowicz W, Pyziak K, Kamer-Bartosińska A, Gromadzińska J, Pasowska R. Role of selenium and zinc in the pathogenesis of food allergy in infants and young children. Arch Med Sci. 2012;8(6):1083-1088. doi:10.5114/aoms.2012.32420
+\bibitem{allergy-prevention} Heine RG. Food Allergy Prevention and Treatment by Targeted Nutrition. Ann Nutr Metab. 2018;72 Suppl 3:33-45. doi: 10.1159/000487380. Epub 2018 Apr 9. PMID: 29631274.
+\bibitem{dietary-interventions} Mavroudi A, Xinias I. Dietary interventions for primary allergy prevention in infants. Hippokratia. 2011;15(3):216-222.
 \end{thebibliography}
 
 [Niet vergeten weg te halen]
