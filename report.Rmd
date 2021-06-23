@@ -36,7 +36,8 @@ Discussion and conclusion:
 \begin{tabular}{rr}
 Full term                                                 & Abbreviation \\
 \hline
-Patient characteristics                                   & PT           \\
+Exploratory data analysis                                 & EDA          \\
+Patient characteristics                                   & PC           \\
 Food intakes                                              & FI           \\
 Relative fluorescence units                               & RFU          \\   
 Firmicutes, Actinobacteria, Fusobacteria, Verrucomicrobia & FAFV         \\
@@ -53,11 +54,11 @@ Principal component analysis                              & PCA          \\
 Peanut allergens can trigger a dangerous allergic reaction in an ever-increasing number of people each year. \cite{peanut-increase} This increase is seen across the developed world and is not limited to peanut allergy only. Factors contributing to this rise may include the Western way of living, pollution, dietary changes, and less exposure to microbes. However, science does not state a single explanation but bases this phenomenon on many theories. \cite{theories-rise-allergies} As of recently, machine learning techniques have been part of revolutionary discoveries across the medical world. \cite{role-ML-1} Machine learning can discover trustworthy patrons in massive amounts of clinical and genomic data, which has the potential to enhance diagnostics and treatment; going so far as making personalized treatment a possibility. \cite{role-ML-2} The potential that machine learning has to offer can be extended to a deeper understanding of the development of allergies related to peanuts.
 
 ## Goal
-Originating from the information presented above, we can state the following research question, which has been agreed to with our client: Is possible, using machine learning, to predict the height of a response threshold to peanut protein? As mentioned before, there are many theories that hypothesize the origin of peanut allergies. Therefore this study works with data describing food intake patterns as well as personal traits and characteristics. Using machine learning on the aforementioned data, the aim of this research is to find a subset of attributes that can predict the response threshold to peanut protein.  
+Originating from the information presented above, we can state the following research question, which has been agreed to with our client: Is possible, using machine learning, to predict the height of a response threshold to peanut protein? As mentioned before, there are many theories that hypothesize the origin of peanut allergies. Therefore this study works with data describing food intake patterns as well as personal traits and characteristics. Using machine learning on the aforementioned data, the aim of this research is to find a subset of attributes that can predict the response threshold to peanut protein. [more?]
 
 \newpage
 # Materials and Methods
-A clinical dataset consisting of 183 attributes, containing patient characteristics and food intake of 65 patients, was utilized to determine contributing factors to developing peanut allergy. This data was confidentially retrieved from the client. The number of patients with an allergy to peanuts ('positive provocations') added up to 32 instances, whereas the rest had no history of suffering from a peanut allergy ('negative provocations'). Positive provocations had a range of possible response thresholds, ranging from 4 to 4.000 mg peanut protein. Since negative provocations do not exhibit a reaction, an arbitrary number of 15.000 mg peanut protein was filled in. Patient characteristics (PT) and food intakes (FI) can be subdued into more detailed categories (shown in table 1), where the type refers to the main category it belongs to.
+A clinical dataset consisting of 183 attributes, containing patient characteristics and food intake of 65 patients, was utilized to determine contributing factors to developing peanut allergy. This data was confidentially retrieved from the client. The number of patients with an allergy to peanuts ('positive provocations') added up to 32 instances, whereas the rest had no history of suffering from a peanut allergy ('negative provocations'). Positive provocations had a range of possible response thresholds ("ThresholdCumupeanutprotein", from now on referred to as the class), ranging from 4 to 4.000 mg peanut protein. Since negative provocations do not exhibit a reaction, an arbitrary number of 15.000 mg peanut protein was filled in. Patient characteristics (PC) and food intakes (FI) can be subdued into more detailed categories (shown in table 1), where the type refers to the main category it belongs to.
 
 \begin{table}[ht]
 \centering
@@ -65,12 +66,12 @@ A clinical dataset consisting of 183 attributes, containing patient characterist
 \hline
 Column  & Description                                                                                                 & Type  \\
 \hline
-1-22    & Main patient characteristics                                                                                & PT    \\
-23-26   & Sensibility to peanut                                                                                       & PT    \\
-27-32   & History of exposure to peanut, diet and involvement of dieticians                                           & PT    \\ 
-33-39   & Doses during food provocation                                                                               & PT    \\
+1-22    & Main patient characteristics                                                                                & PC    \\
+23-26   & Sensibility to peanut                                                                                       & PC    \\
+27-32   & History of exposure to peanut, diet and involvement of dieticians                                           & PC    \\ 
+33-39   & Doses during food provocation                                                                               & PC    \\
 37      & Class variable (cumulative peanut protein in mg that caused a provocation)                                  & -     \\
-40-72   & Occured symptoms during provocation                                                                         & PT    \\
+40-72   & Occured symptoms during provocation                                                                         & PC    \\
 74-108  & Average kCal and nutrients intake per three days per 1.000 kCal                                             & FI    \\
 110-117 & Intake of some nutrients out of food and/or supplements per 1.000 kCal                                      & FI    \\
 119-122 & Intake of fish fatty acids                                                                                  & FI    \\
@@ -100,18 +101,25 @@ Phylum          & Phyla type (FAFV, Bacteriodetes or Proteobacteria) \\
 \label{microbiome_description}
 \end{table}
 
-The retrieved data was analyzed in Rstudio (version 4.0.2). \cite{rstudio} The focus was on cleaning the data from missing values, removing attributes that would not contribute to our research goals, adjusting the structure of valuable attributes, and getting a better picture of the data structure. We used many external packages to explore our data. For example, the libraries 'plyr' (version 1.8.6) and 'dplyr' (version 1.0.2) were used extensively to mutate data, remove redundancies, and explore the correlation between attributes. \cite{plyr} \cite{dplyr} Visualizations were made with the package 'ggplot2' (version 3.3.2). \cite{ggplot2} Other external packages used had a smaller function; for example, 'caret' (version 6.0-86) was used to remove near-zero variance attributes. \cite{caret} All transformations regarding the data structure are thoroughly explained and choices made are argued in the supplied Exploratory Data Analysis (EDA), which can be found [here](https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/).\cite{Theme11}
+## Exploratory data analysis (EDA) and repository
+The retrieved data was analyzed in Rstudio (version 4.0.2). \cite{rstudio} The focus was on cleaning the data from missing values, removing attributes that would not contribute to our research goals, adjusting the structure of valuable attributes, and getting a better picture of the data structure. We used many external packages to explore our data. For example, the libraries 'plyr' (version 1.8.6) and 'dplyr' (version 1.0.2) were used extensively to mutate data, remove redundancies, and explore the correlation between attributes. \cite{plyr} \cite{dplyr} Visualizations were made with the package 'ggplot2' (version 3.3.2). \cite{ggplot2} Other external packages used had a smaller function; for example, 'caret' (version 6.0-86) was used to remove near-zero variance attributes. \cite{caret} All transformations regarding the data structure are thoroughly explained and choices made are argued in the supplied Exploratory Data Analysis (EDA), which can be found - just as all research logs regarding this project - in the accommodating BitBucket repository [here](https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/).\cite{Theme11}
 
-After cleaning the data, our focus turned to explore selecting machine learning algorithms that could predict the height of a response threshold. We used the open-source machine learning software Weka (version 3.8) to accomplish this. \cite{weka} Weka is a work environment in which, i.e., performing (internal) steps in data mining, pre-processing data, and building a predictive model can be achieved. To negate and measure the effects of the inclusion of negative provocations, the dataset was split into two, with one containing both provocation types and the other only positives. The distinction was made between the subgroups of patient characteristics and food intake to determine their influence and individual performance on predicting the class variable. A log-10 transformation was performed on the response threshold to reduce the range between different valuations. Algorithms were run on a training set and cross-validation with the leave-one-out method to measure potential overfitting. Besides exploring algorithms, the number of attributes compared to the number of instances or patient records (referred to as "instances" for now on) created an imbalance, which causes overfitting in the outcomes of all algorithms. To reduce the number of attributes significantly, attribute selection based on the outcomes generated by the evaluators CfsSubsetEval and CorrelationAttributeEval was performed. \cite{cfssubseteval} \cite{correlationeval} CfsSubsetEval wants to minimize correlation between attributes and maximizes correlation with the class or outcome variable (ThresholdCumupeanutprotein), whereas CorrelationAttributeEval evaluates the worth of an attribute based on the Pearson correlation coefficient. CfsSubsetEval was utilized in the forward and backward direction, which gave a BestFit set of attributes, whereas CorrelationAttributeEval generated a ranking based on the Pearson correlation coefficient. Attributes with a correlation around zero in contrast to the class variable were removed.
+## Machine learning
+After cleaning the data, our focus turned to explore selecting machine learning algorithms that could predict the height of a response threshold. We used the open-source machine learning software Weka (version 3.8) to accomplish this. \cite{weka} Weka is a work environment in which, i.e., performing (internal) steps in data mining, pre-processing data, and building a predictive model can be achieved. To negate and measure the effects of the inclusion of negative provocations, the dataset was split into two, with one containing both provocation types and the other only positives. The distinction was made between the subgroups of patient characteristics and food intake to determine their influence and individual performance on predicting the class variable. A log-10 transformation was performed on the response threshold to reduce the range between different valuations. Algorithms were run on a training set and cross-validation with the leave-one-out method to measure potential overfitting. The leave-one-out method comprises of evaluating one instance at a time against the pool of data; using the other instances as a training set, whereas the selected instance as a single-item test set. Besides exploring algorithms, the number of attributes compared to the number of instances or patient records (referred to as "instances" for now on) created an imbalance, which causes overfitting in the outcomes of all algorithms. To reduce the number of attributes significantly, attribute selection based on the outcomes generated by the evaluators CfsSubsetEval and CorrelationAttributeEval was performed. \cite{cfssubseteval} \cite{correlationeval} CfsSubsetEval wants to minimize correlation between attributes and maximizes correlation with the class or outcome variable (ThresholdCumupeanutprotein), whereas CorrelationAttributeEval evaluates the worth of an attribute based on the Pearson correlation coefficient. CfsSubsetEval was utilized in the forward and backward direction, which gave a BestFit set of attributes, whereas CorrelationAttributeEval generated a ranking based on the Pearson correlation coefficient. Attributes with a correlation around zero in contrast to the class variable were removed.
 
-After the initial reduction of attributes in both datasets, overfitting was still present in all of the involved algorithms. We tried to combat this by generating new instances based on existing data. Python (version 3.7.9) was employed to perform data augmentation and resulted in a module called `data_aug.py`. \cite{python} In addition, the module `evaluate.py` was created to visualize the augmentation process, which was extensively explained in the attached Jupyter notebooks (version 1.0.0), a Python-based notebook that enhances the way of explaining the augmentation process. \cite{jupyter-notebook} The modules Pandas (version 1.2.4) and NumPy (version 1.20.0) were used for manipulating data structures. \cite{pandas} \cite{numpy} The machine learning process was also moved to Python and was accomplished by using the library scikit-learn (version 0.24), which makes it possible to train, cross-validate, and evaluate algorithms more efficiently than Weka did. \cite{scikit} In addition, a minor package, based on scikit-learn called scikit-plot (version 0.3.7) was employed to visualize the training and validation curves to observe how overfitting was developing during the augmentation process. \cite{scikit-plot} To make sure newly generated instances resemble the existing data, we assigned the data into different groups based on quantiles assigned to increments of the response threshold. A mean and standard deviation were calculated per attribute per group for numeric attributes. New valuations were generated by using different distribution functions, coming from the standard Python library called "random", which were the Gaussian distribution and normal variate functions. Categorical attributes had a probability assigned based on how many occurrences of a unique valuation per attribute were present in a group. To which group an instance would belong was chosen randomly per generation, which resulted in different distributions for each data augmentation process. We took the top 3 best-performing algorithms per dataset established during the initial phases of machine learning in Weka and used these to evaluate different distribution functions and amounts of instances to combat overfitting based on numerous scoring metrics.
+## Data augmentation
+After the initial reduction of attributes in both datasets, overfitting was still present in all of the involved algorithms. We tried to combat this by generating new instances based on existing data. Python (version 3.7.9) was employed to perform data augmentation and resulted in a module called `data_aug.py`. \cite{python} In addition, the module `evaluate.py` was created to visualize the augmentation process, which was extensively explained in the attached Jupyter notebooks (version 1.0.0), a Python-based notebook that enhances the way of explaining the augmentation process. \cite{jupyter-notebook} The modules Pandas (version 1.2.4) and NumPy (version 1.20.0) were used for manipulating data structures. \cite{pandas} \cite{numpy} The machine learning process was also moved to Python and was accomplished by using the library scikit-learn (version 0.24), which makes it possible to train, cross-validate, and evaluate algorithms more efficiently than Weka did. \cite{scikit} In addition, a minor package, based on scikit-learn called scikit-plot (version 0.3.7) was employed to visualize the training and validation curves to observe how overfitting was developing during the augmentation process. \cite{scikit-plot} To make sure newly generated instances resemble the existing data, we assigned the data into different groups based on quantiles assigned to increments of the response threshold. A mean and standard deviation were calculated per attribute per group for numeric attributes. New valuations were generated by using different distribution functions, coming from the standard Python library called "random", which were the Gaussian distribution and normal variate functions. Categorical attributes had a probability assigned based on how many occurrences of a unique valuation per attribute were present in a group. To which group an instance would belong was chosen randomly per generation, which resulted in different distributions for each data augmentation process. We took the top 3 best-performing algorithms per dataset established during the initial phases of machine learning in Weka and used these to evaluate different distribution functions and amounts of instances to combat overfitting based on numerous scoring metrics. To accomplish this, all involved algorithm were trained on 80% of the available data, whereas the remaining 20% was used as a test set.
 
-We tried different strategies to merge the peanut and microbiome datasets with one another based on patient IDs. One strategy that was implemented, was to calculate and use the mean intensity per bacteria phyla, which resulted in the addition of three new columns to each of the two datasets. Since the number of patients differs for the peanut and microbiome datasets, many instances that did not have records in the microbiome dataset were lost during the merging process. The merged datasets were evaluated in Weka once more and had their performance compared to that of the complementary non-merged variants to determine if it was worthwhile to unify the two datasets. Our client mailed us some results of which food intake attributes were significant to the class variable. We tried to reproduce those results to determine if we were on the same trajectory. 
+## Merging of peanut and microbiome datasets
+We tried different strategies to merge the peanut and microbiome datasets with one another based on patient IDs. One strategy that was implemented, was to calculate and use the mean intensity per bacteria phyla, which resulted in the addition of three new columns to each of the two datasets. Since the number of patients differs for the peanut and microbiome datasets, many instances that did not have records in the microbiome dataset were lost during the merging process. The merged datasets were evaluated in Weka once more and had their performance compared to that of the complementary non-merged variants to determine if it was worthwhile to unify the two datasets. In addition, since the valuations produced by the merging were quite big in retrospect, we applied a log-10 transformation on attributes representing the mean intensities. Our client mailed us some results of which food intake attributes were significant to the class variable. We tried to reproduce those results to determine if we were on the same trajectory. 
 
+## Data augmentation revisited and extended
 During later stages of the project, data augmentation was revisited and extended to fit e.g. merged dataset variants. The initial reason for the revisiting was to account for underlying correlation between attributes, which, if not accounted for, can impact the characteristics of newly generated instances in that they do not resemble their assigned group. We only considered correlations of attributes in relation to the class variable before this stage. We used the same setup as described above but replaced a calculation of the standard deviation per group and replaced it with computing a covariance matrix per group. We compared this new method with the older version and determined which one performed better. For that, we used the same settings and algorithms as described in earlier sections. 
 
+## Principal component analysis and biological relevancy
 Principal component analysis (PCA) was employed to reduce dimensionality and therefore simplifying the data structure. It accomplishes this by creating new uncorrelated attributes which in turn minimizes information loss. The goal of PCA is not to enhance performance or prediction capabilities but rather to simplify large datasets. Therefore, a small reduction in performance as a result of PCA is the main goal. PCA was performed in Rstudio and its results evaluated in Weka. PCA was performed on all and subsets of the food intake attributes, resulting in six different versions of PCA-reduced datasets. Due to the merging of both the peanut and microbiome datasets, this was later extended to include the mean intensity per bacteria phyla as well. After determining which method of generating new instances was superior, data augmentation was extended to fit merged and PCA-reduced variants of both datasets. Overfitting was a severe problem in the larger peanut dataset but was even more pronounced in merged variants due to the loss of instances. Therefore, these variants were included in the data augmentation process and evaluated with previous augmented datasets. This resulted in many more variants of the initially retrieved datasets (both provocations and positives only). A choice had to be made which variants and algorithms would best represent the research goals and was done by comparing different scoring metrics. In addition, biological relevancy was conducted to understand why the remaining attributes are of importance.
 
+## Flowchart
 A flow chart is shown in figure 1, which depicts the process described in detail above. [nog aanpassen!]
 
 ```{r, fig.cap="\\label{fig:figs} A flowchart describing the whole pipeline in which the initial dataset is pre-processed in the EDA depicted blue, and the attribute selection is shown in orange. The EDA steps include an understanding of the data distribution, analyzing the missing values and resolving those by filling them up or removing them entirely, if possible, and reporting a correlation between attributes. After the EDA, a reduced dataset is produced with 160 attributes. Attribute selection was performed with CfsSubsetEval (backward and forward) and CorrelationAttributeEval, which was done manually by removing attributes within a certain range based on correlation to the class variable. Once the best-performing result has been found from CorrelationAttributeEval, a comparison between CorrelationAttributeEval and CfsSubsetEval is made and the set with the best performance is chosen as the final dataset. The result is a reduced amount of attributes.", out.width="90%"}
@@ -121,33 +129,34 @@ knitr::include_graphics('misc/figures_report/flowchart.png')
 \newpage
 # Results
 
-[EDA?]
-
+## Removal of attributes
 ```{r, fig.cap="\\label{fig:figs} "}
-# [dont touch; template]
-knitr::include_graphics('misc/figures_report/')
+knitr::include_graphics('misc/figures_report/removed_attributes.png')
 ```
 
-[sprint 2]
-
+## A before-and-after in performance following attribute selection
 ```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/both_before_after.png')
+knitr::include_graphics('misc/figures_report/both_before_after.PNG')
 ```
 
 ```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/pos_before_after.png')
+knitr::include_graphics('misc/figures_report/pos_before_after.PNG')
 ```
 
-[sprint 3]
+## Data augmentation
+
+### Test sets
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/old/rf_100_test.png')
+knitr::include_graphics('misc/figures_report/old/rf_100_test_table.png')
+```
 
 ```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/')
+knitr::include_graphics('misc/figures_report/old/lin_test_100.png')
+knitr::include_graphics('misc/figures_report/old/lin_test_100_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/')
-```
-
+### The impact on overfitting
 ```{r, fig.cap="\\label{fig:figs} "}
 knitr::include_graphics('misc/figures_report/overfitting_both.png')
 ```
@@ -156,32 +165,52 @@ knitr::include_graphics('misc/figures_report/overfitting_both.png')
 knitr::include_graphics('misc/figures_report/overfitting_pos.png')
 ```
 
+## Peanut and microbiome datasets merged
 ```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/microbiome_before_and_after_both.png')
-```
-
-```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/microbiome_before_and_after_pos.png')
-```
-
-[sprint 4]
-
-```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/pca_before_and_after_variants_both.png')
+knitr::include_graphics('misc/figures_report/microbiome_before_after_both.png')
 ```
 
 ```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/pca_before_and_after_variants_pos.png')
+knitr::include_graphics('misc/figures_report/microbiome_before_after_pos.png')
+```
+
+## Data augmentation revisited
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/heatmap_both.png')
+knitr::include_graphics('misc/figures_report/heatmap_pos.png')
 ```
 
 ```{r, fig.cap="\\label{fig:figs} "}
-knitr::include_graphics('misc/figures_report/')
+knitr::include_graphics('misc/figures_report/new/rf_100_test_new.png')
+knitr::include_graphics('misc/figures_report/new/rf_100_test_new_table.png')
 ```
 
-```{r}
-knitr::include_graphics('misc/figures_report/')
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/new/lin_test_100_new.png')
+knitr::include_graphics('misc/figures_report/new/lin_test_100_new_table.png')
 ```
 
+## PCA: before and variants
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/pca_before_and_variants_both.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/pca_before_and_variants_pos.png')
+```
+
+## Final augmented datasets
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/final_model_both.png')
+knitr::include_graphics('misc/figures_report/final_model_both_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/final_model_pos.png')
+knitr::include_graphics('misc/figures_report/final_model_pos_table.png')
+```
+
+## Final sets of remaining attributes
 ```{r, fig.cap="\\label{fig:figs} "}
 knitr::include_graphics('misc/figures_report/att_importance_both.png')
 ```
@@ -190,12 +219,64 @@ knitr::include_graphics('misc/figures_report/att_importance_both.png')
 knitr::include_graphics('misc/figures_report/att_importance_pos.png')
 ```
 
+\newpage
+# Discussion and conclusion
 
 \newpage
-# Discussion
+# Appendix A: Data augmentation, other involved algorithms
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/old/svr_100_test_both.png')
+knitr::include_graphics('misc/figures_report/old/svr_100_test_table_both.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_both.png')
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_both_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/old/svr_100_test_pos.png')
+knitr::include_graphics('misc/figures_report/old/svr_100_test_pos_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_pos.png')
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_pos_table.png')
+```
 
 \newpage
-# Conclusion
+# Appendix B: Data augmentation, extended and its variants
+```{r, fig.cap="\\label{fig:figs} new method; normal version"}
+knitr::include_graphics('misc/figures_report/new/gauss_100_test_pos_new.png')
+knitr::include_graphics('misc/figures_report/new/gauss_100_test_pos_new_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} new method; merged version without pca both"}
+knitr::include_graphics('misc/figures_report/new/rf_100_test_merged.png')
+knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} new method; merged version with pca both"}
+knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_pca.png')
+knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_pca_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} new method; merged version with pca pos"}
+knitr::include_graphics('misc/figures_report/new/lin_100_test_merged_pca.png')
+knitr::include_graphics('misc/figures_report/new/lin_100_test_merged_pca_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} new method; merged version with pca pos"}
+knitr::include_graphics('misc/figures_report/new/gauss_100_test_merged_pca.png')
+knitr::include_graphics('misc/figures_report/new/gauss_100_test_merged_pca_table.png')
+```
+
+\newpage
+# Appendix C: Similar final positive provocation model
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/final_model_pos_gauss.png')
+knitr::include_graphics('misc/figures_report/final_model_pos_gauss_table.png')
+```
 
 \newpage
 \begin{thebibliography}{9}
