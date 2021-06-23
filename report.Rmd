@@ -115,26 +115,79 @@ Principal component analysis (PCA) was employed to reduce dimensionality and the
 A flow chart is shown in figure 1, which depicts the process described in detail above. [nog aanpassen!]
 
 ```{r, fig.cap="\\label{fig:figs} A flowchart describing the whole pipeline in which the initial dataset is pre-processed in the EDA depicted blue, and the attribute selection is shown in orange. The EDA steps include an understanding of the data distribution, analyzing the missing values and resolving those by filling them up or removing them entirely, if possible, and reporting a correlation between attributes. After the EDA, a reduced dataset is produced with 160 attributes. Attribute selection was performed with CfsSubsetEval (backward and forward) and CorrelationAttributeEval, which was done manually by removing attributes within a certain range based on correlation to the class variable. Once the best-performing result has been found from CorrelationAttributeEval, a comparison between CorrelationAttributeEval and CfsSubsetEval is made and the set with the best performance is chosen as the final dataset. The result is a reduced amount of attributes.", out.width="90%"}
-knitr::include_graphics('misc/figures_intermediate_report/Flowchart.png')
+knitr::include_graphics('misc/figures_report/flowchart.png')
 ```
 
 \newpage
 # Results
 
-```{r}
+[EDA?]
 
+```{r, fig.cap="\\label{fig:figs} "}
+# [dont touch; template]
+knitr::include_graphics('misc/figures_report/')
+```
+
+[sprint 2]
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/both_before_after.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/pos_before_after.png')
+```
+
+[sprint 3]
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/overfitting_both.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/overfitting_pos.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/microbiome_before_and_after_both.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/microbiome_before_and_after_pos.png')
+```
+
+[sprint 4]
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/pca_before_and_after_variants_both.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/pca_before_and_after_variants_pos.png')
+```
+
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/')
 ```
 
 ```{r}
-
+knitr::include_graphics('misc/figures_report/')
 ```
 
-```{r}
-
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/att_importance_both.png')
 ```
 
-```{r}
-
+```{r, fig.cap="\\label{fig:figs} "}
+knitr::include_graphics('misc/figures_report/att_importance_pos.png')
 ```
 
 
