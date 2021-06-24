@@ -108,7 +108,7 @@ This section will compare the results of the patients in the merged dataset and 
 ### Positive and positive-negative provocations
 
 ```{r}
-positive.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/results_weka/after_merging/positive_performance/positive_16_patients.csv", sep = ";") 
+positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/after_merging/positive_performance/positive_16_patients.csv", sep = ";") 
 
 positive.plot <- positive.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -127,7 +127,7 @@ s (patients), the algorithms haven't had enough information to create a good fit
 If we look at figure 1, after merging SMOreg the performance of SMOreg increased after adding the three intensity variables (one per Phylum) to the dataset. Linear regression, when looking closely, depicts a very small increase as well. A (small) decrease in performance is found when using the Gaussian Processess algorithm.  
 
 ```{r}
-positive.negative.part.microbiome <- read.csv("~/peanut-allergy/sprint_4/results_weka/after_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
+positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/after_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
 
 both.plot <- positive.negative.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -303,9 +303,9 @@ plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
 ## Results before and after PCA
 
 ```{r}
-pca.results.positives <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_positives.csv", sep=",")
+pca.results.positives <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_positives.csv", sep=",")
 colnames(pca.results.positives) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
-pca.results.both <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_both.csv", sep=",")
+pca.results.both <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_both.csv", sep=",")
 colnames(pca.results.both) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
 ```
 
@@ -393,7 +393,7 @@ plot_grid(eig.merged.both, var.merged.both)
 ### Positives
 https://builtin.com/data-science/step-step-explanation-principal-component-analysis
 ```{r}
-merged.pos.pca <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_positives.csv", sep = ";")
+merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_positives.csv", sep = ";")
 
 merged.pos.plot <- merged.pos.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -409,7 +409,7 @@ plot_grid(merged.pos.plot)
 ### Positives and negatives
 
 ```{r}
-merged.both.pca <- read.csv("~/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_both.csv", sep = ";")
+merged.both.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_both.csv", sep = ";")
 
 merged.both.plot <- merged.both.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
