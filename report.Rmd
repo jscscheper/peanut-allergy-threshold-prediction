@@ -2,6 +2,8 @@
 title: "Predicting Response Threshold of Peanut Provocations"
 author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
 date: "`r Sys.Date()`"
+docent: "Dave Langers"
+
 output: 
   pdf_document: 
     fig_caption: yes
@@ -13,7 +15,20 @@ header-includes: \usepackage{float}
 \selectfont
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
-knitr::opts_chunk$set(message=FALSE, warning=FALSE, fig.align='center', echo=FALSE)
+knitr::opts_chunk$set(message=FALSE, warning=FALSE, fig.align='center', echo=FALSE, out.width='25%')
+library(knitr)
+library(xtable)
+options(xtable.include.rownames=FALSE, xtable.comment=FALSE)
+
+# Dummy table function
+dt = function(label, caption=NULL) {
+  print(xtable(setNames(data.frame(x=numeric()), " "),
+               caption=caption,
+               label=paste0("tab:", label)), 
+        hline.after=NULL,
+        booktabs=FALSE,
+        size="\\fontsize{0.1pt}{0.1pt}\\selectfont")
+}
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%'}
@@ -121,9 +136,9 @@ During later stages of the project, data augmentation was revisited and extended
 Principal component analysis (PCA) was employed to reduce dimensionality and therefore simplifying the data structure. It accomplishes this by creating new uncorrelated attributes which in turn minimizes information loss. The goal of PCA is not to enhance performance or prediction capabilities but rather to simplify large datasets. Therefore, a small reduction in performance as a result of PCA is the main goal. PCA was performed in Rstudio and its results evaluated in Weka. PCA was performed on all and subsets of the food intake attributes, resulting in six different versions of PCA-reduced datasets. Due to the merging of both the peanut and microbiome datasets, this was later extended to include the mean intensity per bacteria phyla as well. After determining which method of generating new instances was superior, data augmentation was extended to fit merged and PCA-reduced variants of both datasets. Overfitting was a severe problem in the larger peanut dataset but was even more pronounced in merged variants due to the loss of instances. Therefore, these variants were included in the data augmentation process and evaluated with previous augmented datasets. This resulted in many more variants of the initially retrieved datasets (both provocations and positives only). A choice had to be made which variants and algorithms would best represent the research goals and was done by comparing different scoring metrics. In addition, biological relevancy was conducted to understand why the remaining attributes are of importance.
 
 ## Flowchart
-A flow chart is shown in figure 1, which depicts the process described in detail above. [nog aanpassen!]
+A flow chart is shown in figure 1, which depicts the process described in detail above.
 
-```{r, fig.cap="\\label{fig:figs} A flowchart describing the whole pipeline in which the initial dataset is pre-processed in the EDA depicted blue, and the attribute selection is shown in orange. The EDA steps include an understanding of the data distribution, analyzing the missing values and resolving those by filling them up or removing them entirely, if possible, and reporting a correlation between attributes. After the EDA, a reduced dataset is produced with 160 attributes. Attribute selection was performed with CfsSubsetEval (backward and forward) and CorrelationAttributeEval, which was done manually by removing attributes within a certain range based on correlation to the class variable. Once the best-performing result has been found from CorrelationAttributeEval, a comparison between CorrelationAttributeEval and CfsSubsetEval is made and the set with the best performance is chosen as the final dataset. The result is a reduced amount of attributes.", out.width="90%"}
+```{r, fig.cap="\\label{fig:figs}A flowchart describing the whole pipeline in which the initial dataset is pre-processed in the EDA depicted blue, and the attribute selection is shown in orange. The EDA steps include an understanding of the data distribution, analyzing the missing values, and resolving those by filling them up or removing them entirely, if possible, and reporting a correlation between attributes. After the EDA, a reduced dataset is produced with 160 attributes. Attribute selection was performed with CfsSubsetEval (backward and forward) and CorrelationAttributeEval, which was done manually by removing attributes within a certain range based on correlation to the class variable. Once the best-performing result had been found from CorrelationAttributeEval, a comparison between CorrelationAttributeEval and CfsSubsetEval was made and the set with the best performance is chosen as the final dataset. The result is a reduced amount of attributes. Thereafter, data augmentation was performed to combat the presence of overfitting. Multiple amounts of newly generated instances were fitted on a top 3 of algorithms for both datasets to find a stable point where overfitting was subdued, working mostly in increments of 50 instances each. In addition, two distribution functions were evaluated on performance. The resulting datasets created less to no overfitting, depending on the algorithm used. Microbiome and peanut datasets were merged with the addition of the mean intensity per bacteria phyla. If it improved performance, it was kept as a standard dataset. Data augmentation was revisited to account for correlations between attributes and both methods were compared. PCA was employed on food intake subsets on augmented non-merged and merged variants. If it did not produce a significant increase in error rate, it was considered the final model. EDA process is depicted in blue; attribute selection in orange; data augmentation and PCA in green; and processes including the microbiome dataset in purple.", out.width="90%"}
 knitr::include_graphics('misc/figures_report/flowchart.png')
 ```
 
@@ -135,27 +150,46 @@ knitr::include_graphics('misc/figures_report/flowchart.png')
 knitr::include_graphics('misc/figures_report/removed_attributes.png')
 ```
 
+During the EDA stage, some attributes were found to exhibit near-zero variance, some only consisting of one unique valuation or being entirely made up of missing values. Due to their non-contributing nature to differentiate between different levels of the class variable, they were removed from the dataset. The attributes that were removed are depicted in figure 2. This action meant that the amount of attributes went down to 160 attributes, totaling a loss of 23 attributes. Most of these attributes were part of the patient characteristics subset.
+
 ## A before-and-after in performance following attribute selection
 ```{r, fig.cap="\\label{fig:figs} Comparing the performance of all involved algorithms on the dataset containing both provocation types before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection."}
 knitr::include_graphics('misc/figures_report/both_before_after.PNG')
 ```
 
+Figure 3 visualizes the performance of several machine learning algorithms before and after removing attributes for the dataset containing both provocation types. On the horizontal axis a selection of algorithms is found, on the x axis depicts the measurement of the performance, which is the root mean squared error. Ideally, the root squared absolute error is as low as possible. The blue bars represent the performance of each algorithm before any attributes were removed, the red bar after the removal of attributes. Before attribute selection the dataset contained 160 attributes and after the selection 19 attributes. Resulting from the removal of in total 141 attributes, all algorithms, besides ZeroR, show improvement in performance. An impressive decrease in the root mean squared error is found using the SMOreg, RandomForest, LinearRegression and GaussianProcesses algorithms. SMOreg for example shows that the root mean squared error is approximately halved. The top 3 best-performing algorithms were selected for inclusion in later stages of our research - in this case, RandomForest, GaussianProcesses and SMOreg.
+
 ```{r, fig.cap="\\label{fig:figs}Comparing the performance of all involved algorithms on the positive provocations dataset before and after attribute selection based on the root mean squared error. Red depicts the error rate before attributes selection; blue after attribute selection."}
 knitr::include_graphics('misc/figures_report/pos_before_after.PNG')
 ```
 
+For the dataset containing the positive provocations, the same figure is made depicting the difference in performance using various algorithms before and after attribute selection. This can be found in figure 4. Again, the algorithms used are listed in the y axis and the measurement of performance, the root mean squared error, is listed on the x-axis. After the attribute selection, the dataset only contains 21 attributes, compared to the 160 started with. A similar trend found in figure one can be seen in this figure, namely the increase of the performance after the attribute selection (in other words a smaller red bar compared with the blue bar). The outlier in this figure is the MultilayerPerceptron performance before the attribute selection. Before selecting attributes it starts just under an error of 6, only to drop to approximately 3.2 after removing 139 attributes. LinearRegression is the only algorithms that does not show the trend of improvement. It gains a higher root mean squared error when comparing both bars, showing it is not able to fit a correct model for this amount of data. Just as for both provocations types, the top 3 best-performing algorithms were selected for inclusion in later research - in this case, LinearRegression, GaussianProcesses and SMOreg - which is almost the same selection made for the dataset containing both provocation types.
+
 ## Data augmentation
 
 ### Test sets
-```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+
+```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/old/rf_100_test.png')
+```
+
+```{r Table 3, rf_100_test_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("rf_100_test_table", "RandomForestRegressor scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/old/rf_100_test_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+Figure 5 shows the results on a test set of the initial best-performing algorithm for the dataset consisting of both provocation types, RandomForestRegressor, established in the previous segments. It experienced an addition of newly generated 100 instances based on the Gaussian distribution. Appendix A shows other variants of this algorithm that had a normal variant distribution function and/or different amounts of instances tested with. The figure depicts the predicted response threshold valuation plotted against the actual value, which implies that a perfect prediction would be placed on the diagonal dotted line. The cluster of dots in the very top-right corner are negative provocations, which all have the same valuation assigned. In addition, table 3 is included with the training and test score of the particular algorithm on four different metrics. The mean absolute error and r2-score (coefficient of determination) of the training are set at 0,31 and 0,96, respectfully. The test score are somewhat lower than that; scoring a 0,42 and 0,78 on those same metrics. Appendix B shows other algorithms that had less performance compared to RandomForestRegressor but were still included as they were part of the top 3 best-performing algorithms, established in the previous segment.
+
+```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/old/lin_test_100.png')
+```
+
+```{r Table 4, lin_test_100_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("lin_test_100_table", "LinearRegression scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/old/lin_test_100_table.png')
 ```
+
+We now observe figure 6, which depicts the augmentation process on the initial best-performing algorithm regarding the dataset with positive provocations, LinearRegression. The figure has the same setup as seen with RandomForestRegressor, only now the instances are less clustered since all have different valuations (no negative provocations). This constitutes in a higher error rates overall, which can be observed in the additional table 4. The training scores based on the mean absolute error and r2-score are set at 0,56 and 0,84, respectfully. The test scores were slightly worse off, achieving 0,84 and 0,72 on those same metrics. Other settings, such as a different distribution function and other added amounts of augmented instances were evaluated and are present in appendix A. In addition, appendix B shows other algorithms that had the same or less performance compared to LinearRegression but were still included as they were part of the top 3 best-performing algorithms, established in the previous segment.
 
 ### The impact on overfitting
 
@@ -163,9 +197,13 @@ knitr::include_graphics('misc/figures_report/old/lin_test_100_table.png')
 knitr::include_graphics('misc/figures_report/overfitting_both.png')
 ```
 
+The main purpose of data augmentation was to have less or, preferably, no overfitting present in our models. Figure 7 depicts the difference in training (the red line) and cross-validation (the green line) scores over all involved instances, by using the leave-one-out method, in the dataset comprising of both provocation types for RandomForestRegressor. It has the same setup as shown in figure 5 - 100 extra generated instances based on the Gaussian distribution function - and is based on the negative root mean squared error. Both curves show an improvement in scores and become stable after around evaluating 100 instances. The overall distance between both curves has been decreased [, meaning less overfitting between the training and cross-validation curves.] 
+
 ```{r, fig.cap="\\label{fig:figs}Learning curve of LinearRegression based on the negative mean absolute percentage error for the positive provocations. The red line represents the training score, whereas the green line constitues for the cross-validation score. Both scores are evaluated on the leave-one-out method with 100 newly generated instances, totalling 133 patient records. The distance between both lines represents the graduation of overfitting."}
 knitr::include_graphics('misc/figures_report/overfitting_pos.png')
 ```
+
+Figure 8 shows the learning curve of LinearRegression and has the same setup as discussed in figure 6. However, in this case, the score are based on the negative mean absolute percentage error. The training curve experiences a decrease in its score over the course of evaluating more instances and becomes somewhat stable after 100 instances, whereas the cross-validation increases over the same trajectory. This results in the fact that both curves are somewhat similar in their scores after 100 instances. [more?] In addition, appendix C includes a figure of the learning curve based on GaussianProcessRegressor, which achieved similar scores to LinearRegression.
 
 ## Peanut and microbiome datasets merged
 
@@ -173,63 +211,149 @@ knitr::include_graphics('misc/figures_report/overfitting_pos.png')
 knitr::include_graphics('misc/figures_report/microbiome_before_after_both.png')
 ```
 
+As we observe figure 9, which depicts the consequence of merging the mean intensity per bacteria phyla, originating from the microbiome, with the peanut dataset for both provocation types. The figure depicts the merged variant in red and non-merged as blue. Although the non-merged dataset contains less instances than the original dataset (33 vs. 65 instances), it still performs better for each involved algorithm than its merged counterpart. For instance, SMOreg achieved a relative absolute error of 70% when it was not merged, whereas a merged variant scored an 80% relative absolute error rate. A similar increase was observed for RandomForest, which achieved a score of 60% on the merged variant compared to 50% to the non-merged, an overall increase of 10%.
+
 ```{r, fig.cap="\\label{fig:figs}A comparison between the initial (non-augmented) non-merged dataset consisting of only positive provocations and a merged with the mean intensity per bacteria phyla variant. The non-merged variant is depicted in blue, whereas the merged variant is shown in red. The top 3 best-performing algorithms were included in the comparison and measured on their relative absolute percentage error."}
 knitr::include_graphics('misc/figures_report/microbiome_before_after_pos.png')
 ```
 
+Similar observations were made for the dataset containing only positive provocations, depicted in figure 10. Note that the amount of instances has also been reduced due to the loss of records between both dataset, summing up to a total of 17 instances, compared to the initial 32. Figure 10 shows that GaussianProcesses saw its relative absolute error going up slightly when merged; achieving an error rate of around 120% when merged, whereas the non-merged variant attained a score of 115%. For LinearRegression, error rates stayed approximately the same, both scoring around 145%, with the non-merged variant being slightly worse. Only SMOreg experienced a higher error rate when it was not merged, achieving an error rate of around 185%, compared to 165% when merged. A difference of 20 percentage points.
+
 ## Data augmentation revisited
 
-```{r, fig.cap="\\label{fig:figs}Heatmap of the dataset containing both provocation types where all attributes are measured on how they correlation with one another based on the Pearson correlation coefficient. Values can range from -1 to 1.""}
+```{r, fig.cap="\\label{fig:figs}Heatmap of the dataset containing both provocation types where all attributes are measured on how they correlation with one another based on the Pearson correlation coefficient. Values can range from -1 to 1."}
 knitr::include_graphics('misc/figures_report/heatmap_both.png')
 ```
+
+One reason for revisiting data augmentation and creating a new augmentation method, was to account for underlying correlation between attributes, which was a factor that we did not consider; only correlations to the class variable were deemed for. To highlight correlation between attributes, two heatmaps were created, with the one for both provocations being depicted in figure 11. The range for which a correlation can be measured in is set at -1 to 1. Some noteworthy correlations are between "MonoUnsaturatedfat" and "Polysaccharides", which comes down to a negative correlation of around -0,4. Moreover, a high positive correlation is observed for "Erytheem" and "Huidreacties", two attributes located in the symptoms subgroup, which achieved a correlation of approximately 0,8. Lower positive correlations between attributes of the symptoms subgroup include "Buikpijn" and "Spugen", coming in at around 0,6, and between "Gastrointestinalreact" and "Jeukmondkeel" (0,6 as well), just to name a few. 
 
 ```{r, fig.cap="\\label{fig:figs}Heatmap of the dataset containing positive provocations where all attributes are measured on how they correlation with one another based on the Pearson correlation coefficient. Values can range from -1 to 1."}
 knitr::include_graphics('misc/figures_report/heatmap_pos.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on a new data augmentation regarding the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+The constructed heatmap for the other dataset, consisting of only the positive provocations, is shown in figure 12. Here, we see that there exist high negative and positive correlation as well; for instance, a high negative correlation between "Carbohydrates" and "Fat" is observed, achieving one of -0,75. In addition, a high positive correlation is seen between "Fat" and "Saturatedfat", as well as between "halverine" and "om6.olie". Overall, other attributes seem to exhibit lower or no correlation between one another.
+
+```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on a new data augmentation regarding the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/rf_100_test_new.png')
+```
+
+```{r Table 5, rf_100_test_new_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("rf_100_test_new_table", "RandomForestRegressor (new method) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/new/rf_100_test_new_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on a new data augmentation method regarding the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+Figure 13 depicts the results of the new augmentation method which is correlation-based. The figure contains some noteworthy outliers in the negative provocation group, something we did not see in figure 5. The difference lies in the augmentation method used. The positive provocations behave somewhat similar; some are on or close to the diagonal line, whereas others are outliers. If we observe the additional table 3 and 5 with training and test scores, we notice some differences in how both test sets scored; the mean absolute error is set at 0,54 for the RandomForestRegressor based on the new method, whereas it achieved 0,42 on the old method. In addition, the r2-score was lower, coming in at 0,67 on the new method, compared to 0,78. Other error rate metrics also show an increase compared to the old augmentation method. 
+
+```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on a new data augmentation method regarding the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/lin_test_100_new.png')
+```
+
+```{r Table 6, lin_test_100_new_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("lin_test_100_new_table", "LinearRegression (new method) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/new/lin_test_100_new_table.png')
 ```
 
+The new method's results are displayed in figure 14 and the additional table 6, depicting the training and test scores. The new method seems to work better on the positive provocations since the test scores are better compared to the old method displayed in figure 6 and table 4. First, let us compare both figures. The points plotted on figure 14 are more closely aligned to the diagonal line than we observe in figure 6. The tables reflect this observation as the mean absolute error decreased from 0,84 to 0,59, whereas the r2-score increased from 0,72 to 0,84. However, a strange outlier can be spotted in the down-left corner of figure 14, make it look like as if the diagonal line is floating.
+
 ## PCA: before and variants
 
-```{r, fig.cap="\\label{fig:figs}Comparison of before PCA-controlled dimension-reduction and variants of attributes contained in the PCA process. The top 3 algorithms and dataset for both provocation types were used. The final set of categorical attributes, mostly PI-related, were left untouched. Variants include food intakes only (depicted in green), nutrients (depicted in blue) only and on all food intake attributes (shown in purple). The situation before PCA-controlled dimension-reduction is depicted in yellow. The performance is measured as the relative absolute error in percentage."}
+```{r, fig.cap="\\label{fig:figs}Comparison of before PCA-controlled dimension-reduction and variants of attributes contained in the PCA process. The top 3 algorithms and dataset for both provocation types were used. The final set of categorical attributes, mostly related to attributes from patient characteristics part, were left untouched. Variants include food intakes only (depicted in green), nutrients (depicted in blue) only and on all food intake attributes (shown in purple). The situation before PCA-controlled dimension-reduction is depicted in yellow. The performance is measured as the relative absolute error in percentage."}
 knitr::include_graphics('misc/figures_report/pca_before_and_variants_both.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Comparison of before PCA-controlled dimension-reduction and variants of attributes contained in the PCA process. The top 3 algorithms and dataset for positive provocation types were used. The final set of categorical attributes, mostly PI-related, were left untouched. Variants include food intakes only (depicted in green), nutrients (depicted in blue) only and on all food intake attributes (shown in purple). The situation before PCA-controlled dimension-reduction is depicted in yellow. The performance is measured as the relative absolute error in percentage.}
+Figure 15 shows the impact of PCA's dimension reduction over multiple scenarios - including all and subsets of attributes belonging to the food intake subgroup - and is compared to one another and to a situation without PCA reduction on the final attribute set (referred to as "Before PCA"). The sets are not augmented. The top 3 best-performing attributes are included for the dataset containing both provocation types and are measured on the relative absolute percentage error. GaussianProcesses has its best score on the situation without PCA, scoring around a 65% error rate. All other scenarios are slightly worse, with food subset being the best choice. RandomForest has the lowest error rate on PCA with all attributes from the whole food intakes subgroup with a score of 45% error rate, the scenario without PCA was slightly worse (50%). And finally, SMOreg also scores the lowest error rate on PCA with all food intake attributes, scoring at around 45%; Foods has a similar score and scheme without PCA scored around 55%.
+
+```{r, fig.cap="\\label{fig:figs}Comparison of before PCA-controlled dimension-reduction and variants of attributes contained in the PCA process. The top 3 algorithms and dataset for positive provocation types were used. The final set of categorical attributes, mostly related to attributes from patient characteristics part, were left untouched. Variants include food intakes only (depicted in green), nutrients (depicted in blue) only and on all food intake attributes (shown in purple). The situation before PCA-controlled dimension-reduction is depicted in yellow. The performance is measured as the relative absolute error in percentage."}
 knitr::include_graphics('misc/figures_report/pca_before_and_variants_pos.png')
 ```
 
+Figure 16 has the same setup as described for figure 15, only now regarding the positive provocations. GaussianProcesses' best scenario is, once again, on its final set of attributes, achieving a score of around 50% error rate. All other scenarios have much higher error rates - Foods scores almost 80%, Nutrients achieved 85% and All intakes over 90%. Interestingly, the before PCA scenario scores the worst regaring LinearRegression, achieving an error rate of almost 120%, whereas its best scenario is on the nutrients which scores just below 90%. Just as for GaussianProcesses, SMOreg achieves the lowest error rate on its non-PCA dataset (60%), whereas the second-best scenario, Foods, observes an increase of 10 percentage points compared to the best-performing scene. Other PCA-reduced scenarios have error rates over 90%. 
+
 ## Final augmented datasets
 
-```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a non-merged dimension-reduced dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a non-merged dimension-reduced dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/final_model_both.png')
+```
+
+```{r Table 7, final_model_both_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("final_model_both_table", "RandomForestRegressor (non-merged and dimension-reduced) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/final_model_both_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+The final versions of the dataset and model regarding both provocation types have their results displayed in figure 17 and the additional table 7. This version is augmented on the new method and is a non-merged variant and had PCA performed on _all_ food intakes attributes. The predicted positive provocations are still somewhat out of line with the real measurement, whereas the negative provocations are almost all clustered on the diagonal line. Table 7 shows a mean absolute error of 0,46 and r2-score of 0,77 on its test set. When we compare that to the other version where the new method was performed on, we observe an increase in the mean absolute error, as it was set at 0,54, and a lower r2-score of 0,67. By contrast, producing the best scenario for the dataset containing both provocation types. In addition, appendix D contains figures and tables depicting how other variants scored.
+
+```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/final_model_pos.png')
+```
+
+```{r Table 8, final_model_pos_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("final_model_pos_table", "LinearRegression (merged) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/final_model_pos_table.png')
 ```
 
+Figure 18 shows the distribution of the final version of augmented positive provocation dataset, which is generated on the new method and is a merged variant. The inclusion of the mean intensity per bacteria phyla in the augmentation process produced the best version of this dataset. Almost all data points are closely aligned on the diagonal line, which means the prediction constitutes the measured value. This is again reflected in table 8. Its test set achieved a mean absolute error of 0,23 and a r2-score of 0,95 -- compared to table 6, which scored 0,54 and 0,67 on those two metrics, respectfully, makes this the best and final version of this dataset. In addition,  appendix D paints a picture of how other variant datasets scored and appendix E shows a similiar-scoring GaussianProcessRegressor.
+
 ## Final sets of remaining attributes
-```{r, fig.cap="\\label{fig:figs}Feature/attribute importance based on mean descrease in impurity (MDI) for the final set of attribute regarding the dataset comprised on both provocation types. Scores sum up cumulatively to 1."}
+```{r, fig.cap="\\label{fig:figs}Feature/attribute importance based on mean decrease in impurity (MDI) for the final set of attribute regarding the dataset comprised on both provocation types. Scores sum up cumulatively to 1."}
 knitr::include_graphics('misc/figures_report/att_importance_both.png')
 ```
+
+Figure 19 depicts the final set for the dataset containing both types and defines attribute importance on the results of a RandomForestRegressor algorithm. This ranking is based on the mean decrease impurity (MDI) or Gini importance. It calculates each feature’s importance as the sum over the number of splits (across all trees) that include that feature, proportionally to the number of samples on it. All features' scores accumulate to a total of 1. Interetingly, the top 5 contains 4 attributes from the symptoms subgroup. "Gastrointestinalereact" achieves a score of 0,22, "Huidreacties" around 0,10 and "Polysaccharides" - the only food intake attribute in the top 5 - around 0,08. [not finished]
+
+[Biologische relevantie komt later!]
 
 ```{r, fig.cap="\\label{fig:figs}Feature/attribute importance based on the Pearson correlation coefficient for the final set of attribute regarding the dataset containing positive provocation types. Scores can range from -1 to 1."}
 knitr::include_graphics('misc/figures_report/att_importance_pos.png')
 ```
 
+The feature importance regarding the positive provocations is depicted in figure 20, which ranking is defined by the LinearRegression algorithm and based off the Pearson correlation coefficient. Here, a positive correlation means that is it favorable to height the class variable, whereas the opposite is true for negative correlations. The "Bacteriodetes" feature, which was later included with the merging of the peanut and microbiome datasets, is the most favorable feature. It achieves a score over 0,6. Other noteable positive correlation are "om6.olie", scoring a correlation coefficient of 0,35, and "beschuit", achieving a score of around 0,25. Interestingly, the feature "Zinc.PLUS.ZincSupp", which represents zinc in the form of food and supplement intake, scores a negative correlation greater than -1, which is not possible on the scale used here. "Fat" and "Loopneus" are two features that scored negative correlation coefficients of around 0,40 and 0,35, respectfully. 
+
+[Biologische relevantie komt later!]
+
 \newpage
 # Discussion and conclusion
+
+## Discussion
+[Zinc.SUPP attribuut]
+
+[More instances]
+
+[Biggest weakness - verschil met Berber]
+
+[Not always clear why certain attributes are of importance - biologisch gezien]
+
+[Relevantie van de negatieve provocaties]
+
+[Meer focussen op de microbioom]
+
+[Randomized distribution of generating new instances, strength or weakness?]
+
+[More?]
+
+## Conclusion and future work
+[Doel herhalen]
+
+[Doel behaald en waarom]
+
+[Future work, herhalen more instances, nadruk op relevante attributen en microbioom verder uitwerken]
+
+---
+TO DO:
+- Introductie aanpassen (?)
+- Biologische relevantie (in discussie of resultaten)
+- Conclusie en outlook/future research
+- Discussie verder afmaken
+- Signficantie en PCA plot aan resultaten toevoegen (?)
+- Log 4 afmaken (Martijn)
+- Abstract
+- Materiaal en methoden en resultaten nog bijlangs lopen
+  - 2 PCA components toevoegen aan model
+  - Alternatieve benaming voor algorithms (e.g., SVR=SMOreg)
+  - Andere dingen van Martijns deel misschien vergeten
+- Appendices af [done - may be overkill though]
+- Layout goed
+- Grammatica en spellingscheck
+---
 
 \newpage
 \begin{thebibliography}{9}
@@ -253,6 +377,8 @@ knitr::include_graphics('misc/figures_report/att_importance_pos.png')
 \bibitem{numpy} Harris, C.R., Millman, K.J., van der Walt, S.J. et al. "Array programming with NumPy": Nature 585, 357–362 (2020). DOI: 0.1038/s41586-020-2649-2. Used version: \url{https://numpy.org/}
 \bibitem{scikit-plot} Reiichiro S.N. Used version: \url{https://scikit-plot.readthedocs.io/en/stable/Quickstart.html}
 
+
+# Biologische relevantie!
 \bibitem{new-advances} Abrams EM, Chan ES, Sicherer S. Peanut Allergy: New Advances and Ongoing Controversies. Pediatrics. 2020 May;145(5):e20192102. doi: 10.1542/peds.2019-2102. Epub 2020 Apr 17. PMID: 32303583.
 \bibitem{peanut-allergy-general} Patel R, Koterba AP. Peanut Allergy. [Updated 2020 Jul 10]. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2021 Jan-. Available from: https://www.ncbi.nlm.nih.gov/books/NBK538526/
 \bibitem{peanut-parameter} Greenhawt M, Shaker M, Wang J, Oppenheimer JJ, Sicherer S, Keet C, Swaggart K, Rank M, Portnoy JM, Bernstein J, Chu DK, Dinakar C, Golden D, Horner C, Lang DM, Lang ES, Khan DA, Lieberman J, Stukus D, Wallace D. Peanut allergy diagnosis: A 2020 practice parameter update, systematic review, and GRADE analysis. J Allergy Clin Immunol. 2020 Dec;146(6):1302-1334. doi: 10.1016/j.jaci.2020.07.031. Epub 2020 Aug 15. PMID: 32810515.
@@ -263,68 +389,133 @@ Volume 23, Issue 6, September 2005, Pages 409-414. doi: https://doi.org/10.1016/
 \bibitem{selenium-and-zinc} Kamer B, Wąsowicz W, Pyziak K, Kamer-Bartosińska A, Gromadzińska J, Pasowska R. Role of selenium and zinc in the pathogenesis of food allergy in infants and young children. Arch Med Sci. 2012;8(6):1083-1088. doi:10.5114/aoms.2012.32420
 \bibitem{allergy-prevention} Heine RG. Food Allergy Prevention and Treatment by Targeted Nutrition. Ann Nutr Metab. 2018;72 Suppl 3:33-45. doi: 10.1159/000487380. Epub 2018 Apr 9. PMID: 29631274.
 \bibitem{dietary-interventions} Mavroudi A, Xinias I. Dietary interventions for primary allergy prevention in infants. Hippokratia. 2011;15(3):216-222.
-
 \end{thebibliography}
 
 \newpage
-# Appendix A: GaussianProcessRegressor (overfitting)
+# Appendix A: Data augmentation, other distribution functions and different number of instances
+```{r, fig.cap="\\label{fig:figs}Learning curve of RandomForestRegressor (150 instances) based on the negative root mean squared error for the positive provocations. The red line represents the training score, whereas the green line constitues for the cross-validation score. Both scores are evaluated on the leave-one-out method with 150 newly generated instances, totalling 215 patient records. The distance between both lines represents the graduation of overfitting."}
+knitr::include_graphics('misc/figures_report/alt_settings/overfitting_both_rf.png') 
+```
+
+```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the normal variate distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
+knitr::include_graphics('misc/figures_report/alt_settings/rf_normal.png')
+```
+
+```{r Table 9, rf_normal_table.png, results="asis", fig.align="center", out.width="4.5in"}
+dt("rf_normal_table.png", "RandomForestRegressor - on normal variate distribution function - scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/alt_settings/rf_normal_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs}Learning curve of LinearRegression (150 instances) based on the negative mean absolute percentage error for the positive provocations. The red line represents the training score, whereas the green line constitues for the cross-validation score. Both scores are evaluated on the leave-one-out method with 150 newly generated instances, totalling 183 patient records. The distance between both lines represents the graduation of overfitting."}
+knitr::include_graphics('misc/figures_report/alt_settings/overfitting_pos_lin.png')
+```
+
+```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the normal variate distribution function. The first graphs represents the measured value plotted against the prediction of the SVR algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
+knitr::include_graphics('misc/figures_report/alt_settings/lin_normal.png')
+```
+
+```{r Table 10, lin_normal_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("lin_normal_table", "LinearRegression - on normal variate distribution function - scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/alt_settings/lin_normal_table.png')
+```
+
+\newpage
+# Appendix B: Data augmentation, other involved algorithms on Gaussian distribution function and 100 extra instances
+```{r, fig.cap="\\label{fig:figs}Results of the SVR (also called SMOreg) algorithm on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the SVR algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
+knitr::include_graphics('misc/figures_report/old/svr_100_test_both.png')
+```
+
+```{r Table 11, svr_100_test_table_both, results="asis", fig.align="center", out.width="4.5in"}
+dt("svr_100_test_table_both", "SVR (both provocations) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/old/svr_100_test_table_both.png')
+```
+
+```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_both.png')
+```
+
+```{r Table 12, gauss_100_test_both_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("gauss_100_test_both_table", "GaussianProcessRegressor (both provocations) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_both_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs}Results of the SVR (also called SMOreg) algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the SVR algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
+knitr::include_graphics('misc/figures_report/old/svr_100_test_pos.png')
+```
+
+```{r Table 13, svr_100_test_pos_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("svr_100_test_pos_table", "SVR (positives) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/old/lin_test_100_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_pos.png')
+```
+
+```{r Table 14, gauss_100_test_pos_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("gauss_100_test_pos_table", "GaussianProcessRegressor (positives) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/old/gauss_100_test_pos_table.png')
+```
+
+# Appendix C: GaussianProcessRegressor (overfitting)
 ```{r, fig.cap="\\label{fig:figs}Learning curve of GaussianProcessRegressor based on the negative mean absolute percentage error for the positive provocations. The red line represents the training score, whereas the green line constitues for the cross-validation score. Both scores are evaluated on the leave-one-out method with 100 newly generated instances, totalling 133 patient records. The distance between both lines represents the graduation of overfitting."}
 knitr::include_graphics('misc/figures_report/overfitting_pos_gaus.png')
 ```
 
 \newpage
-# Note: misschien andere distribution functie nog toevoegen (alleen RF)
-# Appendix B: Data augmentation, other involved algorithms
-```{r, fig.cap="\\label{fig:figs}Results of the SVR (also called SMOreg) algorithm on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
-knitr::include_graphics('misc/figures_report/old/svr_100_test_both.png')
-knitr::include_graphics('misc/figures_report/old/svr_100_test_table_both.png')
-```
-
-```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor on a test set regarding an augmented version of the dataset containing botth provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
-knitr::include_graphics('misc/figures_report/old/gauss_100_test_both.png')
-knitr::include_graphics('misc/figures_report/old/gauss_100_test_both_table.png')
-```
-
-```{r, fig.cap="\\label{fig:figs}Results of the SVR (also called SMOreg) algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
-knitr::include_graphics('misc/figures_report/old/svr_100_test_pos.png')
-knitr::include_graphics('misc/figures_report/old/svr_100_test_pos_table.png')
-```
-
-```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
-knitr::include_graphics('misc/figures_report/old/gauss_100_test_pos.png')
-knitr::include_graphics('misc/figures_report/old/gauss_100_test_pos_table.png')
-```
-
-\newpage
-# Appendix C: Data augmentation, extended and its variants
-```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on a new data augmentation method regarding the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+# Appendix D: Data augmentation, extended and its variants
+```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on a new data augmentation method regarding the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/gauss_100_test_pos_new.png')
+```
+
+```{r Table 15, gauss_100_test_pos_new_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("gauss_100_test_pos_new_table", "GaussianProcessRegressor scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/new/gauss_100_test_pos_new_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/rf_100_test_merged.png')
+```
+
+```{r Table 16, rf_100_test_merged_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("rf_100_test_merged_table", "RandomForestRegressor (merged) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_pca.png')
-knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_pca_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+```{r Table 17, rf_100_test_merged_pca_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("rf_100_test_merged_pca_table", "RandomForestRegressor (merged, pca-reduced) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
+knitr::include_graphics('misc/figures_report/new/lin_test_100_table.png')
+```
+
+```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/lin_100_test_merged_pca.png')
+```
+
+```{r Table 18, lin_100_test_merged_pca_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("lin_100_test_merged_pca_table", "LinearRegression (merged, pca-reduced) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/new/lin_100_test_merged_pca_table.png')
 ```
 
-```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/new/gauss_100_test_merged_pca.png')
+```
+
+```{r Table 19, gauss_100_test_merged_pca_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("gauss_100_test_merged_pca_table", "GaussianProcessRegressor scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/new/gauss_100_test_merged_pca_table.png')
 ```
 
 \newpage
-# Appendix D: Similar final positive provocation model
-```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line. The table included represents the training and test results on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the _G_ score)."}
+# Appendix E: Similar final positive provocation model
+```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represents the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the actual measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/final_model_pos_gauss.png')
+```
+
+```{r Table 20, final_model_pos_gauss_table, results="asis", fig.align="center", out.width="4.5in"}
+dt("final_model_pos_gauss_table", "GaussianProcessRegressor (alternative final model for positives, merged) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
 knitr::include_graphics('misc/figures_report/final_model_pos_gauss_table.png')
 ```
