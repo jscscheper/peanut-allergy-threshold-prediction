@@ -15,22 +15,6 @@ header-includes: \usepackage{float}
 
 ```{r setup, include=FALSE, warning=FALSE, message=FALSE}
 knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
-#knitr::knit_hooks$set(plot = function (x, options) {
-#  float_correct <- function(f, y, opts)  {
-#    if (is.null(opts$regfloat) || opts$regfloat==FALSE)
-#      paste0(f(y, opts), "\n\n\\FloatBarrier\n")
-#    else
-#      f(y, opts)
-#  }
-#  if (!is.null(options$out.width) || !is.null(options$out.height) ||
-#      !is.null(options$out.extra) || options$fig.align != "default" ||
-#      !is.null(options$fig.subcap)) {
-#    if (is.null(options$fig.scap))
-#      options$fig.scap = NA
-#    return(float_correct(knitr:::hook_plot_tex, x, options))
-#  }
-#  return(float_correct(knitr:::hook_plot_md_base, x, options))
-#})
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
@@ -84,7 +68,6 @@ In the Jupyter notebook for Sprint 4, we highlight the old method with our new a
 Data augmentation was extended to cover the merged datasets that were made in Sprint period 3. These merged datasets contain fewer patients (16 for positives; 33 for both types). Due to the loss of instances, performance plummeted and did not result in sufficient outcomes. Therefore, data augmentation can be used to generate new instances that would represent a more accurate picture of what we can do with this data. Besides the merged datasets, datasets, where PCA was performed, were included in the data augmentation process. The main goal of PCA was to produce a more simplified dataset that performs just as well or slightly worse than its non-simplified counterparts. Initially, PCA covered only the food intakes, but after some good results, a version where the mean intensity of all bacteria phyla was included in a later version.
 
 \newpage
-# Martijn's part
 
 ```{r}
 # Libraries used to create this log
@@ -183,11 +166,11 @@ both.all.intakes <- cbind(both.pca.dataset, res.pca.all.intakes$x[,1:2])
 both.all.intakes[1:11] <- sapply(both.all.intakes[1:11], as.numeric)
 ```
 
-```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for all intakes for both provocations, fig.cap="\\label{fig:figs}"Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. Only 17.7% of the variance is explained in the first two dimensions.}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for all intakes for both provocations, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. Only 17.7% of the variance is explained in the first two dimensions."}
 plot_grid(eig.both.all, var.both.all, nrow=1, labels=c("A)", "B)"))
 ```
 
-To begin, PCA is performed for both provocation types, on all intake variables (nutrients and foods). Figure 3A shows that the first two dimensions contain 11.2% and 6.5% variance, respectively. In total this is 17.7% of all the variance of the variables. In PCA, the larger the variance carried by each line (dimension), the larger the dispersion of the data points along it, and the larger the dispersion along a line, the more information it has (https://builtin.com/data-science/step-step-explanation-principal-component-analysis). Therefore, continuing with only 17.7% variance results in a impressive information loss. 
+To begin, PCA is performed for both provocation types, on all intake variables (nutrients and foods). Figure 3A shows that the first two dimensions contain 11.2% and 6.5% variance, respectively. In total this is 17.7% of all the variance of the variables. In PCA, the larger the variance carried by each line (dimension), the larger the dispersion of the data points along it, and the larger the dispersion along a line, the more information it has. Therefore, continuing with only 17.7% variance results in a impressive information loss. 
 
 Figure 3B depicts the variables used for the PCA analysis. For two variables pointing towards the same direction, correlation between these variables is positive. Contrary, two variables pointing to opposite directions depict a negative correlation. The most contributing variable labels are added to the figure, e.g.: Polyunsaturatedfat, Linoleicacid and Omega6. 
 
@@ -206,7 +189,7 @@ positive.final.dataset <- cbind(positive.pca.dataset, pca.positive.food.intakes$
 positive.final.dataset[1:5] <- sapply(positive.final.dataset[1:5], as.numeric )
 ```
 
-```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations on all intakes, fig.cap="\\label{fig:figs}"Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a slight increase in variance for the first two dimensions.}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations on all intakes, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a slight increase in variance for the first two dimensions."}
 plot_grid(eig.pos.all, var.pos.all, nrow = 1, labels = c("A)", "B)"))
 ```
 
@@ -231,7 +214,7 @@ both.nutrients <- cbind(both.pca.dataset[-c(12:14)], res.pca.nutrients$x[,1:3])
 both.nutrients[1:11] <- sapply(both.nutrients[1:11], as.numeric)
 ```
 
-```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for both provocations on the nutrient data, fig.cap="\\label{fig:figs}"Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a slight increase in variance for the first two dimensions. A increase in explained variance is noticed, now over 40% is explained in the first two dimensions.}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for both provocations on the nutrient data, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a slight increase in variance for the first two dimensions. A increase in explained variance is noticed, now over 40% is explained in the first two dimensions."}
 plot_grid(eig.both.nutr, var.both.nutr, nrow=1, labels=c("A)", "B)"))
 ```
 
@@ -255,7 +238,7 @@ positive.nutrients <- cbind(positive.pca.dataset[-c(6:11)], res.pca.nutrients.po
 positive.nutrients[1:5] <- sapply(positive.nutrients[1:5], as.numeric)
 ```
 
-```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations on all nutrients, fig.cap="\\label{fig:figs}"Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a slight increase in variance for the first two dimensions. Depicating a similar trend as figure 5.}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations on all nutrients, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a slight increase in variance for the first two dimensions. Depicating a similar trend as figure 5."}
 plot_grid(eig.pos.nutr, var.pos.nutr, nrow=1, labels=c("A)", "B)"))
 ```
 
@@ -277,7 +260,7 @@ both.pca.foods <- cbind(both.pca.dataset[-c(15:19)], res.pca.foods$x[,1:2])
 both.pca.foods[1:11] <-  sapply(both.pca.foods[1:11], as.numeric)
 ```
 
-```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the both provocations on all foods, fig.cap="\\label{fig:figs}"Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a the lowest amount of explained variance in the first two dimensions thus far.}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the both provocations on all foods, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a the lowest amount of explained variance in the first two dimensions thus far."}
 plot_grid(eig.both.foods, var.both.foods, nrow=1, labels=c("A)", "B)"))
 ```
 
@@ -297,10 +280,11 @@ positives.pca.foods <- cbind(positive.pca.dataset[-c(12:20)], res.pca.foods.posi
 positives.pca.foods[1:5] <-  sapply(positives.pca.foods[1:5], as.numeric)
 ```
 
-```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations on all foods, fig.cap="\\label{fig:figs}"Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a the lowest amount of explained variance in the first two dimensions thus far. Again, the percentage of explained variance in low, around 23%}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations on all foods, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. The result shows a the lowest amount of explained variance in the first two dimensions thus far. Again, the percentage of explained variance in low, around 23%."}
 plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
 ```
 
+\newpage
 ## Results before and after PCA
 
 ```{r}
@@ -328,7 +312,7 @@ plot.positives <-
   ylab("")
 ```
 
-```{r Plot plot comparing the performance of the top three algorithms before and after PCA, only for the positive provocations, fig.cap="\\label{fig:figs}"Top three algorithms for the positive provocations compared with running PCA on a certain subset or no PCA (yellow bar). LinearRegression showing improvements for each PCA subset, in contrast with GaussianProcesses and SMOreg.}
+```{r Plot plot comparing the performance of the top three algorithms before and after PCA, only for the positive provocations, fig.cap="\\label{fig:figs}Top three algorithms for the positive provocations compared with running PCA on a certain subset or no PCA (yellow bar). LinearRegression showing improvements for each PCA subset, in contrast with GaussianProcesses and SMOreg."}
 plot_grid(plot.positives, align = "v")
 ```
 
@@ -352,9 +336,11 @@ plot.both <-
   ylab("")
 ```
 
-```{r Plot plot comparing the performance of the top three algorithms before and after PCA, for both provocations, fig.cap="\\label{fig:figs}"Top three algorithms for the positive provocations compared with running PCA on a certain subset or no PCA (yellow bar). LinearRegression showing improvements for each PCA subset, in contrast with GaussianProcesses and SMOreg.}
+```{r Plot plot comparing the performance of the top three algorithms before and after PCA, for both provocations, fig.cap="\\label{fig:figs}Top three algorithms for the positive provocations compared with running PCA on a certain subset or no PCA (yellow bar). LinearRegression showing improvements for each PCA subset, in contrast with GaussianProcesses and SMOreg."}
 plot_grid(plot.both)
 ```
+
+As for figure 9, the same is done in figure 10. Only now the top three algorithms for both provocation types are depicted. Notice the low amount of fluctuation between the bars measuring the relative absolute error for different PCA subsets, or no PCA. This indicates that dimension reduction might be usefull to work further with concerning both provocation types.
 
 ```{r}
 merged.positives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positive_merged.arff")
@@ -369,10 +355,15 @@ var.merged.pos <-fviz_pca_var(pca.merged.positives,
 merged.positives <- cbind(merged.positives[-c(1, 8:22)], pca.merged.positives$x[,1:2])
 ```
 
-```{r}
-plot_grid(eig.merged.pos, var.merged.pos)
+## After merging the microbiome dataset
+
+### Positive provocations
+
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations after merging with the microbiome dataset values, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. This figure depicts the 16 positive provocation patients after merging the microbiome intenstity data."}
+plot_grid(eig.merged.pos, var.merged.pos, label=c("A)", "B)"), nrow = 1)
 ```
 
+### Both provocation types
 
 ```{r}
 merged.positives.negatives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positive_negative_merged.arff")
@@ -387,14 +378,16 @@ var.merged.both <-fviz_pca_var(pca.merged.positives.negatives,
 merged.positives.negatives <- cbind(merged.positives.negatives[-c(1, 14:21)], pca.merged.positives.negatives$x[,1:2])
 ```
 
-```{r}
+```{r Plot plot visualizing the variance per dimension in a scree plot (A) and the contribution plot of the variables (B) for the positive provocations after merging with the microbiome dataset, fig.cap="\\label{fig:figs}Depicting the variance as a percentage per PCA dimension (A). The variabels of the first two dimensions are depicted in B. This figure depicts the 32 patients left after merging the microbiome intenstity data."}
 plot_grid(eig.merged.both, var.merged.both)
 ```
 
+Both figure 11 and 12 depict an increased variance for the first two dimensions with the addition of the intensity values per Phylum per patient. This comes with a loss because there are only 16 patients left in the positive provocation dataset and 32 in the dataset with both provocations.
+
+\newpage
 ## Merged dataset before and after PCA
 
 ### Positives
-https://builtin.com/data-science/step-step-explanation-principal-component-analysis
 ```{r}
 merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_positives.csv", sep = ";")
 
@@ -405,7 +398,7 @@ merged.pos.plot <- merged.pos.pca %>%
   ggtitle("Comparing algorithms before and after PCA with microbiome data", subtitle = "Positive provocations")
 ```
 
-```{r}
+```{r Plot plot visualizing performance for the 33 positive and negative patients before and after merging with only the same 16 patients from before merging, fig.cap="\\label{fig:figs}Performance of the top three algorithms for positive provocation types which are present in the microbiome dataset after merging and with PCA. Linear regression shows a small increase of the error measure after merging. SMOreg and GaussianProcesses show a small decrease."}
 plot_grid(merged.pos.plot)
 ```
 
@@ -421,9 +414,11 @@ merged.both.plot <- merged.both.pca %>%
   ggtitle("Comparing algorithms before and after PCA with microbiome data", subtitle = "Positive and negative provocations")
 ```
 
-```{r}
+```{r Plot plot visualizing performance for the 33 positive and negative patients before and after merging with only the same 16 patients from before the merge, fig.cap="\\label{fig:figs}Performance of the top three algorithms for both provocation types which are present in the microbiome dataset after merging with PCA. All three algorithms show minor changes in de relative absolute error."}
 plot_grid(merged.both.plot)
 ```
+
+As for the positive dataset and the dataset with both provocation types, the fluctuation concerning the error rate show little increases or decreases. Overall this suggests that a dataset with PCA dimensions instead of attributes can be added to the data augmentation. This may lead to less overfitting.
 
 \newpage
 # Biological relevancy
@@ -560,7 +555,3 @@ Volume 23, Issue 6, September 2005, Pages 409-414. doi: https://doi.org/10.1016/
 \bibitem{allergy-prevention} Heine RG. Food Allergy Prevention and Treatment by Targeted Nutrition. Ann Nutr Metab. 2018;72 Suppl 3:33-45. doi: 10.1159/000487380. Epub 2018 Apr 9. PMID: 29631274.
 \bibitem{dietary-interventions} Mavroudi A, Xinias I. Dietary interventions for primary allergy prevention in infants. Hippokratia. 2011;15(3):216-222.
 \end{thebibliography}
-
-[Niet vergeten weg te halen]
-http://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/118-principal-component-analysis-in-r-prcomp-vs-princomp/
-https://builtin.com/data-science/step-step-explanation-principal-component-analysis
