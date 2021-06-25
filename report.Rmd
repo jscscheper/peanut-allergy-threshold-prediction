@@ -183,6 +183,7 @@ knitr::include_graphics('misc/figures_report/old/rf_100_test_table.png')
 
 Figure 5 shows the results on a test set of the initial best-performing algorithm for the dataset consisting of both provocation types, RandomForestRegressor, established in the previous segments. It experienced an addition of newly generated 100 instances based on the Gaussian distribution. Appendix A shows other variants of this algorithm that had a normal variant distribution function and/or different amounts of instances tested with. The figure depicts the predicted response threshold valuation plotted against the actual value, which implies that a perfect prediction would be placed on the diagonal dotted line. The cluster of dots in the very top-right corner is negative provocations, which all have the same valuation assigned. In addition, table 3 is included with the training and test score of the particular algorithm on four different metrics. The mean absolute error and r2-score (coefficient of determination) of the training are set at 0,31 and 0,96, respectfully. The test score is somewhat lower than that; scoring a 0,42 and 0,78 on those same metrics. Appendix B shows other algorithms that had less performance compared to RandomForestRegressor but were still included as they were part of the top 3 best-performing algorithms, established in the previous segment.
 
+\newpage
 ```{r Augmented test set LinearRegression, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set regarding an augmented version of the dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in line with the true measured valuation, it will be located on the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/old/lin_test_100.png')
 ```
@@ -194,6 +195,7 @@ knitr::include_graphics('misc/figures_report/old/lin_test_100_table.png')
 
 We now observe figure 6, which depicts the augmentation process on the initial best-performing algorithm regarding the dataset with positive provocations, LinearRegression. The figure has the same setup as seen with RandomForestRegressor, only now the instances are less clustered since all have different valuations (no negative provocations). This constitutes a higher error rate overall, which can be observed in the additional table 4. The training scores based on the mean absolute error and r2-score are set at 0,56 and 0,84, respectfully. The test scores were slightly worse off, achieving 0,84 and 0,72 on those same metrics. Other settings, such as a different distribution function and other added amounts of augmented instances were evaluated and are present in Appendix A. In addition, appendix B shows other algorithms that had the same or less performance compared to LinearRegression but were still included as they were part of the top 3 best-performing algorithms, established in the previous segment.
 
+\newpage
 ### The impact on overfitting
 
 ```{r Learning curve RF, fig.cap="\\label{fig:figs}Learning curve of RandomForestRegressor based on the negative root mean squared error for both provocation types. The red line represents the training score, whereas the green line constitutes the cross-validation score. Both scores are evaluated on the leave-one-out method with 100 newly generated instances, totaling 165 patient records. The distance between both lines represents the graduation of overfitting."}
@@ -208,6 +210,7 @@ knitr::include_graphics('misc/figures_report/overfitting_pos.png')
 
 Figure 8 shows the learning curve of LinearRegression and has the same setup as discussed in figure 6. However, in this case, the score is based on the negative mean absolute percentage error. The training curve experiences a decrease in its score over the course of evaluating more instances and becomes somewhat stable after 100 instances, whereas the cross-validation increases over the same trajectory. This results in the fact that both curves are somewhat similar in their scores after 100 instances. In addition, Appendix C includes a figure of the learning curve based on GaussianProcessRegressor, which achieved similar scores to LinearRegression.
 
+\newpage
 ## Peanut and microbiome datasets merged
 
 ```{r Merged dataset both types, fig.cap="\\label{fig:figs}A comparison between the initial (non-augmented) non-merged dataset consisting of both provocations and a merged with the mean intensity per bacteria phyla variant. The non-merged variant is depicted in blue, whereas the merged variant is shown in red. The top 3 best-performing algorithms were included in the comparison and measured on their relative absolute percentage error.", out.height="35%"}
@@ -222,6 +225,7 @@ knitr::include_graphics('misc/figures_report/microbiome_before_after_pos.png')
 
 Similar observations were made for the dataset containing only positive provocations, depicted in figure 10. Note that the amount of instances has also been reduced due to the loss of records between both datasets, summing up to a total of 17 instances, compared to the initial 32. Figure 10 shows that GaussianProcesses saw its relative absolute error going up slightly when merged; achieving an error rate of around 120% when merged, whereas the non-merged variant attained a score of 115%. For LinearRegression, error rates stayed approximately the same, both scoring around 145%, with the non-merged variant being slightly worse. Only SMOreg experienced a higher error rate when it was not merged, achieving an error rate of around 185%, compared to 165% when merged. A difference of 20 percentage points.
 
+\newpage
 ## Data augmentation revisited
 
 ### Correlation matrix
@@ -264,6 +268,7 @@ knitr::include_graphics('misc/figures_report/new/lin_test_100_new_table.png')
 
 The new method's results are displayed in figure 14 and the additional table 6, depicting the training and test scores. The new method seems to work better on the positive provocations since the test scores are better compared to the old method displayed in figure 6 and table 4. First, let us compare both figures. The points plotted in figure 14 are more closely aligned to the diagonal line than we observe in figure 6. The tables reflect this observation as the mean absolute error decreased from 0,84 to 0,59, whereas the r2-score increased from 0,72 to 0,84. However, a strange outlier can be spotted in the down-left corner of figure 14, make it look as if the diagonal line is floating.
 
+\newpage
 ## PCA: before and variants
 
 ```{r PCA both types, fig.cap="\\label{fig:figs}Comparison of before PCA-controlled dimension-reduction and variants of attributes contained in the PCA process. The top 3 algorithms and dataset for both provocation types were used. The final set of categorical attributes, mostly related to attributes from the patient characteristics part, were left untouched. Variants include food intakes only (depicted in green), nutrients (depicted in blue) only and on all food intake attributes (shown in purple). The situation before PCA-controlled dimension-reduction is depicted in yellow. The performance is measured as the relative absolute error in percentage.", out.width="50%"}
@@ -277,7 +282,7 @@ knitr::include_graphics('misc/figures_report/pca_before_and_variants_pos.png')
 ```
 
 Figure 16 has the same setup as described for figure 15, only now regarding the positive provocations. GaussianProcesses' best scenario is, once again, on its final set of attributes, achieving a score of around 50% error rate. All other scenarios have much higher error rates - Foods scores almost 80%, Nutrients achieved 85%, and All intakes over 90%. Interestingly, the before PCA scenario scores the worst regarding LinearRegression, achieving an error rate of almost 120%, whereas its best scenario is on the nutrients which score just below 90%. Just as for GaussianProcesses, SMOreg achieves the lowest error rate on its non-PCA dataset (60%), whereas the second-best scenario, Foods, observes an increase of 10 percentage points compared to the best-performing scene. Other PCA-reduced scenarios have error rates over 90%. 
-
+\newpage
 ## Final augmented datasets
 
 ```{r RF new method on non-merged PCA-reduced dataset, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a non-merged dimension-reduced dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in line with the true measured valuation, it will be located on the diagonal dotted line."}
@@ -291,6 +296,7 @@ knitr::include_graphics('misc/figures_report/final_model_both_table.png')
 
 The final versions of the dataset and model regarding both provocation types have their results displayed in figure 17 and the additional table 7. This version is augmented on the new method and is a non-merged variant and had PCA performed on _all_ food intakes attributes. The predicted positive provocations are still somewhat out of line with the real measurement, whereas the negative provocations are almost all clustered on the diagonal line. Table 7 shows a mean absolute error of 0,46 and an r2-score of 0,77 on its test set. When we compare that to the other version where the new method was performed, we observe an increase in the mean absolute error, as it was set at 0,54, and a lower r2-score of 0,67. By contrast, producing the best scenario for the dataset containing both provocation types. In addition, appendix D contains figures and tables depicting how other variants scored.
 
+\newpage
 ```{r LR new method on merged dataset, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in line with the true measured valuation, it will be located at the diagonal dotted line."}
 knitr::include_graphics('misc/figures_report/final_model_pos.png')
 ```
@@ -302,6 +308,7 @@ knitr::include_graphics('misc/figures_report/final_model_pos_table.png')
 
 Figure 18 shows the distribution of the final version of the augmented positive provocation dataset, which is generated on the new method and is a merged variant. The inclusion of the mean intensity per bacteria phyla in the augmentation process produced the best version of this dataset. Almost all data points are closely aligned on the diagonal line, which means the prediction constitutes the measured value. This is again reflected in table 8. Its test set achieved a mean absolute error of 0,23 and an r2-score of 0,95 -- compared to table 6, which scored 0,54 and 0,67 on those two metrics, respectfully, makes this the best and final version of this dataset. In addition,  appendix D paints a picture of how other variant datasets were scored and Appendix E shows a similar-scoring GaussianProcessRegressor.
 
+\newpage
 ## Final sets of remaining attributes
 ```{r, fig.cap="\\label{fig:figs}Feature/attribute importance based on the mean decrease in impurity (MDI) for the final set of attributes regarding the dataset comprised of both provocation types. Scores sum up cumulatively to 1."}
 knitr::include_graphics('misc/figures_report/att_importance_both.png')
