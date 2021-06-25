@@ -523,7 +523,7 @@ Interesting points:
 - Omega-3 fatty acids: " Supplementation with docosahexaenoic acid and eicosapentaenoic acid during pregnancy has been shown to increase LCPUFA concentrations in breast milk."
 - "Infants in the fish oil-supplemented group had significantly lower rates of atopic eczema and egg sensitization."    
 - "In summary, fish oil supplementation during pregnancy reduced the risk of atopic eczema and food sensitization, whereas dietary supplementation after birth appeared to be ineffective."
-- "Whey- or casein-based EHF are considered the firstline treatment of formula-fed infants with CMA."
+- "Whey- or casein-based EHF are considered the first line treatment of formula-fed infants with CMA."
 
 ### "Dietary interventions for primary allergy prevention in infants" \cite{dietary-interventions}
 Interesting points:
@@ -540,7 +540,7 @@ Interesting points:
 - "It is also clear that there is a risk of exposing a child at risk of atopy to highly allergenic foodstuffs through breast milk."
 - "Peanut proteins may be detected only 1-2 hours after ingestion in lactating women."
 
-One more attribute that had a interestingly high correlation coefficient in the positive provocation dataset:
+One more attribute that had a interestingly high negative correlation coefficient in the positive provocation dataset:
 Zinc.SUP being so essential: "The obtained results showed that children with food allergy had significantly lower concentrations of selenium, zinc [...]" \cite{selenium-and-zinc}
 
 \newpage
