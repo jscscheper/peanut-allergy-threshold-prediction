@@ -1,4 +1,4 @@
-# Predicting Response Threshold of Peanut Allergy Provocations
+# Minor Project: Predicting Response Threshold of Peanut Allergy Provocations
 
 This research is conducted by Martijn van der Werff and Dennis Scheper
 
