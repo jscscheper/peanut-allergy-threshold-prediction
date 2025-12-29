@@ -1,6 +1,6 @@
 ---
 title: "Sprint 4 research log"
-author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+author: "Martijn van der Werff (345772) and Jamie Scheper (373689)"
 date: "`r Sys.Date()`"
 output: 
   pdf_document: 
@@ -18,7 +18,7 @@ knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
-knitr::include_graphics('../misc/child-with-peanuts.jpg')
+knitr::include_graphics('../project_assets/child-with-peanuts.jpg')
 ```
 
 \newpage
@@ -35,9 +35,9 @@ The attributes sets retrieved at the end of Sprint period 2 from attribute selec
 library(kableExtra)
 library(dplyr)
 
-both_types <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv", sep = ",") %>%
+both_types <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/both_types.csv", sep = ",") %>%
   select(-c("ThresholdCumupeanutprotein"))
-pos_only <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep = ",") %>%
+pos_only <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/positives_only.csv", sep = ",") %>%
   select(-c("ThresholdCumupeanutprotein"))
 ```
 
@@ -92,7 +92,7 @@ This section will compare the results of the patients in the merged dataset and 
 ### Positive and positive-negative provocations
 
 ```{r}
-positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/after_merging/positive_performance/positive_16_patients.csv", sep = ";") 
+positive.part.microbiome <- read.csv("~/Desktop/peanut-allergy/advanced_augmentation_pca/results_weka/after_merging/positive_performance/positive_16_patients.csv", sep = ";") 
 
 positive.plot <- positive.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -111,7 +111,7 @@ s (patients), the algorithms haven't had enough information to create a good fit
 If we look at figure 1, after merging SMOreg the performance of SMOreg increased after adding the three intensity variables (one per Phylum) to the dataset. Linear regression, when looking closely, depicts a very small increase as well. A (small) decrease in performance is found when using the Gaussian Processess algorithm.  
 
 ```{r}
-positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/after_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
+positive.negative.part.microbiome <- read.csv("~/Desktop/peanut-allergy/advanced_augmentation_pca/results_weka/after_merging/positive_negative_performance/negative_33_patients.csv", sep = ";") 
 
 both.plot <- positive.negative.part.microbiome %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -134,13 +134,13 @@ PCA is carried out for the final dataset with the positive provocations and the 
 
 ```{r}
 # Extracting the food intake attributes
-food.intakes <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/complete/food_intake_numeric.arff")
+food.intakes <- read.arff("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/complete/food_intake_numeric.arff")
 food.intakes.both <- food.intakes[-c(1, 36:43)]
 
-positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep=",")
+positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/positives_only.csv", sep=",")
 positive.pca.dataset <- positive.pca.dataset[-c(6:20)]
 
-both.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv", sep=",")
+both.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/both_types.csv", sep=",")
 both.pca.dataset <- both.pca.dataset[-c(12:19)]
 ```
 
@@ -209,7 +209,7 @@ var.both.nutr <-fviz_pca_var(res.pca.nutrients,
              repel = TRUE # Avoid text overlapping
 )
 
-both.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv", sep=",")
+both.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/both_types.csv", sep=",")
 both.nutrients <- cbind(both.pca.dataset[-c(12:14)], res.pca.nutrients$x[,1:3])
 both.nutrients[1:11] <- sapply(both.nutrients[1:11], as.numeric)
 ```
@@ -233,7 +233,7 @@ var.pos.nutr <-fviz_pca_var(res.pca.nutrients.positive,
              repel = TRUE # Avoid text overlapping
 )
 
-positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep=",")
+positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/positives_only.csv", sep=",")
 positive.nutrients <- cbind(positive.pca.dataset[-c(6:11)], res.pca.nutrients.positive$x[,1:2])
 positive.nutrients[1:5] <- sapply(positive.nutrients[1:5], as.numeric)
 ```
@@ -255,7 +255,7 @@ var.both.foods <- fviz_pca_var(res.pca.foods,
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
              )
-both.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv", sep=",")
+both.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/both_types.csv", sep=",")
 both.pca.foods <- cbind(both.pca.dataset[-c(15:19)], res.pca.foods$x[,1:2])
 both.pca.foods[1:11] <-  sapply(both.pca.foods[1:11], as.numeric)
 ```
@@ -275,7 +275,7 @@ var.pos.foods <-fviz_pca_var(res.pca.foods.positives,
              gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
              repel = TRUE # Avoid text overlapping
              )
-positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep=",")
+positive.pca.dataset <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/positives_only.csv", sep=",")
 positives.pca.foods <- cbind(positive.pca.dataset[-c(12:20)], res.pca.foods.positives$x[,1:2])
 positives.pca.foods[1:5] <-  sapply(positives.pca.foods[1:5], as.numeric)
 ```
@@ -288,9 +288,9 @@ plot_grid(eig.pos.foods, var.pos.foods, nrow=1, labels = c("A)", "B)"))
 ## Results before and after PCA
 
 ```{r}
-pca.results.positives <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_positives.csv", sep=",")
+pca.results.positives <- read.csv("~/Desktop/peanut-allergy/advanced_augmentation_pca/results_weka/results_after_pca/before_after_pca_positives.csv", sep=",")
 colnames(pca.results.positives) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
-pca.results.both <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_both.csv", sep=",")
+pca.results.both <- read.csv("~/Desktop/peanut-allergy/advanced_augmentation_pca/results_weka/results_after_pca/before_after_pca_both.csv", sep=",")
 colnames(pca.results.both) <- c("Algorithm", "All intakes", "Nutrients", "Foods", "Before PCA")
 ```
 
@@ -343,7 +343,7 @@ plot_grid(plot.both)
 As for figure 9, the same is done in figure 10. Only now the top three algorithms for both provocation types are depicted. Notice the low amount of fluctuation between the bars measuring the relative absolute error for different PCA subsets, or no PCA. This indicates that dimension reduction might be usefull to work further with concerning both provocation types.
 
 ```{r}
-merged.positives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positive_merged.arff")
+merged.positives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/microbiome_patients/positives/positives_performace.csv")
 merged.positives[is.na(merged.positives)] <- 0
 pca.merged.positives <- prcomp(as.data.frame(min.max(merged.positives[8:22])), scale = TRUE)
 eig.merged.pos <- fviz_eig(pca.merged.positives)
@@ -366,7 +366,7 @@ plot_grid(eig.merged.pos, var.merged.pos, label=c("A)", "B)"), nrow = 1)
 ### Both provocation types
 
 ```{r}
-merged.positives.negatives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positive_negative_merged.arff")
+merged.positives.negatives <- read.arff("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/microbiome_patients/positives_negatives/positives_negatives_performace.csv")
 merged.positives.negatives[is.na(merged.positives.negatives)] <- 0
 pca.merged.positives.negatives <- prcomp(as.data.frame(min.max(merged.positives.negatives[14:21])), scale = TRUE)
 eig.merged.both <- fviz_eig(pca.merged.positives.negatives)
@@ -389,7 +389,7 @@ Both figure 11 and 12 depict an increased variance for the first two dimensions 
 
 ### Positives
 ```{r}
-merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_positives.csv", sep = ";")
+merged.pos.pca <- read.csv("~/Desktop/peanut-allergy/advanced_augmentation_pca/results_weka/results_after_pca/before_after_pca_merged_positives.csv", sep = ";")
 
 merged.pos.plot <- merged.pos.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+
@@ -405,7 +405,7 @@ plot_grid(merged.pos.plot)
 ### Positives and negatives
 
 ```{r}
-merged.both.pca <- read.csv("~/Desktop/peanut-allergy/sprint_4/results_weka/results_after_pca/before_after_pca_merged_both.csv", sep = ";")
+merged.both.pca <- read.csv("~/Desktop/peanut-allergy/advanced_augmentation_pca/results_weka/results_after_pca/before_after_pca_merged_both.csv", sep = ";")
 
 merged.both.plot <- merged.both.pca %>%
   ggplot(aes(fill=status, x=Algorithm, y=Relative.absolute.error))+

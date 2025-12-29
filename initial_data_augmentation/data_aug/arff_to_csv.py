@@ -5,7 +5,7 @@ Script to write arff to csv.
 """
 
 # Information
-__author__ = "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+__author__ = "Martijn van der Werff (345772) and Jamie Scheper (373689)"
 __date__ = "07/05/2021"
 __type__ = "Script"
 

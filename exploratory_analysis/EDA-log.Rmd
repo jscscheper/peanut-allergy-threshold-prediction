@@ -1,6 +1,6 @@
 ---
 title: "EDA Research Log"
-author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+author: "Martijn van der Werff (345772) and Jamie Scheper (373689)"
 date: "`r Sys.Date()`"
 output:
   pdf_document:
@@ -12,7 +12,7 @@ knitr::opts_chunk$set(message=FALSE, warning=FALSE)
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
-knitr::include_graphics('../misc/woman-saying-no-to-peanuts.jpg')
+knitr::include_graphics('../project_assets/woman-saying-no-to-peanuts.jpg')
 ```
 
 \newpage

@@ -1,6 +1,6 @@
 ---
 title: "Attribute Selection Research Log"
-author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+author: "Martijn van der Werff (345772) and Jamie Scheper (373689)"
 date: "`r Sys.Date()`"
 output:
   pdf_document:
@@ -12,7 +12,7 @@ knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
-knitr::include_graphics('../misc/child-with-peanuts.jpg')
+knitr::include_graphics('../project_assets/child-with-peanuts.jpg')
 ```
 
 \newpage
@@ -21,7 +21,7 @@ knitr::include_graphics('../misc/child-with-peanuts.jpg')
 
 \newpage
 # Description
-In this research log, we will present and discuss results gathered from machine learning algorithms. The main purpose of this log is to give more insight into why and how we made choices regarding which algorithms we have chosen, why certain attributes/features were removed, and more. We try to be as detailed as possible so our research can be reproduced as well. Martijn explored a version of the dataset with only positive provocations, whereas Dennis researched on the initial dataset, consisting of both positive and negative provocations.
+In this research log, we will present and discuss results gathered from machine learning algorithms. The main purpose of this log is to give more insight into why and how we made choices regarding which algorithms we have chosen, why certain attributes/features were removed, and more. We try to be as detailed as possible so our research can be reproduced as well. Martijn explored a version of the dataset with only positive provocations, whereas Jamie researched on the initial dataset, consisting of both positive and negative provocations.
 
 # Final, cleaned dataset and next steps
 This log has been established since the start of Sprint 2. The goal of Sprint 1 was to construct an Exploratory Data Analysis (EDA) to give insight into the data structure, distribution, and correlation. We also filled up missing values and removed many attributes that were redundant and did not contribute to our research goals. We now have a cleaner dataset as a result of this process. Some attributes still contain NA values but most have been filled up. The number of attributes is still relatively high (160) compared to the number of instances (65). This imbalance can cause problems regarding the performance and potential of overfitting to our model. Therefore, we are going to look at the base performance of algorithms per subgroup. This means that we will take a look at the food intake and patient characteristics separately. Besides, we take a more in-depth review of every attribute in the peanut dataset. Having too many attributes can also harm the outcome and performance of our model.
@@ -621,7 +621,7 @@ ggplot(new_dataset, aes(x=Algorithm, y=Root.mean.squared.error.y, fill=selection
 We now observe a before-and-after based on attribute selection in figure 7. The number of attributes is 160 for 'after', depicted in red, and 19 for 'before', shown in blue. The metrics used is the root mean squared error. Across the board, the performance has significantly improved when comparing the before and afters of attribute selection. When we need to make a choice regarding our final algorithm, we would most likely go with RandomForest or SMOreg, as these exhibit the lowest error rates.
 
 ```{r Final set of attributes for both types}
-setwd("/commons/docent/Thema11/VliegBoerstra/DennisMartijn/complete/")
+setwd("/commons/docent/Thema11/VliegBoerstra/JamieMartijn/complete/")
 nineteen.attributes <- read.arff("reduced_more_dataset.arff")
 colnames(nineteen.attributes)
 ```

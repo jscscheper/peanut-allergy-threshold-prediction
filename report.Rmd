@@ -1,6 +1,6 @@
 ---
 title: "Predicting The Response Threshold of Peanut Provocations"
-author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+author: "Martijn van der Werff (345772) and Jamie Scheper (373689)"
 date: "`r Sys.Date()`"
 docent: "Dave Langers"
 output: 
@@ -33,7 +33,7 @@ dt = function(label, caption=NULL) {
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%'}
-knitr::include_graphics('misc/woman-saying-no-to-peanuts.jpg')
+knitr::include_graphics('project_assets/woman-saying-no-to-peanuts.jpg')
 ```
 
 \newpage
@@ -357,7 +357,7 @@ Future research can adhere to a correction on the sensibility categories that we
 \bibitem{dplyr} Wickham, H; François, R; Henry, L; Müller, K: "dplyr: A Grammar of Data Manipulation", 2021, \url{https://dplyr.tidyverse.org/} or \url{https://cran.r-project.org/web/packages/dplyr/index.html}
 \bibitem{ggplot2} Wickham H (2016). "ggplot2: Elegant Graphics for Data Analysis". Springer-Verlag New York. ISBN 978-3-319-24277-4, \url{https://ggplot2.tidyverse.org/}
 \bibitem{caret} Kuhn, M. (2008). Caret package. Journal of Statistical Software, 28(5). Latest version: \url{http://topepo.github.io/caret/index.html}
-\bibitem{Theme11} Scheper, D.; Werff van der, M.: "Predicting Response Threshold of Peanut Provocations."  18 Apr. 2021, \url{https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/}
+\bibitem{Theme11} Scheper, J.; Werff van der, M.: "Predicting Response Threshold of Peanut Provocations."  18 Apr. 2021, \url{https://bitbucket.org/martijnvdwerff/peanut-allergy/src/master/}
 \bibitem{weka} Eibe Frank, Mark A. Hall, and Ian H. Witten (2016). The WEKA Workbench. Online Appendix for "Data Mining: Practical Machine Learning Tools and Techniques", Morgan Kaufmann, Fourth Edition, 2016. \url{https://waikato.github.io/weka-wiki/}
 \bibitem{cfssubseteval} Hall, M.A.; University of Waikato: "Correlation-based Feature Subset Selection for Machine Learning". 1998, \url{https://weka.sourceforge.io/doc.dev/weka/attributeSelection/CfsSubsetEval.html}
 \bibitem{correlationeval} Hall, M.A.; University of Waikato: "CorrelationAttributeEval", \url{https://weka.sourceforge.io/doc.dev/weka/attributeSelection/CorrelationAttributeEval.html}
@@ -457,52 +457,52 @@ knitr::include_graphics('misc/figures_report/new/gauss_100_test_pos_new.png')
 
 ```{r Table 15, gauss_100_test_pos_new_table, results="asis", fig.align="center", out.width="4.5in"}
 dt("gauss_100_test_pos_new_table", "GaussianProcessRegressor scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
-knitr::include_graphics('misc/figures_report/new/gauss_100_test_pos_new_table.png')
+knitr::include_graphics('project_assets/figures_report/new/gauss_100_test_pos_new_table.png')
 ```
 
 ```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in line with the true measured valuation, it will be located at the diagonal dotted line."}
-knitr::include_graphics('misc/figures_report/new/rf_100_test_merged.png')
+knitr::include_graphics('project_assets/figures_report/new/rf_100_test_merged.png')
 ```
 
 ```{r Table 16, rf_100_test_merged_table, results="asis", fig.align="center", out.width="4.5in"}
 dt("rf_100_test_merged_table", "RandomForestRegressor (merged) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
-knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_table.png')
+knitr::include_graphics('project_assets/figures_report/new/rf_100_test_merged_table.png')
 ```
 
 ```{r, fig.cap="\\label{fig:figs}Results of the RandomForestRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing both provocation types. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the RandomForestRegressor algorithm. If a prediction was made perfectly in line with the true measured valuation, it will be located at the diagonal dotted line."}
-knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_pca.png')
+knitr::include_graphics('project_assets/figures_report/new/rf_100_test_merged_pca.png')
 ```
 
 ```{r Table 17, rf_100_test_merged_pca_table, results="asis", fig.align="center", out.width="4.5in"}
 dt("rf_100_test_merged_pca_table", "RandomForestRegressor (merged, pca-reduced) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
-knitr::include_graphics('misc/figures_report/new/rf_100_test_merged_pca_table.png')
+knitr::include_graphics('project_assets/figures_report/new/rf_100_test_merged_pca_table.png')
 ```
 
 ```{r, fig.cap="\\label{fig:figs}Results of the LinearRegression algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the LinearRegression algorithm. If a prediction was made perfectly in-line with the true measured valuation, it will be located at the diagonal dotted line."}
-knitr::include_graphics('misc/figures_report/new/lin_100_test_merged_pca.png')
+knitr::include_graphics('project_assets/figures_report/new/lin_100_test_merged_pca.png')
 ```
 
 ```{r Table 18, lin_100_test_merged_pca_table, results="asis", fig.align="center", out.width="4.5in"}
 dt("lin_100_test_merged_pca_table", "LinearRegression (merged, pca-reduced) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
-knitr::include_graphics('misc/figures_report/new/lin_100_test_merged_pca_table.png')
+knitr::include_graphics('project_assets/figures_report/new/lin_100_test_merged_pca_table.png')
 ```
 
 ```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dimension-reduced dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the true measured valuation, it will be located at the diagonal dotted line."}
-knitr::include_graphics('misc/figures_report/new/gauss_100_test_merged_pca.png')
+knitr::include_graphics('project_assets/figures_report/new/gauss_100_test_merged_pca.png')
 ```
 
 ```{r Table 19, gauss_100_test_merged_pca_table, results="asis", fig.align="center", out.width="4.5in"}
 dt("gauss_100_test_merged_pca_table", "GaussianProcessRegressor scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
-knitr::include_graphics('misc/figures_report/new/gauss_100_test_merged_pca_table.png')
+knitr::include_graphics('project_assets/figures_report/new/gauss_100_test_merged_pca_table.png')
 ```
 
 \newpage
 # Appendix E: Similar final positive provocation model
 ```{r, fig.cap="\\label{fig:figs}Results of the GaussianProcessRegressor algorithm on a test set generated on the new data augmentation method regarding a merged dataset containing positive provocations. Augmentation was performed with 100 newly generated instances based on the Gaussian distribution function. The first graphs represent the measured value plotted against the prediction of the GaussianProcessRegressor algorithm. If a prediction was made perfectly in-line with the true measured valuation, it will be located at the diagonal dotted line."}
-knitr::include_graphics('misc/figures_report/final_model_pos_gauss.png')
+knitr::include_graphics('project_assets/figures_report/final_model_pos_gauss.png')
 ```
 
 ```{r Table 20, final_model_pos_gauss_table, results="asis", fig.align="center", out.width="4.5in"}
 dt("final_model_pos_gauss_table", "GaussianProcessRegressor (alternative final model for positives, merged) scores of the training and test sets on four different metrics (mean absolute error, mean squared error, mean absolute percentage error and the r2-score).")
-knitr::include_graphics('misc/figures_report/final_model_pos_gauss_table.png')
+knitr::include_graphics('project_assets/figures_report/final_model_pos_gauss_table.png')
 ```

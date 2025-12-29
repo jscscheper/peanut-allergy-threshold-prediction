@@ -1,6 +1,6 @@
 ---
 title: "Sprint 3 Research Log"
-author: "Martijn van der Werff (345772) and Dennis Scheper (373689)"
+author: "Martijn van der Werff (345772) and Jamie Scheper (373689)"
 date: "`r Sys.Date()`"
 output:
   pdf_document:
@@ -12,7 +12,7 @@ knitr::opts_chunk$set(message=FALSE, warning=FALSE, echo=FALSE)
 ```
 
 ```{r, echo=FALSE, out.width='100%', out.height='110%', fig.align='center'}
-knitr::include_graphics('../misc/child-with-peanuts.jpg')
+knitr::include_graphics('../project_assets/child-with-peanuts.jpg')
 ```
 
 \newpage
@@ -27,7 +27,7 @@ Other goals of this Sprint are to choose (if necessary) which dataset will be "f
 
 The microbiome data remained untouched during the period of Sprint 2. We have to see if we'd have the time to perform further research on this dataset this period, otherwise, it could be a goal in the next Sprint period. We already took a glance at the data structure and correlation of a merged dataset (peanut and microbiome datasets merged on matching ID numbers). After that, research regarding a merged dataset came to a halt as this dataset contains only 35 instances, 15 of them being positive provocations. The peanut dataset contained more information regarding our research goals, therefore it became somewhat forgotten. Future research would entail a more in-depth review of the data structure, merging the dataset with the reduced set of attributes of the peanut dataset, and performing some algorithms on the merged dataset. PCA is a process we'd like to perform in a later period, the microbiome data could be included here.
 
-During this Sprint period, Martijn took care of the microbiome data and tried to reproduce the client's results. Dennis worked out the Jupyter notebook and produced both modules needed for data augmentation.
+During this Sprint period, Martijn took care of the microbiome data and tried to reproduce the client's results. Jamie worked out the Jupyter notebook and produced both modules needed for data augmentation.
 
 \newpage
 # Pearson correlation and p-value food intake data
@@ -43,7 +43,7 @@ library(kableExtra)
 library(gridExtra)
 library(dplyr)
 
-data <- read.table('/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/final_dataset.csv', sep = ",", header = TRUE)
+data <- read.table('/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/final_dataset.csv', sep = ",", header = TRUE)
 food <- data[67:168]
 
 correlations <- apply(food, 2, cor, data$ThresholdCumupeanutprotein, method="pearson")
@@ -70,7 +70,7 @@ During the final meeting with our client, the results will be compared. In total
 # Microbiome data
 
 ```{r Load in microbiome data}
-microbiome.patients <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/Microbiome_merged.csv", sep = ",")
+microbiome.patients <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/Microbiome_merged.csv", sep = ",")
 microbiome.patients <- microbiome.patients[-1]
 ```
 
@@ -187,8 +187,8 @@ summarized.intensity <- summarized.intensity[-c(2,3)]
 
 ```{r}
 final.dataset <- merge(data, summarized.intensity, by="ID")
-positives <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/positives_only.csv", sep = ",")
-positives.negatives <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/csv_final_datasets/both_types.csv", sep = ",")
+positives <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/positives_only.csv", sep = ",")
+positives.negatives <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/csv_final_datasets/both_types.csv", sep = ",")
 
 positives.ID <- data$ID[data$provocation=="positive"]
 negatives.ID <- data$ID[data$provocation=="negative"]
@@ -210,7 +210,7 @@ positive.merged <- positive.merged[-c(12),]
 To merge the microbiome dataset with the original patient dataset, the mean intensity value per phylum of each patient is calculated. This resulted in three new variables which were added to the patient dataset. In this section, the top three performing models are compared with the new merged dataset, containing the extra three intensity variables. First starting with the positive and negative provocations dataset, which holds 19 variables. Second, the positive provocation dataset is used, which holds 25 variables. 
 
 ```{r}
-top.three.both.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives_negatives/positives_negatives_performace.csv", sep = ";")
+top.three.both.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/microbiome_patients/positives_negatives/positives_negatives_performace.csv", sep = ";")
 top.three.both <- read.csv("~/Desktop/peanut-allergy/weka/summaries/complete/final_cross_validated.csv", sep = ";")
 top.three.both <- top.three.both[c(4,6,8),]
 plot.both <- rbind(top.three.both.merged, top.three.both)
@@ -232,7 +232,7 @@ grid.arrange(positive.negative.plot)
 The performance of the top three algorithms on the final dataset for the positive and negative provocating patients is displayed in figure 7. The relative absolute error rate is found on the y-axis and the algorithms on the x-axis. As one might notice, the performance after the addition of the three intensity values decreases for each algorithm. In other words, the error rate increases. A similar trend is found in figure 8, but the increase of the error metric is even higher; up to almost 200% for the SMOreg algorithm which, before merging, only yielded a relative absolute error of approximately 75%. One of the reasons why the algorithms perform more poorly might be the reduction of patients. The models, therefore, have not enough information to fit a good model. A solution could be the addition of more patients, using data augmentation. This is briefly explained in the following section. 
 
 ```{r}
-top.three.positive.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/DennisMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")
+top.three.positive.merged <- read.csv("/commons/Themas/Thema11/VliegBoerstra/JamieMartijn/microbiome_patients/positives/positives_performace.csv", sep = ";")
 top.three.positive.merged$Relative.absolute.error <- as.numeric(c(165.65, 120.91, 143.29))
 top.three.positives <- read.csv("~/Desktop/peanut-allergy/weka/summaries/without-negatives/attribute_selection/CorrelationEval/21_attributes.csv", sep = ";")
 top.three.positives <- top.three.positives[c(5,6,8),]
